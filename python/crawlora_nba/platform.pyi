@@ -509,7 +509,7 @@ NbaLineupShotChartParams = TypedDict('NbaLineupShotChartParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'context_measure': NotRequired[Literal['FGA', 'FG_PCT']],
-    'group_quantity': NotRequired[Literal['5']],
+    'group_quantity': NotRequired[Literal[5]],
     'period': NotRequired[int],
 }, total=False)
 
@@ -523,7 +523,7 @@ NbaLineupsParams = TypedDict('NbaLineupsParams', {
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'group_quantity': NotRequired[Literal['5']],
+    'group_quantity': NotRequired[Literal[5]],
 }, total=False)
 
 NbaNewsResponse = Any
@@ -595,7 +595,7 @@ NbaPlayerClutchParams = TypedDict('NbaPlayerClutchParams', {
     'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
     'clutch_time': NotRequired[Literal['Last 5 Minutes']],
     'ahead_behind': NotRequired[Literal['Ahead or Behind']],
-    'point_diff': NotRequired[Literal['5']],
+    'point_diff': NotRequired[Literal[5]],
 }, total=False)
 
 NbaPlayerCompareResponse = Any
@@ -5211,7 +5211,7 @@ NbaLineupShotChartDefaultParams = TypedDict('NbaLineupShotChartDefaultParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'context_measure': NotRequired[Literal['FGA', 'FG_PCT']],
-    'group_quantity': NotRequired[Literal['5']],
+    'group_quantity': NotRequired[Literal[5]],
     'period': NotRequired[int],
 }, total=False)
 
@@ -5224,7 +5224,7 @@ NbaLineupShotChartTextResponseParams = TypedDict('NbaLineupShotChartTextResponse
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'context_measure': NotRequired[Literal['FGA', 'FG_PCT']],
-    'group_quantity': NotRequired[Literal['5']],
+    'group_quantity': NotRequired[Literal[5]],
     'period': NotRequired[int],
 }, total=False)
 
@@ -5237,7 +5237,7 @@ NbaLineupShotChartStreamParams = TypedDict('NbaLineupShotChartStreamParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'context_measure': NotRequired[Literal['FGA', 'FG_PCT']],
-    'group_quantity': NotRequired[Literal['5']],
+    'group_quantity': NotRequired[Literal[5]],
     'period': NotRequired[int],
 }, total=False)
 
@@ -5250,7 +5250,7 @@ NbaLineupsDefaultParams = TypedDict('NbaLineupsDefaultParams', {
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'group_quantity': NotRequired[Literal['5']],
+    'group_quantity': NotRequired[Literal[5]],
 }, total=False)
 
 NbaLineupsTextResponseParams = TypedDict('NbaLineupsTextResponseParams', {
@@ -5262,7 +5262,7 @@ NbaLineupsTextResponseParams = TypedDict('NbaLineupsTextResponseParams', {
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'group_quantity': NotRequired[Literal['5']],
+    'group_quantity': NotRequired[Literal[5]],
 }, total=False)
 
 NbaLineupsStreamParams = TypedDict('NbaLineupsStreamParams', {
@@ -5274,7 +5274,7 @@ NbaLineupsStreamParams = TypedDict('NbaLineupsStreamParams', {
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'group_quantity': NotRequired[Literal['5']],
+    'group_quantity': NotRequired[Literal[5]],
 }, total=False)
 
 NbaNewsDefaultParams = TypedDict('NbaNewsDefaultParams', {
@@ -5441,7 +5441,7 @@ NbaPlayerClutchDefaultParams = TypedDict('NbaPlayerClutchDefaultParams', {
     'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
     'clutch_time': NotRequired[Literal['Last 5 Minutes']],
     'ahead_behind': NotRequired[Literal['Ahead or Behind']],
-    'point_diff': NotRequired[Literal['5']],
+    'point_diff': NotRequired[Literal[5]],
 }, total=False)
 
 NbaPlayerClutchTextResponseParams = TypedDict('NbaPlayerClutchTextResponseParams', {
@@ -5455,7 +5455,7 @@ NbaPlayerClutchTextResponseParams = TypedDict('NbaPlayerClutchTextResponseParams
     'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
     'clutch_time': NotRequired[Literal['Last 5 Minutes']],
     'ahead_behind': NotRequired[Literal['Ahead or Behind']],
-    'point_diff': NotRequired[Literal['5']],
+    'point_diff': NotRequired[Literal[5]],
 }, total=False)
 
 NbaPlayerClutchStreamParams = TypedDict('NbaPlayerClutchStreamParams', {
@@ -5469,7 +5469,7 @@ NbaPlayerClutchStreamParams = TypedDict('NbaPlayerClutchStreamParams', {
     'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
     'clutch_time': NotRequired[Literal['Last 5 Minutes']],
     'ahead_behind': NotRequired[Literal['Ahead or Behind']],
-    'point_diff': NotRequired[Literal['5']],
+    'point_diff': NotRequired[Literal[5]],
 }, total=False)
 
 NbaPlayerCompareDefaultParams = TypedDict('NbaPlayerCompareDefaultParams', {
