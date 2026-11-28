@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class NBAClient(CrawloraClient):
     """Synchronous NBA API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-nba-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-nba-python/0.1.1')
         super().__init__(*args, **kwargs)
 
     def box_score(self, **params: Any) -> Any:
@@ -433,7 +433,7 @@ class NBAClient(CrawloraClient):
 class AsyncNBAClient(AsyncCrawloraClient):
     """Asynchronous NBA API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-nba-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-nba-python/0.1.1')
         super().__init__(*args, **kwargs)
 
     async def box_score(self, **params: Any) -> Any:
