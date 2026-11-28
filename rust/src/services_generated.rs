@@ -13,9 +13,7 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            nba: NbaApi {
-                inner: Arc::clone(&inner),
-            },
+            nba: NbaApi { inner: Arc::clone(&inner) },
         }
     }
 }
@@ -116,10 +114,7 @@ pub struct NbaCommonAllPlayersParams {
     pub league_id: Option<String>,
     #[serde(rename = "season", skip_serializing_if = "Option::is_none")]
     pub season: Option<String>,
-    #[serde(
-        rename = "is_only_current_season",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_only_current_season", skip_serializing_if = "Option::is_none")]
     pub is_only_current_season: Option<bool>,
 }
 
@@ -883,7 +878,11 @@ pub struct NbaApi {
 impl NbaApi {
     pub async fn box_score(&self, params: NbaBoxScoreParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-box-score", &params, RequestOptions::default())
+            .call(
+                "nba-box-score",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -892,7 +891,11 @@ impl NbaApi {
         params: NbaBoxScoreAdvancedParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-box-score-advanced", &params, RequestOptions::default())
+            .call(
+                "nba-box-score-advanced",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -927,7 +930,11 @@ impl NbaApi {
         params: NbaBoxScoreMiscParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-box-score-misc", &params, RequestOptions::default())
+            .call(
+                "nba-box-score-misc",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -949,7 +956,11 @@ impl NbaApi {
         params: NbaBoxScoreScoringParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-box-score-scoring", &params, RequestOptions::default())
+            .call(
+                "nba-box-score-scoring",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -958,7 +969,11 @@ impl NbaApi {
         params: NbaBoxScoreSummaryParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-box-score-summary", &params, RequestOptions::default())
+            .call(
+                "nba-box-score-summary",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -967,7 +982,11 @@ impl NbaApi {
         params: NbaBoxScoreUsageParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-box-score-usage", &params, RequestOptions::default())
+            .call(
+                "nba-box-score-usage",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -976,7 +995,11 @@ impl NbaApi {
         params: NbaCommonAllPlayersParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-common-all-players", &params, RequestOptions::default())
+            .call(
+                "nba-common-all-players",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -995,7 +1018,11 @@ impl NbaApi {
 
     pub async fn enums(&self, params: NbaEnumsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-enums", &params, RequestOptions::default())
+            .call(
+                "nba-enums",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1004,19 +1031,31 @@ impl NbaApi {
         params: NbaFranchiseHistoryParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-franchise-history", &params, RequestOptions::default())
+            .call(
+                "nba-franchise-history",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn game_detail(&self, params: NbaGameDetailParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-game-detail", &params, RequestOptions::default())
+            .call(
+                "nba-game-detail",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn games(&self, params: NbaGamesParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-games", &params, RequestOptions::default())
+            .call(
+                "nba-games",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1025,31 +1064,51 @@ impl NbaApi {
         params: NbaHomepageLeadersParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-homepage-leaders", &params, RequestOptions::default())
+            .call(
+                "nba-homepage-leaders",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn homepage_v2(&self, params: NbaHomepageV2Params) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-homepage-v2", &params, RequestOptions::default())
+            .call(
+                "nba-homepage-v2",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn hustle_player(&self, params: NbaHustlePlayerParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-hustle-player", &params, RequestOptions::default())
+            .call(
+                "nba-hustle-player",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn hustle_stats(&self, params: NbaHustleStatsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-hustle-stats", &params, RequestOptions::default())
+            .call(
+                "nba-hustle-stats",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn hustle_team(&self, params: NbaHustleTeamParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-hustle-team", &params, RequestOptions::default())
+            .call(
+                "nba-hustle-team",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1058,7 +1117,11 @@ impl NbaApi {
         params: NbaLeagueGameLogParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-league-game-log", &params, RequestOptions::default())
+            .call(
+                "nba-league-game-log",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1067,37 +1130,61 @@ impl NbaApi {
         params: NbaLineupShotChartParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-lineup-shot-chart", &params, RequestOptions::default())
+            .call(
+                "nba-lineup-shot-chart",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn lineups(&self, params: NbaLineupsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-lineups", &params, RequestOptions::default())
+            .call(
+                "nba-lineups",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn news(&self, params: NbaNewsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-news", &params, RequestOptions::default())
+            .call(
+                "nba-news",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn opp_pt_shot(&self, params: NbaOppPtShotParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-opp-pt-shot", &params, RequestOptions::default())
+            .call(
+                "nba-opp-pt-shot",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn play_by_play(&self, params: NbaPlayByPlayParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-play-by-play", &params, RequestOptions::default())
+            .call(
+                "nba-play-by-play",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn player_awards(&self, params: NbaPlayerAwardsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-player-awards", &params, RequestOptions::default())
+            .call(
+                "nba-player-awards",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1106,7 +1193,11 @@ impl NbaApi {
         params: NbaPlayerBioStatsParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-player-bio-stats", &params, RequestOptions::default())
+            .call(
+                "nba-player-bio-stats",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1125,7 +1216,11 @@ impl NbaApi {
 
     pub async fn player_clutch(&self, params: NbaPlayerClutchParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-player-clutch", &params, RequestOptions::default())
+            .call(
+                "nba-player-clutch",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1134,7 +1229,11 @@ impl NbaApi {
         params: NbaPlayerCompareParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-player-compare", &params, RequestOptions::default())
+            .call(
+                "nba-player-compare",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1208,7 +1307,11 @@ impl NbaApi {
         params: NbaPlayerDashPtRebParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-player-dash-pt-reb", &params, RequestOptions::default())
+            .call(
+                "nba-player-dash-pt-reb",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1230,13 +1333,21 @@ impl NbaApi {
         params: NbaPlayerGameLogsParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-player-game-logs", &params, RequestOptions::default())
+            .call(
+                "nba-player-game-logs",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn player_info(&self, params: NbaPlayerInfoParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-player-info", &params, RequestOptions::default())
+            .call(
+                "nba-player-info",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1245,7 +1356,11 @@ impl NbaApi {
         params: NbaPlayerProfileV2Params,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-player-profile-v2", &params, RequestOptions::default())
+            .call(
+                "nba-player-profile-v2",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1254,13 +1369,21 @@ impl NbaApi {
         params: NbaPlayerPtShotParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-player-pt-shot", &params, RequestOptions::default())
+            .call(
+                "nba-player-pt-shot",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn player_stats(&self, params: NbaPlayerStatsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-player-stats", &params, RequestOptions::default())
+            .call(
+                "nba-player-stats",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1279,7 +1402,11 @@ impl NbaApi {
 
     pub async fn players(&self, params: NbaPlayersParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-players", &params, RequestOptions::default())
+            .call(
+                "nba-players",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1288,7 +1415,11 @@ impl NbaApi {
         params: NbaPlayoffPictureParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-playoff-picture", &params, RequestOptions::default())
+            .call(
+                "nba-playoff-picture",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1297,37 +1428,61 @@ impl NbaApi {
         params: NbaPlayoffSeriesParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-playoff-series", &params, RequestOptions::default())
+            .call(
+                "nba-playoff-series",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn pt_defend(&self, params: NbaPtDefendParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-pt-defend", &params, RequestOptions::default())
+            .call(
+                "nba-pt-defend",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn pt_stats(&self, params: NbaPtStatsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-pt-stats", &params, RequestOptions::default())
+            .call(
+                "nba-pt-stats",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn scoreboard(&self, params: NbaScoreboardParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-scoreboard", &params, RequestOptions::default())
+            .call(
+                "nba-scoreboard",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn shot_chart(&self, params: NbaShotChartParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-shot-chart", &params, RequestOptions::default())
+            .call(
+                "nba-shot-chart",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn standings(&self, params: NbaStandingsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-standings", &params, RequestOptions::default())
+            .call(
+                "nba-standings",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1336,7 +1491,11 @@ impl NbaApi {
         params: NbaSynergyPlayTypesParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-synergy-play-types", &params, RequestOptions::default())
+            .call(
+                "nba-synergy-play-types",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1397,7 +1556,11 @@ impl NbaApi {
         params: NbaTeamDashPtPassParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-team-dash-pt-pass", &params, RequestOptions::default())
+            .call(
+                "nba-team-dash-pt-pass",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1406,7 +1569,11 @@ impl NbaApi {
         params: NbaTeamDashPtRebParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-team-dash-pt-reb", &params, RequestOptions::default())
+            .call(
+                "nba-team-dash-pt-reb",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1415,13 +1582,21 @@ impl NbaApi {
         params: NbaTeamDashPtShotsParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-team-dash-pt-shots", &params, RequestOptions::default())
+            .call(
+                "nba-team-dash-pt-shots",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn team_details(&self, params: NbaTeamDetailsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-team-details", &params, RequestOptions::default())
+            .call(
+                "nba-team-details",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1430,7 +1605,11 @@ impl NbaApi {
         params: NbaTeamGameLogsParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-team-game-logs", &params, RequestOptions::default())
+            .call(
+                "nba-team-game-logs",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1439,25 +1618,41 @@ impl NbaApi {
         params: NbaTeamInfoCommonParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-team-info-common", &params, RequestOptions::default())
+            .call(
+                "nba-team-info-common",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn team_on_off(&self, params: NbaTeamOnOffParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-team-on-off", &params, RequestOptions::default())
+            .call(
+                "nba-team-on-off",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn team_pt_shot(&self, params: NbaTeamPtShotParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-team-pt-shot", &params, RequestOptions::default())
+            .call(
+                "nba-team-pt-shot",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn team_roster(&self, params: NbaTeamRosterParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-team-roster", &params, RequestOptions::default())
+            .call(
+                "nba-team-roster",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1476,7 +1671,11 @@ impl NbaApi {
 
     pub async fn team_stats(&self, params: NbaTeamStatsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-team-stats", &params, RequestOptions::default())
+            .call(
+                "nba-team-stats",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -1485,13 +1684,22 @@ impl NbaApi {
         params: NbaTeamStatsLeadersParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-team-stats-leaders", &params, RequestOptions::default())
+            .call(
+                "nba-team-stats-leaders",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
     pub async fn team_years(&self, params: NbaTeamYearsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call("nba-team-years", &params, RequestOptions::default())
+            .call(
+                "nba-team-years",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
+
 }

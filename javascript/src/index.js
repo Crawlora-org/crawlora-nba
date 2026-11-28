@@ -9,7 +9,7 @@ import {
 
 export class NBAClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-nba-js/0.1.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-nba-js/0.1.1" });
     this["boxScore"] = (...args) => this.request("nba-box-score", ...args);
     this["boxScoreAdvanced"] = (...args) => this.request("nba-box-score-advanced", ...args);
     this["boxScoreDefensive"] = (...args) => this.request("nba-box-score-defensive", ...args);
@@ -92,5 +92,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 export default NBAClient;
