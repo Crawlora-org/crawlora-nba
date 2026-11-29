@@ -21,6 +21,18 @@ impl Services {
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct NbaAllTimeLeadersParams {
+    #[serde(rename = "league_id", skip_serializing_if = "Option::is_none")]
+    pub league_id: Option<String>,
+    #[serde(rename = "per_mode", skip_serializing_if = "Option::is_none")]
+    pub per_mode: Option<String>,
+    #[serde(rename = "season_type", skip_serializing_if = "Option::is_none")]
+    pub season_type: Option<String>,
+    #[serde(rename = "top_x", skip_serializing_if = "Option::is_none")]
+    pub top_x: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
 pub struct NbaBoxScoreParams {
     #[serde(rename = "game_id", skip_serializing_if = "Option::is_none")]
     pub game_id: Option<String>,
@@ -60,6 +72,12 @@ pub struct NbaBoxScoreFourFactorsParams {
     pub start_period: Option<i64>,
     #[serde(rename = "end_period", skip_serializing_if = "Option::is_none")]
     pub end_period: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct NbaBoxScoreMatchupsParams {
+    #[serde(rename = "game_id", skip_serializing_if = "Option::is_none")]
+    pub game_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -124,11 +142,55 @@ pub struct NbaCommonAllPlayersParams {
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct NbaCupStandingsParams {
+    #[serde(rename = "league_id", skip_serializing_if = "Option::is_none")]
+    pub league_id: Option<String>,
+    #[serde(rename = "season", skip_serializing_if = "Option::is_none")]
+    pub season: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
 pub struct NbaDraftCombineAnthroParams {
     #[serde(rename = "season_year", skip_serializing_if = "Option::is_none")]
     pub season_year: Option<String>,
     #[serde(rename = "league_id", skip_serializing_if = "Option::is_none")]
     pub league_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct NbaDraftCombineDrillsParams {
+    #[serde(rename = "season_year", skip_serializing_if = "Option::is_none")]
+    pub season_year: Option<String>,
+    #[serde(rename = "league_id", skip_serializing_if = "Option::is_none")]
+    pub league_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct NbaDraftCombineSpotShootingParams {
+    #[serde(rename = "season_year", skip_serializing_if = "Option::is_none")]
+    pub season_year: Option<String>,
+    #[serde(rename = "league_id", skip_serializing_if = "Option::is_none")]
+    pub league_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct NbaDraftHistoryParams {
+    #[serde(rename = "league_id", skip_serializing_if = "Option::is_none")]
+    pub league_id: Option<String>,
+    #[serde(rename = "season", skip_serializing_if = "Option::is_none")]
+    pub season: Option<String>,
+    #[serde(rename = "team_id", skip_serializing_if = "Option::is_none")]
+    pub team_id: Option<i64>,
+    #[serde(rename = "round_num", skip_serializing_if = "Option::is_none")]
+    pub round_num: Option<i64>,
+    #[serde(rename = "round_pick", skip_serializing_if = "Option::is_none")]
+    pub round_pick: Option<i64>,
+    #[serde(rename = "overall_pick", skip_serializing_if = "Option::is_none")]
+    pub overall_pick: Option<i64>,
+    #[serde(rename = "top_x", skip_serializing_if = "Option::is_none")]
+    pub top_x: Option<i64>,
+    #[serde(rename = "college", skip_serializing_if = "Option::is_none")]
+    pub college: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -149,6 +211,178 @@ pub struct NbaFranchiseHistoryParams {
 pub struct NbaGameDetailParams {
     #[serde(rename = "game_id", skip_serializing_if = "Option::is_none")]
     pub game_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct NbaGameFinderParams {
+    #[serde(rename = "player_or_team", skip_serializing_if = "Option::is_none")]
+    pub player_or_team: Option<String>,
+    #[serde(rename = "league_id", skip_serializing_if = "Option::is_none")]
+    pub league_id: Option<String>,
+    #[serde(rename = "season", skip_serializing_if = "Option::is_none")]
+    pub season: Option<String>,
+    #[serde(rename = "season_type", skip_serializing_if = "Option::is_none")]
+    pub season_type: Option<String>,
+    #[serde(rename = "date_from", skip_serializing_if = "Option::is_none")]
+    pub date_from: Option<String>,
+    #[serde(rename = "date_to", skip_serializing_if = "Option::is_none")]
+    pub date_to: Option<String>,
+    #[serde(rename = "team_id", skip_serializing_if = "Option::is_none")]
+    pub team_id: Option<i64>,
+    #[serde(rename = "vs_team_id", skip_serializing_if = "Option::is_none")]
+    pub vs_team_id: Option<i64>,
+    #[serde(rename = "player_id", skip_serializing_if = "Option::is_none")]
+    pub player_id: Option<i64>,
+    #[serde(rename = "outcome", skip_serializing_if = "Option::is_none")]
+    pub outcome: Option<String>,
+    #[serde(rename = "conference", skip_serializing_if = "Option::is_none")]
+    pub conference: Option<String>,
+    #[serde(rename = "vs_conference", skip_serializing_if = "Option::is_none")]
+    pub vs_conference: Option<String>,
+    #[serde(rename = "division", skip_serializing_if = "Option::is_none")]
+    pub division: Option<String>,
+    #[serde(rename = "vs_division", skip_serializing_if = "Option::is_none")]
+    pub vs_division: Option<String>,
+    #[serde(rename = "draft_year", skip_serializing_if = "Option::is_none")]
+    pub draft_year: Option<String>,
+    #[serde(rename = "draft_round", skip_serializing_if = "Option::is_none")]
+    pub draft_round: Option<i64>,
+    #[serde(rename = "draft_number", skip_serializing_if = "Option::is_none")]
+    pub draft_number: Option<i64>,
+    #[serde(rename = "gt_pts", skip_serializing_if = "Option::is_none")]
+    pub gt_pts: Option<f64>,
+    #[serde(rename = "lt_pts", skip_serializing_if = "Option::is_none")]
+    pub lt_pts: Option<f64>,
+    #[serde(rename = "eq_pts", skip_serializing_if = "Option::is_none")]
+    pub eq_pts: Option<f64>,
+    #[serde(rename = "gt_ast", skip_serializing_if = "Option::is_none")]
+    pub gt_ast: Option<f64>,
+    #[serde(rename = "lt_ast", skip_serializing_if = "Option::is_none")]
+    pub lt_ast: Option<f64>,
+    #[serde(rename = "eq_ast", skip_serializing_if = "Option::is_none")]
+    pub eq_ast: Option<f64>,
+    #[serde(rename = "gt_reb", skip_serializing_if = "Option::is_none")]
+    pub gt_reb: Option<f64>,
+    #[serde(rename = "lt_reb", skip_serializing_if = "Option::is_none")]
+    pub lt_reb: Option<f64>,
+    #[serde(rename = "eq_reb", skip_serializing_if = "Option::is_none")]
+    pub eq_reb: Option<f64>,
+    #[serde(rename = "gt_oreb", skip_serializing_if = "Option::is_none")]
+    pub gt_oreb: Option<f64>,
+    #[serde(rename = "lt_oreb", skip_serializing_if = "Option::is_none")]
+    pub lt_oreb: Option<f64>,
+    #[serde(rename = "eq_oreb", skip_serializing_if = "Option::is_none")]
+    pub eq_oreb: Option<f64>,
+    #[serde(rename = "gt_dreb", skip_serializing_if = "Option::is_none")]
+    pub gt_dreb: Option<f64>,
+    #[serde(rename = "lt_dreb", skip_serializing_if = "Option::is_none")]
+    pub lt_dreb: Option<f64>,
+    #[serde(rename = "eq_dreb", skip_serializing_if = "Option::is_none")]
+    pub eq_dreb: Option<f64>,
+    #[serde(rename = "gt_stl", skip_serializing_if = "Option::is_none")]
+    pub gt_stl: Option<f64>,
+    #[serde(rename = "lt_stl", skip_serializing_if = "Option::is_none")]
+    pub lt_stl: Option<f64>,
+    #[serde(rename = "eq_stl", skip_serializing_if = "Option::is_none")]
+    pub eq_stl: Option<f64>,
+    #[serde(rename = "gt_blk", skip_serializing_if = "Option::is_none")]
+    pub gt_blk: Option<f64>,
+    #[serde(rename = "lt_blk", skip_serializing_if = "Option::is_none")]
+    pub lt_blk: Option<f64>,
+    #[serde(rename = "eq_blk", skip_serializing_if = "Option::is_none")]
+    pub eq_blk: Option<f64>,
+    #[serde(rename = "gt_tov", skip_serializing_if = "Option::is_none")]
+    pub gt_tov: Option<f64>,
+    #[serde(rename = "lt_tov", skip_serializing_if = "Option::is_none")]
+    pub lt_tov: Option<f64>,
+    #[serde(rename = "eq_tov", skip_serializing_if = "Option::is_none")]
+    pub eq_tov: Option<f64>,
+    #[serde(rename = "gt_pf", skip_serializing_if = "Option::is_none")]
+    pub gt_pf: Option<f64>,
+    #[serde(rename = "lt_pf", skip_serializing_if = "Option::is_none")]
+    pub lt_pf: Option<f64>,
+    #[serde(rename = "eq_pf", skip_serializing_if = "Option::is_none")]
+    pub eq_pf: Option<f64>,
+    #[serde(rename = "gt_minutes", skip_serializing_if = "Option::is_none")]
+    pub gt_minutes: Option<f64>,
+    #[serde(rename = "lt_minutes", skip_serializing_if = "Option::is_none")]
+    pub lt_minutes: Option<f64>,
+    #[serde(rename = "eq_minutes", skip_serializing_if = "Option::is_none")]
+    pub eq_minutes: Option<f64>,
+    #[serde(rename = "gt_fgm", skip_serializing_if = "Option::is_none")]
+    pub gt_fgm: Option<f64>,
+    #[serde(rename = "lt_fgm", skip_serializing_if = "Option::is_none")]
+    pub lt_fgm: Option<f64>,
+    #[serde(rename = "eq_fgm", skip_serializing_if = "Option::is_none")]
+    pub eq_fgm: Option<f64>,
+    #[serde(rename = "gt_fga", skip_serializing_if = "Option::is_none")]
+    pub gt_fga: Option<f64>,
+    #[serde(rename = "lt_fga", skip_serializing_if = "Option::is_none")]
+    pub lt_fga: Option<f64>,
+    #[serde(rename = "eq_fga", skip_serializing_if = "Option::is_none")]
+    pub eq_fga: Option<f64>,
+    #[serde(rename = "gt_fg3m", skip_serializing_if = "Option::is_none")]
+    pub gt_fg3m: Option<f64>,
+    #[serde(rename = "lt_fg3m", skip_serializing_if = "Option::is_none")]
+    pub lt_fg3m: Option<f64>,
+    #[serde(rename = "eq_fg3m", skip_serializing_if = "Option::is_none")]
+    pub eq_fg3m: Option<f64>,
+    #[serde(rename = "gt_fg3a", skip_serializing_if = "Option::is_none")]
+    pub gt_fg3a: Option<f64>,
+    #[serde(rename = "lt_fg3a", skip_serializing_if = "Option::is_none")]
+    pub lt_fg3a: Option<f64>,
+    #[serde(rename = "eq_fg3a", skip_serializing_if = "Option::is_none")]
+    pub eq_fg3a: Option<f64>,
+    #[serde(rename = "gt_ftm", skip_serializing_if = "Option::is_none")]
+    pub gt_ftm: Option<f64>,
+    #[serde(rename = "lt_ftm", skip_serializing_if = "Option::is_none")]
+    pub lt_ftm: Option<f64>,
+    #[serde(rename = "eq_ftm", skip_serializing_if = "Option::is_none")]
+    pub eq_ftm: Option<f64>,
+    #[serde(rename = "gt_fta", skip_serializing_if = "Option::is_none")]
+    pub gt_fta: Option<f64>,
+    #[serde(rename = "lt_fta", skip_serializing_if = "Option::is_none")]
+    pub lt_fta: Option<f64>,
+    #[serde(rename = "eq_fta", skip_serializing_if = "Option::is_none")]
+    pub eq_fta: Option<f64>,
+    #[serde(rename = "gt_dd", skip_serializing_if = "Option::is_none")]
+    pub gt_dd: Option<f64>,
+    #[serde(rename = "lt_dd", skip_serializing_if = "Option::is_none")]
+    pub lt_dd: Option<f64>,
+    #[serde(rename = "eq_dd", skip_serializing_if = "Option::is_none")]
+    pub eq_dd: Option<f64>,
+    #[serde(rename = "gt_td", skip_serializing_if = "Option::is_none")]
+    pub gt_td: Option<f64>,
+    #[serde(rename = "lt_td", skip_serializing_if = "Option::is_none")]
+    pub lt_td: Option<f64>,
+    #[serde(rename = "eq_td", skip_serializing_if = "Option::is_none")]
+    pub eq_td: Option<f64>,
+    #[serde(rename = "gt_fg_pct", skip_serializing_if = "Option::is_none")]
+    pub gt_fg_pct: Option<f64>,
+    #[serde(rename = "lt_fg_pct", skip_serializing_if = "Option::is_none")]
+    pub lt_fg_pct: Option<f64>,
+    #[serde(rename = "eq_fg_pct", skip_serializing_if = "Option::is_none")]
+    pub eq_fg_pct: Option<f64>,
+    #[serde(rename = "gt_fg3_pct", skip_serializing_if = "Option::is_none")]
+    pub gt_fg3_pct: Option<f64>,
+    #[serde(rename = "lt_fg3_pct", skip_serializing_if = "Option::is_none")]
+    pub lt_fg3_pct: Option<f64>,
+    #[serde(rename = "eq_fg3_pct", skip_serializing_if = "Option::is_none")]
+    pub eq_fg3_pct: Option<f64>,
+    #[serde(rename = "gt_ft_pct", skip_serializing_if = "Option::is_none")]
+    pub gt_ft_pct: Option<f64>,
+    #[serde(rename = "lt_ft_pct", skip_serializing_if = "Option::is_none")]
+    pub lt_ft_pct: Option<f64>,
+    #[serde(rename = "eq_ft_pct", skip_serializing_if = "Option::is_none")]
+    pub eq_ft_pct: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct NbaGameRotationParams {
+    #[serde(rename = "game_id", skip_serializing_if = "Option::is_none")]
+    pub game_id: Option<String>,
+    #[serde(rename = "league_id", skip_serializing_if = "Option::is_none")]
+    pub league_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -233,6 +467,24 @@ pub struct NbaLeagueGameLogParams {
     pub player_or_team: Option<String>,
     #[serde(rename = "sorter", skip_serializing_if = "Option::is_none")]
     pub sorter: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct NbaLeagueLeadersParams {
+    #[serde(rename = "stat_category", skip_serializing_if = "Option::is_none")]
+    pub stat_category: Option<String>,
+    #[serde(rename = "league_id", skip_serializing_if = "Option::is_none")]
+    pub league_id: Option<String>,
+    #[serde(rename = "season", skip_serializing_if = "Option::is_none")]
+    pub season: Option<String>,
+    #[serde(rename = "season_type", skip_serializing_if = "Option::is_none")]
+    pub season_type: Option<String>,
+    #[serde(rename = "per_mode", skip_serializing_if = "Option::is_none")]
+    pub per_mode: Option<String>,
+    #[serde(rename = "scope", skip_serializing_if = "Option::is_none")]
+    pub scope: Option<String>,
+    #[serde(rename = "active_flag", skip_serializing_if = "Option::is_none")]
+    pub active_flag: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -342,7 +594,7 @@ pub struct NbaPlayerClutchParams {
     #[serde(rename = "ahead_behind", skip_serializing_if = "Option::is_none")]
     pub ahead_behind: Option<String>,
     #[serde(rename = "point_diff", skip_serializing_if = "Option::is_none")]
-    pub point_diff: Option<String>,
+    pub point_diff: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -521,6 +773,56 @@ pub struct NbaPlayerStatsParams {
     pub measure_type: Option<String>,
     #[serde(rename = "per_mode", skip_serializing_if = "Option::is_none")]
     pub per_mode: Option<String>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "outcome", skip_serializing_if = "Option::is_none")]
+    pub outcome: Option<String>,
+    #[serde(rename = "season_segment", skip_serializing_if = "Option::is_none")]
+    pub season_segment: Option<String>,
+    #[serde(rename = "game_segment", skip_serializing_if = "Option::is_none")]
+    pub game_segment: Option<String>,
+    #[serde(rename = "last_n_games", skip_serializing_if = "Option::is_none")]
+    pub last_n_games: Option<i64>,
+    #[serde(rename = "month", skip_serializing_if = "Option::is_none")]
+    pub month: Option<i64>,
+    #[serde(rename = "period", skip_serializing_if = "Option::is_none")]
+    pub period: Option<i64>,
+    #[serde(rename = "date_from", skip_serializing_if = "Option::is_none")]
+    pub date_from: Option<String>,
+    #[serde(rename = "date_to", skip_serializing_if = "Option::is_none")]
+    pub date_to: Option<String>,
+    #[serde(rename = "conference", skip_serializing_if = "Option::is_none")]
+    pub conference: Option<String>,
+    #[serde(rename = "vs_conference", skip_serializing_if = "Option::is_none")]
+    pub vs_conference: Option<String>,
+    #[serde(rename = "division", skip_serializing_if = "Option::is_none")]
+    pub division: Option<String>,
+    #[serde(rename = "vs_division", skip_serializing_if = "Option::is_none")]
+    pub vs_division: Option<String>,
+    #[serde(rename = "team_id", skip_serializing_if = "Option::is_none")]
+    pub team_id: Option<i64>,
+    #[serde(rename = "opponent_team_id", skip_serializing_if = "Option::is_none")]
+    pub opponent_team_id: Option<i64>,
+    #[serde(rename = "player_position", skip_serializing_if = "Option::is_none")]
+    pub player_position: Option<String>,
+    #[serde(rename = "starter_bench", skip_serializing_if = "Option::is_none")]
+    pub starter_bench: Option<String>,
+    #[serde(rename = "player_experience", skip_serializing_if = "Option::is_none")]
+    pub player_experience: Option<String>,
+    #[serde(rename = "plus_minus", skip_serializing_if = "Option::is_none")]
+    pub plus_minus: Option<String>,
+    #[serde(rename = "pace_adjust", skip_serializing_if = "Option::is_none")]
+    pub pace_adjust: Option<String>,
+    #[serde(rename = "shot_clock_range", skip_serializing_if = "Option::is_none")]
+    pub shot_clock_range: Option<String>,
+    #[serde(rename = "college", skip_serializing_if = "Option::is_none")]
+    pub college: Option<String>,
+    #[serde(rename = "country", skip_serializing_if = "Option::is_none")]
+    pub country: Option<String>,
+    #[serde(rename = "draft_year", skip_serializing_if = "Option::is_none")]
+    pub draft_year: Option<String>,
+    #[serde(rename = "draft_pick", skip_serializing_if = "Option::is_none")]
+    pub draft_pick: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -591,6 +893,8 @@ pub struct NbaPtStatsParams {
     pub per_mode: Option<String>,
     #[serde(rename = "pt_measure_type", skip_serializing_if = "Option::is_none")]
     pub pt_measure_type: Option<String>,
+    #[serde(rename = "player_or_team", skip_serializing_if = "Option::is_none")]
+    pub player_or_team: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -851,6 +1155,48 @@ pub struct NbaTeamStatsParams {
     pub measure_type: Option<String>,
     #[serde(rename = "per_mode", skip_serializing_if = "Option::is_none")]
     pub per_mode: Option<String>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "outcome", skip_serializing_if = "Option::is_none")]
+    pub outcome: Option<String>,
+    #[serde(rename = "season_segment", skip_serializing_if = "Option::is_none")]
+    pub season_segment: Option<String>,
+    #[serde(rename = "game_segment", skip_serializing_if = "Option::is_none")]
+    pub game_segment: Option<String>,
+    #[serde(rename = "last_n_games", skip_serializing_if = "Option::is_none")]
+    pub last_n_games: Option<i64>,
+    #[serde(rename = "month", skip_serializing_if = "Option::is_none")]
+    pub month: Option<i64>,
+    #[serde(rename = "period", skip_serializing_if = "Option::is_none")]
+    pub period: Option<i64>,
+    #[serde(rename = "date_from", skip_serializing_if = "Option::is_none")]
+    pub date_from: Option<String>,
+    #[serde(rename = "date_to", skip_serializing_if = "Option::is_none")]
+    pub date_to: Option<String>,
+    #[serde(rename = "conference", skip_serializing_if = "Option::is_none")]
+    pub conference: Option<String>,
+    #[serde(rename = "vs_conference", skip_serializing_if = "Option::is_none")]
+    pub vs_conference: Option<String>,
+    #[serde(rename = "division", skip_serializing_if = "Option::is_none")]
+    pub division: Option<String>,
+    #[serde(rename = "vs_division", skip_serializing_if = "Option::is_none")]
+    pub vs_division: Option<String>,
+    #[serde(rename = "team_id", skip_serializing_if = "Option::is_none")]
+    pub team_id: Option<i64>,
+    #[serde(rename = "opponent_team_id", skip_serializing_if = "Option::is_none")]
+    pub opponent_team_id: Option<i64>,
+    #[serde(rename = "player_position", skip_serializing_if = "Option::is_none")]
+    pub player_position: Option<String>,
+    #[serde(rename = "starter_bench", skip_serializing_if = "Option::is_none")]
+    pub starter_bench: Option<String>,
+    #[serde(rename = "player_experience", skip_serializing_if = "Option::is_none")]
+    pub player_experience: Option<String>,
+    #[serde(rename = "plus_minus", skip_serializing_if = "Option::is_none")]
+    pub plus_minus: Option<String>,
+    #[serde(rename = "pace_adjust", skip_serializing_if = "Option::is_none")]
+    pub pace_adjust: Option<String>,
+    #[serde(rename = "shot_clock_range", skip_serializing_if = "Option::is_none")]
+    pub shot_clock_range: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -881,6 +1227,15 @@ pub struct NbaApi {
 }
 
 impl NbaApi {
+    pub async fn all_time_leaders(
+        &self,
+        params: NbaAllTimeLeadersParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("nba-all-time-leaders", &params, RequestOptions::default())
+            .await
+    }
+
     pub async fn box_score(&self, params: NbaBoxScoreParams) -> Result<ApiResponse, Error> {
         self.inner
             .call("nba-box-score", &params, RequestOptions::default())
@@ -919,6 +1274,15 @@ impl NbaApi {
                 &params,
                 RequestOptions::default(),
             )
+            .await
+    }
+
+    pub async fn box_score_matchups(
+        &self,
+        params: NbaBoxScoreMatchupsParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("nba-box-score-matchups", &params, RequestOptions::default())
             .await
     }
 
@@ -980,6 +1344,12 @@ impl NbaApi {
             .await
     }
 
+    pub async fn cup_standings(&self, params: NbaCupStandingsParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("nba-cup-standings", &params, RequestOptions::default())
+            .await
+    }
+
     pub async fn draft_combine_anthro(
         &self,
         params: NbaDraftCombineAnthroParams,
@@ -990,6 +1360,38 @@ impl NbaApi {
                 &params,
                 RequestOptions::default(),
             )
+            .await
+    }
+
+    pub async fn draft_combine_drills(
+        &self,
+        params: NbaDraftCombineDrillsParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "nba-draft-combine-drills",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn draft_combine_spot_shooting(
+        &self,
+        params: NbaDraftCombineSpotShootingParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "nba-draft-combine-spot-shooting",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn draft_history(&self, params: NbaDraftHistoryParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("nba-draft-history", &params, RequestOptions::default())
             .await
     }
 
@@ -1011,6 +1413,18 @@ impl NbaApi {
     pub async fn game_detail(&self, params: NbaGameDetailParams) -> Result<ApiResponse, Error> {
         self.inner
             .call("nba-game-detail", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn game_finder(&self, params: NbaGameFinderParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("nba-game-finder", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn game_rotation(&self, params: NbaGameRotationParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("nba-game-rotation", &params, RequestOptions::default())
             .await
     }
 
@@ -1059,6 +1473,15 @@ impl NbaApi {
     ) -> Result<ApiResponse, Error> {
         self.inner
             .call("nba-league-game-log", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn league_leaders(
+        &self,
+        params: NbaLeagueLeadersParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("nba-league-leaders", &params, RequestOptions::default())
             .await
     }
 

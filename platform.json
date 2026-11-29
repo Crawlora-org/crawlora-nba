@@ -2,11 +2,11 @@
   "api_path_prefix": "/nba/",
   "async_class_name": "AsyncNBAClient",
   "class_name": "NBAClient",
-  "contract_revision": "sha256:343b4e2ca3bea9fd723ed7fa4522b82cbfcf68cc70aec065ce0692310568d3e9",
+  "contract_revision": "sha256:8a0e7e8a299ab7a8eb462aeb2dfab24d2452580e0f0d964ee5851aa31976f904",
   "display_name": "NBA",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-nba",
-  "golang_version": "0.1.1",
+  "golang_version": "0.2.0",
   "group_name": "nba",
   "java_description": "Java client for Crawlora's hosted NBA API, with games, standings, player and team statistics, play-by-play, and dashboards. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-nba",
@@ -17,10 +17,28 @@
   "php_repository": "https://github.com/Crawlora-org/crawlora-nba",
   "platform": "nba",
   "python_name": "crawlora-nba",
+  "releases": [
+    {
+      "changes": [
+        "Added operations: nba-all-time-leaders, nba-box-score-matchups, nba-cup-standings, nba-draft-combine-drills, nba-draft-combine-spot-shooting, nba-draft-history, nba-game-finder, nba-game-rotation, nba-league-leaders.",
+        "Updated operation contracts: nba-enums, nba-homepage-leaders, nba-homepage-v2, nba-lineups, nba-player-clutch, nba-player-stats, nba-pt-defend, nba-pt-stats, nba-shot-chart, nba-synergy-play-types, nba-team-shot-locations, nba-team-stats, nba-team-stats-leaders."
+      ],
+      "date": "2026-11-29",
+      "version": "0.2.0"
+    },
+    {
+      "changes": [
+        "Initial NBA platform clients for Crawlora's hosted API across JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust.",
+        "Includes typed endpoint methods generated from contract revision `sha256:343b4e2ca3bea9fd723ed7fa4522b82cbfcf68cc70aec065ce0692310568d3e9`."
+      ],
+      "date": "2026-10-07",
+      "version": "0.1.1"
+    }
+  ],
   "repository": "https://github.com/Crawlora-org/crawlora-nba",
   "ruby_gem_name": "crawlora-nba",
   "rust_crate_name": "crawlora-nba",
   "rust_module_name": "crawlora_nba",
-  "source_contract_sha256": "6d9ad367d456c0d032894f04848a710659280844d5a58fd4259dde6690027a48",
-  "version": "0.1.1"
+  "source_contract_sha256": "1bd4a5a5016d82f4e03982650091822d9fd32cb21ffb925df507fba88b609922",
+  "version": "0.2.0"
 }

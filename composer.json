@@ -1,6 +1,6 @@
 {
   "name": "crawlora/nba",
-  "description": "Crawlora NBA API client with 70 endpoints for games, standings, player and team statistics, play-by-play, and dashboards",
+  "description": "Crawlora NBA API client with 79 endpoints for games, standings, player and team statistics, play-by-play, and dashboards",
   "keywords": [
     "crawlora",
     "api-client",

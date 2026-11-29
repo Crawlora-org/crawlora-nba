@@ -15,12 +15,12 @@ class PlatformClientTest < Minitest::Test
       transport: transport
     )
 
-    result = client.request("nba-box-score", JSON.parse("{\"game_id\": \"sample\"}"))
+    result = client.request("nba-all-time-leaders", JSON.parse("{}"))
     assert_equal({ "ok" => true }, result)
     assert_equal 1, calls.length
     assert_includes calls.first[0], "/nba/"
     assert_equal ["test-key"], calls.first[1]["x-api-key"]
-    assert_equal 70, Crawlora::Nba::Client.operation_count
+    assert_equal 79, Crawlora::Nba::Client.operation_count
     default_client = Crawlora::Nba::Client.new(api_key: "test-key", transport: transport)
     assert_equal "https://api.crawlora.net/api/v1", default_client.base_url
     assert_raises(Crawlora::Nba::Errors::ClientError) do

@@ -9,21 +9,29 @@ import {
 
 export class NBAClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-nba-js/0.1.1" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-nba-js/0.2.0" });
+    this["allTimeLeaders"] = (...args) => this.request("nba-all-time-leaders", ...args);
     this["boxScore"] = (...args) => this.request("nba-box-score", ...args);
     this["boxScoreAdvanced"] = (...args) => this.request("nba-box-score-advanced", ...args);
     this["boxScoreDefensive"] = (...args) => this.request("nba-box-score-defensive", ...args);
     this["boxScoreFourFactors"] = (...args) => this.request("nba-box-score-four-factors", ...args);
+    this["boxScoreMatchups"] = (...args) => this.request("nba-box-score-matchups", ...args);
     this["boxScoreMisc"] = (...args) => this.request("nba-box-score-misc", ...args);
     this["boxScorePlayerTrack"] = (...args) => this.request("nba-box-score-player-track", ...args);
     this["boxScoreScoring"] = (...args) => this.request("nba-box-score-scoring", ...args);
     this["boxScoreSummary"] = (...args) => this.request("nba-box-score-summary", ...args);
     this["boxScoreUsage"] = (...args) => this.request("nba-box-score-usage", ...args);
     this["commonAllPlayers"] = (...args) => this.request("nba-common-all-players", ...args);
+    this["cupStandings"] = (...args) => this.request("nba-cup-standings", ...args);
     this["draftCombineAnthro"] = (...args) => this.request("nba-draft-combine-anthro", ...args);
+    this["draftCombineDrills"] = (...args) => this.request("nba-draft-combine-drills", ...args);
+    this["draftCombineSpotShooting"] = (...args) => this.request("nba-draft-combine-spot-shooting", ...args);
+    this["draftHistory"] = (...args) => this.request("nba-draft-history", ...args);
     this["enums"] = (...args) => this.request("nba-enums", ...args);
     this["franchiseHistory"] = (...args) => this.request("nba-franchise-history", ...args);
     this["gameDetail"] = (...args) => this.request("nba-game-detail", ...args);
+    this["gameFinder"] = (...args) => this.request("nba-game-finder", ...args);
+    this["gameRotation"] = (...args) => this.request("nba-game-rotation", ...args);
     this["games"] = (...args) => this.request("nba-games", ...args);
     this["homepageLeaders"] = (...args) => this.request("nba-homepage-leaders", ...args);
     this["homepageV2"] = (...args) => this.request("nba-homepage-v2", ...args);
@@ -31,6 +39,7 @@ export class NBAClient extends CrawloraClient {
     this["hustleStats"] = (...args) => this.request("nba-hustle-stats", ...args);
     this["hustleTeam"] = (...args) => this.request("nba-hustle-team", ...args);
     this["leagueGameLog"] = (...args) => this.request("nba-league-game-log", ...args);
+    this["leagueLeaders"] = (...args) => this.request("nba-league-leaders", ...args);
     this["lineupShotChart"] = (...args) => this.request("nba-lineup-shot-chart", ...args);
     this["lineups"] = (...args) => this.request("nba-lineups", ...args);
     this["news"] = (...args) => this.request("nba-news", ...args);
@@ -92,5 +101,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.1.1";
+export const VERSION = "0.2.0";
 export default NBAClient;

@@ -1,21 +1,29 @@
 {
   "platform": "nba",
-  "operationCount": 70,
+  "operationCount": 79,
   "operationIds": [
+    "nba-all-time-leaders",
     "nba-box-score",
     "nba-box-score-advanced",
     "nba-box-score-defensive",
     "nba-box-score-four-factors",
+    "nba-box-score-matchups",
     "nba-box-score-misc",
     "nba-box-score-player-track",
     "nba-box-score-scoring",
     "nba-box-score-summary",
     "nba-box-score-usage",
     "nba-common-all-players",
+    "nba-cup-standings",
     "nba-draft-combine-anthro",
+    "nba-draft-combine-drills",
+    "nba-draft-combine-spot-shooting",
+    "nba-draft-history",
     "nba-enums",
     "nba-franchise-history",
     "nba-game-detail",
+    "nba-game-finder",
+    "nba-game-rotation",
     "nba-games",
     "nba-homepage-leaders",
     "nba-homepage-v2",
@@ -23,6 +31,7 @@
     "nba-hustle-stats",
     "nba-hustle-team",
     "nba-league-game-log",
+    "nba-league-leaders",
     "nba-lineup-shot-chart",
     "nba-lineups",
     "nba-news",
@@ -74,20 +83,28 @@
     "nba-team-years"
   ],
   "methods": {
+    "all_time_leaders": "nba-all-time-leaders",
     "box_score": "nba-box-score",
     "box_score_advanced": "nba-box-score-advanced",
     "box_score_defensive": "nba-box-score-defensive",
     "box_score_four_factors": "nba-box-score-four-factors",
+    "box_score_matchups": "nba-box-score-matchups",
     "box_score_misc": "nba-box-score-misc",
     "box_score_player_track": "nba-box-score-player-track",
     "box_score_scoring": "nba-box-score-scoring",
     "box_score_summary": "nba-box-score-summary",
     "box_score_usage": "nba-box-score-usage",
     "common_all_players": "nba-common-all-players",
+    "cup_standings": "nba-cup-standings",
     "draft_combine_anthro": "nba-draft-combine-anthro",
+    "draft_combine_drills": "nba-draft-combine-drills",
+    "draft_combine_spot_shooting": "nba-draft-combine-spot-shooting",
+    "draft_history": "nba-draft-history",
     "enums": "nba-enums",
     "franchise_history": "nba-franchise-history",
     "game_detail": "nba-game-detail",
+    "game_finder": "nba-game-finder",
+    "game_rotation": "nba-game-rotation",
     "games": "nba-games",
     "homepage_leaders": "nba-homepage-leaders",
     "homepage_v2": "nba-homepage-v2",
@@ -95,6 +112,7 @@
     "hustle_stats": "nba-hustle-stats",
     "hustle_team": "nba-hustle-team",
     "league_game_log": "nba-league-game-log",
+    "league_leaders": "nba-league-leaders",
     "lineup_shot_chart": "nba-lineup-shot-chart",
     "lineups": "nba-lineups",
     "news": "nba-news",
@@ -146,6 +164,100 @@
     "team_years": "nba-team-years"
   },
   "operations": {
+    "nba-all-time-leaders": {
+      "id": "nba-all-time-leaders",
+      "method": "GET",
+      "path": "/nba/all-time-leaders",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "league_id",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "00"
+          ]
+        },
+        {
+          "name": "per_mode",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "PerGame",
+            "Totals"
+          ]
+        },
+        {
+          "name": "season_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Regular Season",
+            "Playoffs",
+            "Pre Season",
+            "All Star"
+          ]
+        },
+        {
+          "name": "top_x",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "League id; only 00 (NBA) is verified",
+          "enum": [
+            "00"
+          ],
+          "in": "query",
+          "name": "league_id",
+          "type": "string",
+          "x-example": "00"
+        },
+        {
+          "description": "Aggregation; defaults to PerGame",
+          "enum": [
+            "PerGame",
+            "Totals"
+          ],
+          "in": "query",
+          "name": "per_mode",
+          "type": "string",
+          "x-example": "Totals"
+        },
+        {
+          "description": "Season type",
+          "enum": [
+            "Regular Season",
+            "Playoffs",
+            "Pre Season",
+            "All Star"
+          ],
+          "in": "query",
+          "name": "season_type",
+          "type": "string",
+          "x-example": "Regular Season"
+        },
+        {
+          "description": "Players per statistic, 1 to 5000; defaults to 10",
+          "in": "query",
+          "maximum": 5000,
+          "minimum": 1,
+          "name": "top_x",
+          "type": "integer",
+          "x-example": 10
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
     "nba-box-score": {
       "id": "nba-box-score",
       "method": "GET",
@@ -391,6 +503,38 @@
           "name": "end_period",
           "type": "integer",
           "x-example": 14
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nba-box-score-matchups": {
+      "id": "nba-box-score-matchups",
+      "method": "GET",
+      "path": "/nba/box-score-matchups",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ten-digit game id from nba-scoreboard or nba-game-finder",
+          "in": "query",
+          "name": "game_id",
+          "required": true,
+          "type": "string",
+          "x-example": "0022600196"
         }
       ],
       "produces": [
@@ -745,6 +889,54 @@
         "ApiKeyAuth"
       ]
     },
+    "nba-cup-standings": {
+      "id": "nba-cup-standings",
+      "method": "GET",
+      "path": "/nba/cup-standings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "league_id",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "00"
+          ]
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "League id; only 00 (NBA) is verified",
+          "enum": [
+            "00"
+          ],
+          "in": "query",
+          "name": "league_id",
+          "type": "string",
+          "x-example": "00"
+        },
+        {
+          "description": "Season in YYYY-YY form from 2023-24 on; defaults to the current season",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "2025-26"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
     "nba-draft-combine-anthro": {
       "id": "nba-draft-combine-anthro",
       "method": "GET",
@@ -786,6 +978,234 @@
           "name": "league_id",
           "type": "string",
           "x-example": "00"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nba-draft-combine-drills": {
+      "id": "nba-draft-combine-drills",
+      "method": "GET",
+      "path": "/nba/draft-combine-drills",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season_year",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "league_id",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "00"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit draft year",
+          "in": "query",
+          "name": "season_year",
+          "required": true,
+          "type": "string",
+          "x-example": "2025"
+        },
+        {
+          "description": "League id; only 00 (NBA) is verified",
+          "enum": [
+            "00"
+          ],
+          "in": "query",
+          "name": "league_id",
+          "type": "string",
+          "x-example": "00"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nba-draft-combine-spot-shooting": {
+      "id": "nba-draft-combine-spot-shooting",
+      "method": "GET",
+      "path": "/nba/draft-combine-spot-shooting",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season_year",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "league_id",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "00"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit draft year",
+          "in": "query",
+          "name": "season_year",
+          "required": true,
+          "type": "string",
+          "x-example": "2025"
+        },
+        {
+          "description": "League id; only 00 (NBA) is verified",
+          "enum": [
+            "00"
+          ],
+          "in": "query",
+          "name": "league_id",
+          "type": "string",
+          "x-example": "00"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nba-draft-history": {
+      "id": "nba-draft-history",
+      "method": "GET",
+      "path": "/nba/draft-history",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "league_id",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "00"
+          ]
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "team_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "round_num",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "round_pick",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "overall_pick",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "top_x",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "college",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "League id; only 00 (NBA) is verified",
+          "enum": [
+            "00"
+          ],
+          "in": "query",
+          "name": "league_id",
+          "type": "string",
+          "x-example": "00"
+        },
+        {
+          "description": "Four-digit draft year; omit for every draft",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "2025"
+        },
+        {
+          "description": "Keeps the picks one team made; from nba-standings",
+          "in": "query",
+          "name": "team_id",
+          "type": "integer",
+          "x-example": 1610612747
+        },
+        {
+          "description": "Draft round, 1 to 10",
+          "in": "query",
+          "maximum": 10,
+          "minimum": 1,
+          "name": "round_num",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Pick number within the round, 1 to 300",
+          "in": "query",
+          "maximum": 300,
+          "minimum": 1,
+          "name": "round_pick",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Overall pick number, 1 to 300",
+          "in": "query",
+          "maximum": 300,
+          "minimum": 1,
+          "name": "overall_pick",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Keeps the first N overall picks of each draft, 1 to 1000",
+          "in": "query",
+          "maximum": 1000,
+          "minimum": 1,
+          "name": "top_x",
+          "type": "integer",
+          "x-example": 5
+        },
+        {
+          "description": "Organization name exactly as the source spells it",
+          "in": "query",
+          "name": "college",
+          "type": "string",
+          "x-example": "Duke"
         }
       ],
       "produces": [
@@ -891,6 +1311,1059 @@
         "ApiKeyAuth"
       ]
     },
+    "nba-game-finder": {
+      "id": "nba-game-finder",
+      "method": "GET",
+      "path": "/nba/game-finder",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "player_or_team",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "T",
+            "P"
+          ]
+        },
+        {
+          "name": "league_id",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "00"
+          ]
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "season_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Regular Season",
+            "Playoffs",
+            "Pre Season",
+            "All Star",
+            "PlayIn"
+          ]
+        },
+        {
+          "name": "date_from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "date_to",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "team_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "vs_team_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "player_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "outcome",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "W",
+            "L"
+          ]
+        },
+        {
+          "name": "conference",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "East",
+            "West"
+          ]
+        },
+        {
+          "name": "vs_conference",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "East",
+            "West"
+          ]
+        },
+        {
+          "name": "division",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ]
+        },
+        {
+          "name": "vs_division",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ]
+        },
+        {
+          "name": "draft_year",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "draft_round",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "draft_number",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "gt_pts",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_pts",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_pts",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_ast",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_ast",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_ast",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_reb",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_reb",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_reb",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_oreb",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_oreb",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_oreb",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_dreb",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_dreb",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_dreb",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_stl",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_stl",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_stl",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_blk",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_blk",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_blk",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_tov",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_tov",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_tov",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_pf",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_pf",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_pf",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_minutes",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_minutes",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_minutes",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_fgm",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_fgm",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_fgm",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_fga",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_fga",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_fga",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_fg3m",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_fg3m",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_fg3m",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_fg3a",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_fg3a",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_fg3a",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_ftm",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_ftm",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_ftm",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_fta",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_fta",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_fta",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_dd",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_dd",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_dd",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_td",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_td",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_td",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_fg_pct",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_fg_pct",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_fg_pct",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_fg3_pct",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_fg3_pct",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_fg3_pct",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "gt_ft_pct",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lt_ft_pct",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "eq_ft_pct",
+          "in": "query",
+          "type": "number"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "T for team-game rows, P for player-game rows; defaults to T",
+          "enum": [
+            "T",
+            "P"
+          ],
+          "in": "query",
+          "name": "player_or_team",
+          "type": "string",
+          "x-example": "T"
+        },
+        {
+          "description": "League id; only 00 (NBA) is verified",
+          "enum": [
+            "00"
+          ],
+          "in": "query",
+          "name": "league_id",
+          "type": "string",
+          "x-example": "00"
+        },
+        {
+          "description": "Season in YYYY-YY form; defaults to the current season unless a date range is set",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "2025-26"
+        },
+        {
+          "description": "Season type; omit for every type",
+          "enum": [
+            "Regular Season",
+            "Playoffs",
+            "Pre Season",
+            "All Star",
+            "PlayIn"
+          ],
+          "in": "query",
+          "name": "season_type",
+          "type": "string",
+          "x-example": "Regular Season"
+        },
+        {
+          "description": "First game date, MM/DD/YYYY",
+          "in": "query",
+          "name": "date_from",
+          "type": "string",
+          "x-example": "01/01/2026"
+        },
+        {
+          "description": "Last game date, MM/DD/YYYY",
+          "in": "query",
+          "name": "date_to",
+          "type": "string",
+          "x-example": "01/31/2026"
+        },
+        {
+          "description": "Team id; keeps that team's games",
+          "in": "query",
+          "name": "team_id",
+          "type": "integer",
+          "x-example": 1610612747
+        },
+        {
+          "description": "Opponent team id",
+          "in": "query",
+          "name": "vs_team_id",
+          "type": "integer",
+          "x-example": 1610612738
+        },
+        {
+          "description": "Player id; keeps games that player played",
+          "in": "query",
+          "name": "player_id",
+          "type": "integer",
+          "x-example": 2544
+        },
+        {
+          "description": "W for wins, L for losses",
+          "enum": [
+            "W",
+            "L"
+          ],
+          "in": "query",
+          "name": "outcome",
+          "type": "string",
+          "x-example": "W"
+        },
+        {
+          "description": "Team conference",
+          "enum": [
+            "East",
+            "West"
+          ],
+          "in": "query",
+          "name": "conference",
+          "type": "string",
+          "x-example": "West"
+        },
+        {
+          "description": "Opponent conference",
+          "enum": [
+            "East",
+            "West"
+          ],
+          "in": "query",
+          "name": "vs_conference",
+          "type": "string",
+          "x-example": "East"
+        },
+        {
+          "description": "Team division",
+          "enum": [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ],
+          "in": "query",
+          "name": "division",
+          "type": "string",
+          "x-example": "Pacific"
+        },
+        {
+          "description": "Opponent division",
+          "enum": [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ],
+          "in": "query",
+          "name": "vs_division",
+          "type": "string",
+          "x-example": "Atlantic"
+        },
+        {
+          "description": "Four-digit draft year of the player; use with player_or_team=P",
+          "in": "query",
+          "name": "draft_year",
+          "type": "string",
+          "x-example": "2018"
+        },
+        {
+          "description": "Draft round of the player, 1 to 10; use with player_or_team=P",
+          "in": "query",
+          "maximum": 10,
+          "minimum": 1,
+          "name": "draft_round",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Overall draft pick of the player, 1 to 300; use with player_or_team=P",
+          "in": "query",
+          "maximum": 300,
+          "minimum": 1,
+          "name": "draft_number",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Player points at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_pts",
+          "type": "number"
+        },
+        {
+          "description": "Player points below this value (strict)",
+          "in": "query",
+          "name": "lt_pts",
+          "type": "number"
+        },
+        {
+          "description": "Player points equal to this value",
+          "in": "query",
+          "name": "eq_pts",
+          "type": "number"
+        },
+        {
+          "description": "Player assists at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_ast",
+          "type": "number"
+        },
+        {
+          "description": "Player assists below this value (strict)",
+          "in": "query",
+          "name": "lt_ast",
+          "type": "number"
+        },
+        {
+          "description": "Player assists equal to this value",
+          "in": "query",
+          "name": "eq_ast",
+          "type": "number"
+        },
+        {
+          "description": "Player rebounds at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_reb",
+          "type": "number"
+        },
+        {
+          "description": "Player rebounds below this value (strict)",
+          "in": "query",
+          "name": "lt_reb",
+          "type": "number"
+        },
+        {
+          "description": "Player rebounds equal to this value",
+          "in": "query",
+          "name": "eq_reb",
+          "type": "number"
+        },
+        {
+          "description": "Player offensive rebounds at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_oreb",
+          "type": "number"
+        },
+        {
+          "description": "Player offensive rebounds below this value (strict)",
+          "in": "query",
+          "name": "lt_oreb",
+          "type": "number"
+        },
+        {
+          "description": "Player offensive rebounds equal to this value",
+          "in": "query",
+          "name": "eq_oreb",
+          "type": "number"
+        },
+        {
+          "description": "Player defensive rebounds at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_dreb",
+          "type": "number"
+        },
+        {
+          "description": "Player defensive rebounds below this value (strict)",
+          "in": "query",
+          "name": "lt_dreb",
+          "type": "number"
+        },
+        {
+          "description": "Player defensive rebounds equal to this value",
+          "in": "query",
+          "name": "eq_dreb",
+          "type": "number"
+        },
+        {
+          "description": "Player steals at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_stl",
+          "type": "number"
+        },
+        {
+          "description": "Player steals below this value (strict)",
+          "in": "query",
+          "name": "lt_stl",
+          "type": "number"
+        },
+        {
+          "description": "Player steals equal to this value",
+          "in": "query",
+          "name": "eq_stl",
+          "type": "number"
+        },
+        {
+          "description": "Player blocks at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_blk",
+          "type": "number"
+        },
+        {
+          "description": "Player blocks below this value (strict)",
+          "in": "query",
+          "name": "lt_blk",
+          "type": "number"
+        },
+        {
+          "description": "Player blocks equal to this value",
+          "in": "query",
+          "name": "eq_blk",
+          "type": "number"
+        },
+        {
+          "description": "Player turnovers at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_tov",
+          "type": "number"
+        },
+        {
+          "description": "Player turnovers below this value (strict)",
+          "in": "query",
+          "name": "lt_tov",
+          "type": "number"
+        },
+        {
+          "description": "Player turnovers equal to this value",
+          "in": "query",
+          "name": "eq_tov",
+          "type": "number"
+        },
+        {
+          "description": "Player personal fouls at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_pf",
+          "type": "number"
+        },
+        {
+          "description": "Player personal fouls below this value (strict)",
+          "in": "query",
+          "name": "lt_pf",
+          "type": "number"
+        },
+        {
+          "description": "Player personal fouls equal to this value",
+          "in": "query",
+          "name": "eq_pf",
+          "type": "number"
+        },
+        {
+          "description": "Player minutes at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_minutes",
+          "type": "number"
+        },
+        {
+          "description": "Player minutes below this value (strict)",
+          "in": "query",
+          "name": "lt_minutes",
+          "type": "number"
+        },
+        {
+          "description": "Player minutes equal to this value",
+          "in": "query",
+          "name": "eq_minutes",
+          "type": "number"
+        },
+        {
+          "description": "Player field goals made at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_fgm",
+          "type": "number"
+        },
+        {
+          "description": "Player field goals made below this value (strict)",
+          "in": "query",
+          "name": "lt_fgm",
+          "type": "number"
+        },
+        {
+          "description": "Player field goals made equal to this value",
+          "in": "query",
+          "name": "eq_fgm",
+          "type": "number"
+        },
+        {
+          "description": "Player field goals attempted at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_fga",
+          "type": "number"
+        },
+        {
+          "description": "Player field goals attempted below this value (strict)",
+          "in": "query",
+          "name": "lt_fga",
+          "type": "number"
+        },
+        {
+          "description": "Player field goals attempted equal to this value",
+          "in": "query",
+          "name": "eq_fga",
+          "type": "number"
+        },
+        {
+          "description": "Player three-pointers made at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_fg3m",
+          "type": "number"
+        },
+        {
+          "description": "Player three-pointers made below this value (strict)",
+          "in": "query",
+          "name": "lt_fg3m",
+          "type": "number"
+        },
+        {
+          "description": "Player three-pointers made equal to this value",
+          "in": "query",
+          "name": "eq_fg3m",
+          "type": "number"
+        },
+        {
+          "description": "Player three-pointers attempted at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_fg3a",
+          "type": "number"
+        },
+        {
+          "description": "Player three-pointers attempted below this value (strict)",
+          "in": "query",
+          "name": "lt_fg3a",
+          "type": "number"
+        },
+        {
+          "description": "Player three-pointers attempted equal to this value",
+          "in": "query",
+          "name": "eq_fg3a",
+          "type": "number"
+        },
+        {
+          "description": "Player free throws made at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_ftm",
+          "type": "number"
+        },
+        {
+          "description": "Player free throws made below this value (strict)",
+          "in": "query",
+          "name": "lt_ftm",
+          "type": "number"
+        },
+        {
+          "description": "Player free throws made equal to this value",
+          "in": "query",
+          "name": "eq_ftm",
+          "type": "number"
+        },
+        {
+          "description": "Player free throws attempted at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_fta",
+          "type": "number"
+        },
+        {
+          "description": "Player free throws attempted below this value (strict)",
+          "in": "query",
+          "name": "lt_fta",
+          "type": "number"
+        },
+        {
+          "description": "Player free throws attempted equal to this value",
+          "in": "query",
+          "name": "eq_fta",
+          "type": "number"
+        },
+        {
+          "description": "Player double-double flag (0 or 1) at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_dd",
+          "type": "number"
+        },
+        {
+          "description": "Player double-double flag (0 or 1) below this value (strict)",
+          "in": "query",
+          "name": "lt_dd",
+          "type": "number"
+        },
+        {
+          "description": "Player double-double flag (0 or 1) equal to this value",
+          "in": "query",
+          "name": "eq_dd",
+          "type": "number"
+        },
+        {
+          "description": "Player triple-double flag (0 or 1) at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_td",
+          "type": "number"
+        },
+        {
+          "description": "Player triple-double flag (0 or 1) below this value (strict)",
+          "in": "query",
+          "name": "lt_td",
+          "type": "number"
+        },
+        {
+          "description": "Player triple-double flag (0 or 1) equal to this value",
+          "in": "query",
+          "name": "eq_td",
+          "type": "number"
+        },
+        {
+          "description": "Player field-goal percentage, a fraction at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_fg_pct",
+          "type": "number"
+        },
+        {
+          "description": "Player field-goal percentage, a fraction below this value (strict)",
+          "in": "query",
+          "name": "lt_fg_pct",
+          "type": "number"
+        },
+        {
+          "description": "Player field-goal percentage, a fraction equal to this value",
+          "in": "query",
+          "name": "eq_fg_pct",
+          "type": "number"
+        },
+        {
+          "description": "Player three-point percentage, a fraction at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_fg3_pct",
+          "type": "number"
+        },
+        {
+          "description": "Player three-point percentage, a fraction below this value (strict)",
+          "in": "query",
+          "name": "lt_fg3_pct",
+          "type": "number"
+        },
+        {
+          "description": "Player three-point percentage, a fraction equal to this value",
+          "in": "query",
+          "name": "eq_fg3_pct",
+          "type": "number"
+        },
+        {
+          "description": "Player free-throw percentage, a fraction at least this value (inclusive)",
+          "in": "query",
+          "name": "gt_ft_pct",
+          "type": "number"
+        },
+        {
+          "description": "Player free-throw percentage, a fraction below this value (strict)",
+          "in": "query",
+          "name": "lt_ft_pct",
+          "type": "number"
+        },
+        {
+          "description": "Player free-throw percentage, a fraction equal to this value",
+          "in": "query",
+          "name": "eq_ft_pct",
+          "type": "number"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nba-game-rotation": {
+      "id": "nba-game-rotation",
+      "method": "GET",
+      "path": "/nba/game-rotation",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "league_id",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "00"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ten-digit game id from nba-scoreboard or nba-game-finder",
+          "in": "query",
+          "name": "game_id",
+          "required": true,
+          "type": "string",
+          "x-example": "0022600196"
+        },
+        {
+          "description": "League id; only 00 (NBA) is verified",
+          "enum": [
+            "00"
+          ],
+          "in": "query",
+          "name": "league_id",
+          "type": "string",
+          "x-example": "00"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
     "nba-games": {
       "id": "nba-games",
       "method": "GET",
@@ -927,7 +2400,13 @@
           "type": "string",
           "enum": [
             "Points",
-            "Rebounds"
+            "Rebounds",
+            "Assists",
+            "Defense",
+            "Clutch",
+            "Efficiency",
+            "Fast Break",
+            "Scoring Breakdown"
           ]
         },
         {
@@ -935,20 +2414,27 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "Team"
+            "Team",
+            "Player"
           ]
         },
         {
           "name": "player_scope",
           "in": "query",
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "All Players",
+            "Rookies"
+          ]
         },
         {
           "name": "game_scope",
           "in": "query",
           "type": "string",
           "enum": [
-            "Season"
+            "Season",
+            "Last 10",
+            "Yesterday"
           ]
         }
       ],
@@ -969,7 +2455,13 @@
           "description": "Leader category",
           "enum": [
             "Points",
-            "Rebounds"
+            "Rebounds",
+            "Assists",
+            "Defense",
+            "Clutch",
+            "Efficiency",
+            "Fast Break",
+            "Scoring Breakdown"
           ],
           "in": "query",
           "name": "stat_category",
@@ -979,7 +2471,8 @@
         {
           "description": "Subject",
           "enum": [
-            "Team"
+            "Team",
+            "Player"
           ],
           "in": "query",
           "name": "player_or_team",
@@ -988,6 +2481,10 @@
         },
         {
           "description": "Player pool",
+          "enum": [
+            "All Players",
+            "Rookies"
+          ],
           "in": "query",
           "name": "player_scope",
           "type": "string",
@@ -996,7 +2493,9 @@
         {
           "description": "Game window",
           "enum": [
-            "Season"
+            "Season",
+            "Last 10",
+            "Yesterday"
           ],
           "in": "query",
           "name": "game_scope",
@@ -1043,20 +2542,27 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "Season"
+            "Season",
+            "Last 10",
+            "Yesterday"
           ]
         },
         {
           "name": "player_scope",
           "in": "query",
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "All Players",
+            "Rookies"
+          ]
         },
         {
           "name": "player_or_team",
           "in": "query",
           "type": "string",
           "enum": [
-            "Player"
+            "Player",
+            "Team"
           ]
         },
         {
@@ -1064,7 +2570,9 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "Traditional"
+            "Traditional",
+            "Advanced",
+            "Tracking"
           ]
         }
       ],
@@ -1099,9 +2607,11 @@
           "x-example": "Regular Season"
         },
         {
-          "description": "Game window; only Season is verified",
+          "description": "Game window",
           "enum": [
-            "Season"
+            "Season",
+            "Last 10",
+            "Yesterday"
           ],
           "in": "query",
           "name": "game_scope",
@@ -1109,16 +2619,21 @@
           "x-example": "Season"
         },
         {
-          "description": "Player pool; only All Players is verified",
+          "description": "Player pool",
+          "enum": [
+            "All Players",
+            "Rookies"
+          ],
           "in": "query",
           "name": "player_scope",
           "type": "string",
           "x-example": "All Players"
         },
         {
-          "description": "Subject; only Player is verified here",
+          "description": "Subject",
           "enum": [
-            "Player"
+            "Player",
+            "Team"
           ],
           "in": "query",
           "name": "player_or_team",
@@ -1126,9 +2641,11 @@
           "x-example": "Player"
         },
         {
-          "description": "Statistic family; only Traditional is verified",
+          "description": "Statistic family",
           "enum": [
-            "Traditional"
+            "Traditional",
+            "Advanced",
+            "Tracking"
           ],
           "in": "query",
           "name": "stat_type",
@@ -1477,6 +2994,202 @@
         "ApiKeyAuth"
       ]
     },
+    "nba-league-leaders": {
+      "id": "nba-league-leaders",
+      "method": "GET",
+      "path": "/nba/league-leaders",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "stat_category",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "PTS",
+            "FGM",
+            "FGA",
+            "FG_PCT",
+            "FG3M",
+            "FG3A",
+            "FG3_PCT",
+            "FTM",
+            "FTA",
+            "FT_PCT",
+            "OREB",
+            "DREB",
+            "REB",
+            "AST",
+            "STL",
+            "BLK",
+            "TOV",
+            "PF",
+            "EFF",
+            "AST_TOV",
+            "STL_TOV",
+            "MIN"
+          ]
+        },
+        {
+          "name": "league_id",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "00"
+          ]
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "season_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Regular Season",
+            "Playoffs",
+            "Pre Season",
+            "PlayIn"
+          ]
+        },
+        {
+          "name": "per_mode",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Totals",
+            "PerGame",
+            "Per48"
+          ]
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "S",
+            "Rookies",
+            "RS"
+          ]
+        },
+        {
+          "name": "active_flag",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Yes",
+            "No"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ranked statistic; defaults to PTS",
+          "enum": [
+            "PTS",
+            "FGM",
+            "FGA",
+            "FG_PCT",
+            "FG3M",
+            "FG3A",
+            "FG3_PCT",
+            "FTM",
+            "FTA",
+            "FT_PCT",
+            "OREB",
+            "DREB",
+            "REB",
+            "AST",
+            "STL",
+            "BLK",
+            "TOV",
+            "PF",
+            "EFF",
+            "AST_TOV",
+            "STL_TOV",
+            "MIN"
+          ],
+          "in": "query",
+          "name": "stat_category",
+          "type": "string",
+          "x-example": "PTS"
+        },
+        {
+          "description": "League id; only 00 (NBA) is verified",
+          "enum": [
+            "00"
+          ],
+          "in": "query",
+          "name": "league_id",
+          "type": "string",
+          "x-example": "00"
+        },
+        {
+          "description": "Season in YYYY-YY form, or All Time for career leaders; defaults to the current season",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "2025-26"
+        },
+        {
+          "description": "Season type",
+          "enum": [
+            "Regular Season",
+            "Playoffs",
+            "Pre Season",
+            "PlayIn"
+          ],
+          "in": "query",
+          "name": "season_type",
+          "type": "string",
+          "x-example": "Regular Season"
+        },
+        {
+          "description": "Aggregation; defaults to Totals",
+          "enum": [
+            "Totals",
+            "PerGame",
+            "Per48"
+          ],
+          "in": "query",
+          "name": "per_mode",
+          "type": "string",
+          "x-example": "Totals"
+        },
+        {
+          "description": "Player pool: S (all players), Rookies or RS (regular-season qualifiers); defaults to S",
+          "enum": [
+            "S",
+            "Rookies",
+            "RS"
+          ],
+          "in": "query",
+          "name": "scope",
+          "type": "string",
+          "x-example": "S"
+        },
+        {
+          "description": "Yes keeps only active players; only changes the result when season is All Time",
+          "enum": [
+            "Yes",
+            "No"
+          ],
+          "in": "query",
+          "name": "active_flag",
+          "type": "string",
+          "x-example": "Yes"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
     "nba-lineup-shot-chart": {
       "id": "nba-lineup-shot-chart",
       "method": "GET",
@@ -1655,6 +3368,9 @@
           "in": "query",
           "type": "integer",
           "enum": [
+            "2",
+            "3",
+            "4",
             "5"
           ]
         }
@@ -1710,8 +3426,11 @@
           "x-example": "PerGame"
         },
         {
-          "description": "Lineup size; only 5 is verified",
+          "description": "Lineup size, 2 to 5",
           "enum": [
+            2,
+            3,
+            4,
             5
           ],
           "in": "query",
@@ -2143,7 +3862,13 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "Last 5 Minutes"
+            "Last 5 Minutes",
+            "Last 4 Minutes",
+            "Last 3 Minutes",
+            "Last 2 Minutes",
+            "Last 1 Minute",
+            "Last 30 Seconds",
+            "Last 10 Seconds"
           ]
         },
         {
@@ -2151,16 +3876,15 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "Ahead or Behind"
+            "Ahead or Behind",
+            "Behind or Tied",
+            "Ahead or Tied"
           ]
         },
         {
           "name": "point_diff",
           "in": "query",
-          "type": "integer",
-          "enum": [
-            "5"
-          ]
+          "type": "integer"
         }
       ],
       "bodyParam": null,
@@ -2223,29 +3947,36 @@
           "type": "string"
         },
         {
-          "description": "Optional clutch window; only 'Last 5 Minutes' is verified.",
+          "description": "Optional clutch window",
           "enum": [
-            "Last 5 Minutes"
+            "Last 5 Minutes",
+            "Last 4 Minutes",
+            "Last 3 Minutes",
+            "Last 2 Minutes",
+            "Last 1 Minute",
+            "Last 30 Seconds",
+            "Last 10 Seconds"
           ],
           "in": "query",
           "name": "clutch_time",
           "type": "string"
         },
         {
-          "description": "Optional score-margin filter; only 'Ahead or Behind' is verified.",
+          "description": "Optional score-margin filter",
           "enum": [
-            "Ahead or Behind"
+            "Ahead or Behind",
+            "Behind or Tied",
+            "Ahead or Tied"
           ],
           "in": "query",
           "name": "ahead_behind",
           "type": "string"
         },
         {
-          "description": "Optional point margin; only 5 is verified.",
-          "enum": [
-            5
-          ],
+          "description": "Optional point margin, 1 to 100; defaults to 5",
           "in": "query",
+          "maximum": 100,
+          "minimum": 1,
           "name": "point_diff",
           "type": "integer"
         }
@@ -3524,7 +5255,9 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "00"
+            "00",
+            "20",
+            "10"
           ]
         },
         {
@@ -3540,7 +5273,9 @@
             "Regular Season",
             "Playoffs",
             "Pre Season",
-            "All Star"
+            "All Star",
+            "PlayIn",
+            "IST"
           ]
         },
         {
@@ -3553,7 +5288,7 @@
             "Misc",
             "Scoring",
             "Defense",
-            "Opponent"
+            "Usage"
           ]
         },
         {
@@ -3565,9 +5300,216 @@
             "Totals",
             "Per36",
             "Per48",
+            "Per40",
+            "PerMinute",
             "Per100Possessions",
+            "Per100Plays",
             "MinutesPer",
             "PerPossession"
+          ]
+        },
+        {
+          "name": "location",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Home",
+            "Road"
+          ]
+        },
+        {
+          "name": "outcome",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "W",
+            "L"
+          ]
+        },
+        {
+          "name": "season_segment",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Pre All-Star",
+            "Post All-Star"
+          ]
+        },
+        {
+          "name": "game_segment",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "First Half",
+            "Second Half",
+            "Overtime"
+          ]
+        },
+        {
+          "name": "last_n_games",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "date_from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "date_to",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "conference",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "East",
+            "West"
+          ]
+        },
+        {
+          "name": "vs_conference",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "East",
+            "West"
+          ]
+        },
+        {
+          "name": "division",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ]
+        },
+        {
+          "name": "vs_division",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ]
+        },
+        {
+          "name": "team_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "opponent_team_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "player_position",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "G",
+            "F",
+            "C"
+          ]
+        },
+        {
+          "name": "starter_bench",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Starters",
+            "Bench"
+          ]
+        },
+        {
+          "name": "player_experience",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Rookie",
+            "Sophomore",
+            "Veteran"
+          ]
+        },
+        {
+          "name": "plus_minus",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Y",
+            "N"
+          ]
+        },
+        {
+          "name": "pace_adjust",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Y",
+            "N"
+          ]
+        },
+        {
+          "name": "shot_clock_range",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "24-22",
+            "22-18 Very Early",
+            "18-15 Early",
+            "15-7 Average",
+            "7-4 Late",
+            "4-0 Very Late",
+            "ShotClock Off"
+          ]
+        },
+        {
+          "name": "college",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "draft_year",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "draft_pick",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "1st Round",
+            "2nd Round",
+            "1st Pick",
+            "Lottery Pick",
+            "Undrafted"
           ]
         }
       ],
@@ -3575,9 +5517,11 @@
       "bodyRequired": false,
       "params": [
         {
-          "description": "League id; only 00 (NBA) is verified",
+          "description": "League id; 00 (NBA), 20 (G League) or 10 (WNBA, whose season is a four-digit year)",
           "enum": [
-            "00"
+            "00",
+            "20",
+            "10"
           ],
           "in": "query",
           "name": "league_id",
@@ -3585,19 +5529,21 @@
           "x-example": "00"
         },
         {
-          "description": "Season in YYYY-YY form; defaults to the current NBA season",
+          "description": "Season in YYYY-YY form (a four-digit year for league_id 10); defaults to the current season of the league",
           "in": "query",
           "name": "season",
           "type": "string",
           "x-example": "2026-27"
         },
         {
-          "description": "Season type; Regular Season or Playoffs",
+          "description": "Season type",
           "enum": [
             "Regular Season",
             "Playoffs",
             "Pre Season",
-            "All Star"
+            "All Star",
+            "PlayIn",
+            "IST"
           ],
           "in": "query",
           "name": "season_type",
@@ -3605,14 +5551,14 @@
           "x-example": "Regular Season"
         },
         {
-          "description": "Statistic family; Base or Advanced",
+          "description": "Statistic family; Usage is player-only",
           "enum": [
             "Base",
             "Advanced",
             "Misc",
             "Scoring",
             "Defense",
-            "Opponent"
+            "Usage"
           ],
           "in": "query",
           "name": "measure_type",
@@ -3620,13 +5566,16 @@
           "x-example": "Base"
         },
         {
-          "description": "Aggregation; PerGame or Totals",
+          "description": "Aggregation",
           "enum": [
             "PerGame",
             "Totals",
             "Per36",
             "Per48",
+            "Per40",
+            "PerMinute",
             "Per100Possessions",
+            "Per100Plays",
             "MinutesPer",
             "PerPossession"
           ],
@@ -3634,6 +5583,246 @@
           "name": "per_mode",
           "type": "string",
           "x-example": "PerGame"
+        },
+        {
+          "description": "Home or road games",
+          "enum": [
+            "Home",
+            "Road"
+          ],
+          "in": "query",
+          "name": "location",
+          "type": "string"
+        },
+        {
+          "description": "Wins or losses",
+          "enum": [
+            "W",
+            "L"
+          ],
+          "in": "query",
+          "name": "outcome",
+          "type": "string"
+        },
+        {
+          "description": "Split at the All-Star break",
+          "enum": [
+            "Pre All-Star",
+            "Post All-Star"
+          ],
+          "in": "query",
+          "name": "season_segment",
+          "type": "string"
+        },
+        {
+          "description": "One part of each game",
+          "enum": [
+            "First Half",
+            "Second Half",
+            "Overtime"
+          ],
+          "in": "query",
+          "name": "game_segment",
+          "type": "string"
+        },
+        {
+          "description": "Most recent N games, 1 to 100",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "last_n_games",
+          "type": "integer"
+        },
+        {
+          "description": "Calendar month number, 1 to 12",
+          "in": "query",
+          "maximum": 12,
+          "minimum": 1,
+          "name": "month",
+          "type": "integer"
+        },
+        {
+          "description": "Period, 1 to 4 and 5 for the first overtime",
+          "in": "query",
+          "maximum": 5,
+          "minimum": 1,
+          "name": "period",
+          "type": "integer"
+        },
+        {
+          "description": "First game date in MM/DD/YYYY form",
+          "in": "query",
+          "name": "date_from",
+          "type": "string",
+          "x-example": "01/01/2026"
+        },
+        {
+          "description": "Last game date in MM/DD/YYYY form",
+          "in": "query",
+          "name": "date_to",
+          "type": "string",
+          "x-example": "01/31/2026"
+        },
+        {
+          "description": "Conference of the team",
+          "enum": [
+            "East",
+            "West"
+          ],
+          "in": "query",
+          "name": "conference",
+          "type": "string"
+        },
+        {
+          "description": "Opponent conference",
+          "enum": [
+            "East",
+            "West"
+          ],
+          "in": "query",
+          "name": "vs_conference",
+          "type": "string"
+        },
+        {
+          "description": "Division of the team",
+          "enum": [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ],
+          "in": "query",
+          "name": "division",
+          "type": "string"
+        },
+        {
+          "description": "Opponent division",
+          "enum": [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ],
+          "in": "query",
+          "name": "vs_division",
+          "type": "string"
+        },
+        {
+          "description": "Team id from nba-standings; keeps that team or its players",
+          "in": "query",
+          "name": "team_id",
+          "type": "integer"
+        },
+        {
+          "description": "Opponent team id from nba-standings; keeps the games against that team",
+          "in": "query",
+          "name": "opponent_team_id",
+          "type": "integer"
+        },
+        {
+          "description": "Position group",
+          "enum": [
+            "G",
+            "F",
+            "C"
+          ],
+          "in": "query",
+          "name": "player_position",
+          "type": "string"
+        },
+        {
+          "description": "Starters or reserves",
+          "enum": [
+            "Starters",
+            "Bench"
+          ],
+          "in": "query",
+          "name": "starter_bench",
+          "type": "string"
+        },
+        {
+          "description": "Experience group",
+          "enum": [
+            "Rookie",
+            "Sophomore",
+            "Veteran"
+          ],
+          "in": "query",
+          "name": "player_experience",
+          "type": "string"
+        },
+        {
+          "description": "Y adds plus/minus columns",
+          "enum": [
+            "Y",
+            "N"
+          ],
+          "in": "query",
+          "name": "plus_minus",
+          "type": "string"
+        },
+        {
+          "description": "Y pace-adjusts the counting statistics",
+          "enum": [
+            "Y",
+            "N"
+          ],
+          "in": "query",
+          "name": "pace_adjust",
+          "type": "string"
+        },
+        {
+          "description": "Shot-clock bucket",
+          "enum": [
+            "24-22",
+            "22-18 Very Early",
+            "18-15 Early",
+            "15-7 Average",
+            "7-4 Late",
+            "4-0 Very Late",
+            "ShotClock Off"
+          ],
+          "in": "query",
+          "name": "shot_clock_range",
+          "type": "string"
+        },
+        {
+          "description": "College name as the source spells it",
+          "in": "query",
+          "name": "college",
+          "type": "string",
+          "x-example": "Duke"
+        },
+        {
+          "description": "Birth country name as the source spells it",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "Canada"
+        },
+        {
+          "description": "Four-digit draft year",
+          "in": "query",
+          "name": "draft_year",
+          "type": "string",
+          "x-example": "2020"
+        },
+        {
+          "description": "Draft-pick group",
+          "enum": [
+            "1st Round",
+            "2nd Round",
+            "1st Pick",
+            "Lottery Pick",
+            "Undrafted"
+          ],
+          "in": "query",
+          "name": "draft_pick",
+          "type": "string"
         }
       ],
       "produces": [
@@ -3942,7 +6131,11 @@
           "type": "string",
           "enum": [
             "Overall",
-            "3 Pointers"
+            "3 Pointers",
+            "2 Pointers",
+            "Less Than 6Ft",
+            "Less Than 10Ft",
+            "Greater Than 15Ft"
           ]
         }
       ],
@@ -3990,7 +6183,11 @@
           "description": "Defended-shot category",
           "enum": [
             "Overall",
-            "3 Pointers"
+            "3 Pointers",
+            "2 Pointers",
+            "Less Than 6Ft",
+            "Less Than 10Ft",
+            "Greater Than 15Ft"
           ],
           "in": "query",
           "name": "defense_category",
@@ -4045,7 +6242,27 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "SpeedDistance"
+            "SpeedDistance",
+            "Drives",
+            "Defense",
+            "CatchShoot",
+            "Passing",
+            "Possessions",
+            "PullUpShot",
+            "Rebounding",
+            "Efficiency",
+            "ElbowTouch",
+            "PostTouch",
+            "PaintTouch"
+          ]
+        },
+        {
+          "name": "player_or_team",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Player",
+            "Team"
           ]
         }
       ],
@@ -4090,14 +6307,35 @@
           "x-example": "PerGame"
         },
         {
-          "description": "Tracking measure; only SpeedDistance is verified",
+          "description": "Tracking measure",
           "enum": [
-            "SpeedDistance"
+            "SpeedDistance",
+            "Drives",
+            "Defense",
+            "CatchShoot",
+            "Passing",
+            "Possessions",
+            "PullUpShot",
+            "Rebounding",
+            "Efficiency",
+            "ElbowTouch",
+            "PostTouch",
+            "PaintTouch"
           ],
           "in": "query",
           "name": "pt_measure_type",
           "type": "string",
           "x-example": "SpeedDistance"
+        },
+        {
+          "description": "One row per player or per team; omit for the upstream default (teams)",
+          "enum": [
+            "Player",
+            "Team"
+          ],
+          "in": "query",
+          "name": "player_or_team",
+          "type": "string"
         }
       ],
       "produces": [
@@ -4210,7 +6448,17 @@
           "type": "string",
           "enum": [
             "FGA",
-            "FG_PCT"
+            "FGM",
+            "FG3A",
+            "FG3M",
+            "FG_PCT",
+            "FG3_PCT",
+            "EFG_PCT",
+            "TS_PCT",
+            "PTS",
+            "PTS_FB",
+            "PTS_OFF_TOV",
+            "PTS_2ND_CHANCE"
           ]
         }
       ],
@@ -4258,10 +6506,20 @@
           "x-example": "Regular Season"
         },
         {
-          "description": "Shot-chart base event",
+          "description": "Shot-chart base event; FGA keeps every attempt, FGM the same rows, FG3A and FG3M the three-point subset, PTS the scoring subset",
           "enum": [
             "FGA",
-            "FG_PCT"
+            "FGM",
+            "FG3A",
+            "FG3M",
+            "FG_PCT",
+            "FG3_PCT",
+            "EFG_PCT",
+            "TS_PCT",
+            "PTS",
+            "PTS_FB",
+            "PTS_OFF_TOV",
+            "PTS_2ND_CHANCE"
           ],
           "in": "query",
           "name": "context_measure",
@@ -4380,7 +6638,16 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "Isolation"
+            "Cut",
+            "Handoff",
+            "Isolation",
+            "Misc",
+            "OffScreen",
+            "Postup",
+            "PRBallHandler",
+            "PRRollMan",
+            "Spotup",
+            "Transition"
           ]
         },
         {
@@ -4396,7 +6663,8 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "T"
+            "T",
+            "P"
           ]
         },
         {
@@ -4404,7 +6672,8 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "offensive"
+            "offensive",
+            "defensive"
           ]
         }
       ],
@@ -4439,9 +6708,18 @@
           "x-example": "Regular Season"
         },
         {
-          "description": "Synergy play type; only Isolation is verified",
+          "description": "Synergy play type",
           "enum": [
-            "Isolation"
+            "Cut",
+            "Handoff",
+            "Isolation",
+            "Misc",
+            "OffScreen",
+            "Postup",
+            "PRBallHandler",
+            "PRRollMan",
+            "Spotup",
+            "Transition"
           ],
           "in": "query",
           "name": "play_type",
@@ -4459,9 +6737,10 @@
           "x-example": "PerGame"
         },
         {
-          "description": "Subject",
+          "description": "Subject; T for one row per team, P for one row per player",
           "enum": [
-            "T"
+            "T",
+            "P"
           ],
           "in": "query",
           "name": "player_or_team",
@@ -4471,7 +6750,8 @@
         {
           "description": "Grouping",
           "enum": [
-            "offensive"
+            "offensive",
+            "defensive"
           ],
           "in": "query",
           "name": "type_grouping",
@@ -5868,7 +8148,12 @@
         {
           "name": "distance_range",
           "in": "query",
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "By Zone",
+            "5ft Range",
+            "8ft Range"
+          ]
         }
       ],
       "bodyParam": null,
@@ -5922,7 +8207,12 @@
           "x-example": "PerGame"
         },
         {
-          "description": "Distance bucket set; only By Zone is verified",
+          "description": "Distance bucket set",
+          "enum": [
+            "By Zone",
+            "5ft Range",
+            "8ft Range"
+          ],
           "in": "query",
           "name": "distance_range",
           "type": "string",
@@ -5947,7 +8237,9 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "00"
+            "00",
+            "20",
+            "10"
           ]
         },
         {
@@ -5963,7 +8255,9 @@
             "Regular Season",
             "Playoffs",
             "Pre Season",
-            "All Star"
+            "All Star",
+            "PlayIn",
+            "IST"
           ]
         },
         {
@@ -5976,7 +8270,8 @@
             "Misc",
             "Scoring",
             "Defense",
-            "Opponent"
+            "Opponent",
+            "Four Factors"
           ]
         },
         {
@@ -5988,9 +8283,189 @@
             "Totals",
             "Per36",
             "Per48",
+            "Per40",
+            "PerMinute",
             "Per100Possessions",
+            "Per100Plays",
             "MinutesPer",
             "PerPossession"
+          ]
+        },
+        {
+          "name": "location",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Home",
+            "Road"
+          ]
+        },
+        {
+          "name": "outcome",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "W",
+            "L"
+          ]
+        },
+        {
+          "name": "season_segment",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Pre All-Star",
+            "Post All-Star"
+          ]
+        },
+        {
+          "name": "game_segment",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "First Half",
+            "Second Half",
+            "Overtime"
+          ]
+        },
+        {
+          "name": "last_n_games",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "date_from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "date_to",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "conference",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "East",
+            "West"
+          ]
+        },
+        {
+          "name": "vs_conference",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "East",
+            "West"
+          ]
+        },
+        {
+          "name": "division",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ]
+        },
+        {
+          "name": "vs_division",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ]
+        },
+        {
+          "name": "team_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "opponent_team_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "player_position",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "G",
+            "F",
+            "C"
+          ]
+        },
+        {
+          "name": "starter_bench",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Starters",
+            "Bench"
+          ]
+        },
+        {
+          "name": "player_experience",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Rookie",
+            "Sophomore",
+            "Veteran"
+          ]
+        },
+        {
+          "name": "plus_minus",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Y",
+            "N"
+          ]
+        },
+        {
+          "name": "pace_adjust",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Y",
+            "N"
+          ]
+        },
+        {
+          "name": "shot_clock_range",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "24-22",
+            "22-18 Very Early",
+            "18-15 Early",
+            "15-7 Average",
+            "7-4 Late",
+            "4-0 Very Late",
+            "ShotClock Off"
           ]
         }
       ],
@@ -5998,9 +8473,11 @@
       "bodyRequired": false,
       "params": [
         {
-          "description": "League id; only 00 (NBA) is verified",
+          "description": "League id; 00 (NBA), 20 (G League) or 10 (WNBA, whose season is a four-digit year)",
           "enum": [
-            "00"
+            "00",
+            "20",
+            "10"
           ],
           "in": "query",
           "name": "league_id",
@@ -6008,19 +8485,21 @@
           "x-example": "00"
         },
         {
-          "description": "Season in YYYY-YY form; defaults to the current NBA season",
+          "description": "Season in YYYY-YY form (a four-digit year for league_id 10); defaults to the current season of the league",
           "in": "query",
           "name": "season",
           "type": "string",
           "x-example": "2026-27"
         },
         {
-          "description": "Season type; Regular Season or Playoffs",
+          "description": "Season type",
           "enum": [
             "Regular Season",
             "Playoffs",
             "Pre Season",
-            "All Star"
+            "All Star",
+            "PlayIn",
+            "IST"
           ],
           "in": "query",
           "name": "season_type",
@@ -6028,14 +8507,15 @@
           "x-example": "Regular Season"
         },
         {
-          "description": "Statistic family; Base or Advanced",
+          "description": "Statistic family; Four Factors is written with the space",
           "enum": [
             "Base",
             "Advanced",
             "Misc",
             "Scoring",
             "Defense",
-            "Opponent"
+            "Opponent",
+            "Four Factors"
           ],
           "in": "query",
           "name": "measure_type",
@@ -6043,13 +8523,16 @@
           "x-example": "Base"
         },
         {
-          "description": "Aggregation; PerGame or Totals",
+          "description": "Aggregation",
           "enum": [
             "PerGame",
             "Totals",
             "Per36",
             "Per48",
+            "Per40",
+            "PerMinute",
             "Per100Possessions",
+            "Per100Plays",
             "MinutesPer",
             "PerPossession"
           ],
@@ -6057,6 +8540,212 @@
           "name": "per_mode",
           "type": "string",
           "x-example": "PerGame"
+        },
+        {
+          "description": "Home or road games",
+          "enum": [
+            "Home",
+            "Road"
+          ],
+          "in": "query",
+          "name": "location",
+          "type": "string"
+        },
+        {
+          "description": "Wins or losses",
+          "enum": [
+            "W",
+            "L"
+          ],
+          "in": "query",
+          "name": "outcome",
+          "type": "string"
+        },
+        {
+          "description": "Split at the All-Star break",
+          "enum": [
+            "Pre All-Star",
+            "Post All-Star"
+          ],
+          "in": "query",
+          "name": "season_segment",
+          "type": "string"
+        },
+        {
+          "description": "One part of each game",
+          "enum": [
+            "First Half",
+            "Second Half",
+            "Overtime"
+          ],
+          "in": "query",
+          "name": "game_segment",
+          "type": "string"
+        },
+        {
+          "description": "Most recent N games, 1 to 100",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "last_n_games",
+          "type": "integer"
+        },
+        {
+          "description": "Calendar month number, 1 to 12",
+          "in": "query",
+          "maximum": 12,
+          "minimum": 1,
+          "name": "month",
+          "type": "integer"
+        },
+        {
+          "description": "Period, 1 to 4 and 5 for the first overtime",
+          "in": "query",
+          "maximum": 5,
+          "minimum": 1,
+          "name": "period",
+          "type": "integer"
+        },
+        {
+          "description": "First game date in MM/DD/YYYY form",
+          "in": "query",
+          "name": "date_from",
+          "type": "string",
+          "x-example": "01/01/2026"
+        },
+        {
+          "description": "Last game date in MM/DD/YYYY form",
+          "in": "query",
+          "name": "date_to",
+          "type": "string",
+          "x-example": "01/31/2026"
+        },
+        {
+          "description": "Conference of the team",
+          "enum": [
+            "East",
+            "West"
+          ],
+          "in": "query",
+          "name": "conference",
+          "type": "string"
+        },
+        {
+          "description": "Opponent conference",
+          "enum": [
+            "East",
+            "West"
+          ],
+          "in": "query",
+          "name": "vs_conference",
+          "type": "string"
+        },
+        {
+          "description": "Division of the team",
+          "enum": [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ],
+          "in": "query",
+          "name": "division",
+          "type": "string"
+        },
+        {
+          "description": "Opponent division",
+          "enum": [
+            "Atlantic",
+            "Central",
+            "Southeast",
+            "Northwest",
+            "Pacific",
+            "Southwest"
+          ],
+          "in": "query",
+          "name": "vs_division",
+          "type": "string"
+        },
+        {
+          "description": "Team id from nba-standings; keeps that team or its players",
+          "in": "query",
+          "name": "team_id",
+          "type": "integer"
+        },
+        {
+          "description": "Opponent team id from nba-standings; keeps the games against that team",
+          "in": "query",
+          "name": "opponent_team_id",
+          "type": "integer"
+        },
+        {
+          "description": "Position group",
+          "enum": [
+            "G",
+            "F",
+            "C"
+          ],
+          "in": "query",
+          "name": "player_position",
+          "type": "string"
+        },
+        {
+          "description": "Starters or reserves",
+          "enum": [
+            "Starters",
+            "Bench"
+          ],
+          "in": "query",
+          "name": "starter_bench",
+          "type": "string"
+        },
+        {
+          "description": "Experience group",
+          "enum": [
+            "Rookie",
+            "Sophomore",
+            "Veteran"
+          ],
+          "in": "query",
+          "name": "player_experience",
+          "type": "string"
+        },
+        {
+          "description": "Y adds plus/minus columns",
+          "enum": [
+            "Y",
+            "N"
+          ],
+          "in": "query",
+          "name": "plus_minus",
+          "type": "string"
+        },
+        {
+          "description": "Y pace-adjusts the counting statistics",
+          "enum": [
+            "Y",
+            "N"
+          ],
+          "in": "query",
+          "name": "pace_adjust",
+          "type": "string"
+        },
+        {
+          "description": "Shot-clock bucket",
+          "enum": [
+            "24-22",
+            "22-18 Very Early",
+            "18-15 Early",
+            "15-7 Average",
+            "7-4 Late",
+            "4-0 Very Late",
+            "ShotClock Off"
+          ],
+          "in": "query",
+          "name": "shot_clock_range",
+          "type": "string"
         }
       ],
       "produces": [
@@ -6079,11 +8768,27 @@
           "required": true,
           "enum": [
             "PTS",
+            "FGM",
+            "FGA",
+            "FG_PCT",
+            "FG3M",
+            "FG3A",
+            "FG3_PCT",
+            "FTM",
+            "FTA",
+            "FT_PCT",
+            "OREB",
+            "DREB",
             "REB",
             "AST",
-            "BLK",
             "STL",
-            "TOV"
+            "BLK",
+            "TOV",
+            "PF",
+            "EFF",
+            "AST_TOV",
+            "STL_TOV",
+            "MIN"
           ]
         },
         {
@@ -6107,7 +8812,7 @@
             "Regular Season",
             "Playoffs",
             "Pre Season",
-            "All Star"
+            "PlayIn"
           ]
         },
         {
@@ -6117,11 +8822,7 @@
           "enum": [
             "PerGame",
             "Totals",
-            "Per36",
-            "Per48",
-            "Per100Possessions",
-            "MinutesPer",
-            "PerPossession"
+            "Per48"
           ]
         },
         {
@@ -6129,7 +8830,9 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "S"
+            "S",
+            "Rookies",
+            "RS"
           ]
         }
       ],
@@ -6137,14 +8840,30 @@
       "bodyRequired": false,
       "params": [
         {
-          "description": "Ranked statistic; PTS, REB or AST",
+          "description": "Ranked statistic; 22 verified categories",
           "enum": [
             "PTS",
+            "FGM",
+            "FGA",
+            "FG_PCT",
+            "FG3M",
+            "FG3A",
+            "FG3_PCT",
+            "FTM",
+            "FTA",
+            "FT_PCT",
+            "OREB",
+            "DREB",
             "REB",
             "AST",
-            "BLK",
             "STL",
-            "TOV"
+            "BLK",
+            "TOV",
+            "PF",
+            "EFF",
+            "AST_TOV",
+            "STL_TOV",
+            "MIN"
           ],
           "in": "query",
           "name": "stat_category",
@@ -6170,12 +8889,12 @@
           "x-example": "2026-27"
         },
         {
-          "description": "Season type; Regular Season or Playoffs",
+          "description": "Season type; Regular Season, Playoffs, Pre Season or PlayIn",
           "enum": [
             "Regular Season",
             "Playoffs",
             "Pre Season",
-            "All Star"
+            "PlayIn"
           ],
           "in": "query",
           "name": "season_type",
@@ -6183,15 +8902,11 @@
           "x-example": "Regular Season"
         },
         {
-          "description": "Aggregation; PerGame or Totals",
+          "description": "Aggregation; PerGame, Totals or Per48",
           "enum": [
             "PerGame",
             "Totals",
-            "Per36",
-            "Per48",
-            "Per100Possessions",
-            "MinutesPer",
-            "PerPossession"
+            "Per48"
           ],
           "in": "query",
           "name": "per_mode",
@@ -6199,9 +8914,11 @@
           "x-example": "PerGame"
         },
         {
-          "description": "Player-pool scope; S is all players (the only verified value)",
+          "description": "Player pool; S (all players), Rookies or RS (regular-season qualifiers)",
           "enum": [
-            "S"
+            "S",
+            "Rookies",
+            "RS"
           ],
           "in": "query",
           "name": "scope",

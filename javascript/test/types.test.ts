@@ -12,7 +12,7 @@ const rawText: Promise<string> = client.request("nba-box-score", {"game_id": "sa
 void rawText;
 
 
-void client.commonAllPlayers();
-void client.request("nba-common-all-players");
+void client.allTimeLeaders();
+void client.request("nba-all-time-leaders");
 // @ts-expect-error The selected operation requires its documented params.
 void client.boxScore();

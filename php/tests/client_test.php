@@ -13,7 +13,7 @@ $client = new Crawlora\Nba\Client(
     baseUrl: 'https://api.example.test/api/v1',
     transport: $transport,
 );
-$result = $client->request("nba-box-score", ['game_id' => 'sample']);
+$result = $client->request("nba-all-time-leaders", []);
 if ($result !== ['ok' => true]) {
     throw new RuntimeException('Expected the mocked JSON response.');
 }
@@ -23,7 +23,7 @@ if (count($calls) !== 1 || !str_contains($calls[0][0], '/nba/')) {
 if (!in_array('x-api-key: test-key', $calls[0][1], true)) {
     throw new RuntimeException('The API key header was not sent.');
 }
-if ($client->operationCount() !== 70) {
+if ($client->operationCount() !== 79) {
     throw new RuntimeException('The operation count did not match the generated contract.');
 }
 $defaultClient = new Crawlora\Nba\Client(
@@ -35,7 +35,7 @@ $defaultClient = new Crawlora\Nba\Client(
         return ['status' => 200, 'content_type' => 'application/json', 'body' => '{"ok":true}'];
     },
 );
-$defaultClient->request("nba-box-score", ['game_id' => 'sample']);
+$defaultClient->request("nba-all-time-leaders", []);
 try {
     $client->request('unlisted-operation');
     throw new RuntimeException('An unlisted operation was accepted.');

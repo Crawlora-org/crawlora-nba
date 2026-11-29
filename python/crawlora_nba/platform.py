@@ -7,8 +7,14 @@ from .async_client import AsyncCrawloraClient
 class NBAClient(CrawloraClient):
     """Synchronous NBA API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-nba-python/0.1.1')
+        kwargs.setdefault('user_agent', 'crawlora-nba-python/0.2.0')
         super().__init__(*args, **kwargs)
+
+    def all_time_leaders(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return self.request('nba-all-time-leaders', params, response_type=response_type, timeout=timeout, headers=headers)
 
     def box_score(self, **params: Any) -> Any:
         response_type = params.pop('_response_type', 'auto')
@@ -33,6 +39,12 @@ class NBAClient(CrawloraClient):
         timeout = params.pop('_timeout', None)
         headers = params.pop('_headers', None)
         return self.request('nba-box-score-four-factors', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    def box_score_matchups(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return self.request('nba-box-score-matchups', params, response_type=response_type, timeout=timeout, headers=headers)
 
     def box_score_misc(self, **params: Any) -> Any:
         response_type = params.pop('_response_type', 'auto')
@@ -70,11 +82,35 @@ class NBAClient(CrawloraClient):
         headers = params.pop('_headers', None)
         return self.request('nba-common-all-players', params, response_type=response_type, timeout=timeout, headers=headers)
 
+    def cup_standings(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return self.request('nba-cup-standings', params, response_type=response_type, timeout=timeout, headers=headers)
+
     def draft_combine_anthro(self, **params: Any) -> Any:
         response_type = params.pop('_response_type', 'auto')
         timeout = params.pop('_timeout', None)
         headers = params.pop('_headers', None)
         return self.request('nba-draft-combine-anthro', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    def draft_combine_drills(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return self.request('nba-draft-combine-drills', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    def draft_combine_spot_shooting(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return self.request('nba-draft-combine-spot-shooting', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    def draft_history(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return self.request('nba-draft-history', params, response_type=response_type, timeout=timeout, headers=headers)
 
     def enums(self, **params: Any) -> Any:
         response_type = params.pop('_response_type', 'auto')
@@ -93,6 +129,18 @@ class NBAClient(CrawloraClient):
         timeout = params.pop('_timeout', None)
         headers = params.pop('_headers', None)
         return self.request('nba-game-detail', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    def game_finder(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return self.request('nba-game-finder', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    def game_rotation(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return self.request('nba-game-rotation', params, response_type=response_type, timeout=timeout, headers=headers)
 
     def games(self, **params: Any) -> Any:
         response_type = params.pop('_response_type', 'auto')
@@ -135,6 +183,12 @@ class NBAClient(CrawloraClient):
         timeout = params.pop('_timeout', None)
         headers = params.pop('_headers', None)
         return self.request('nba-league-game-log', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    def league_leaders(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return self.request('nba-league-leaders', params, response_type=response_type, timeout=timeout, headers=headers)
 
     def lineup_shot_chart(self, **params: Any) -> Any:
         response_type = params.pop('_response_type', 'auto')
@@ -433,8 +487,14 @@ class NBAClient(CrawloraClient):
 class AsyncNBAClient(AsyncCrawloraClient):
     """Asynchronous NBA API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-nba-python/0.1.1')
+        kwargs.setdefault('user_agent', 'crawlora-nba-python/0.2.0')
         super().__init__(*args, **kwargs)
+
+    async def all_time_leaders(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return await self.request('nba-all-time-leaders', params, response_type=response_type, timeout=timeout, headers=headers)
 
     async def box_score(self, **params: Any) -> Any:
         response_type = params.pop('_response_type', 'auto')
@@ -459,6 +519,12 @@ class AsyncNBAClient(AsyncCrawloraClient):
         timeout = params.pop('_timeout', None)
         headers = params.pop('_headers', None)
         return await self.request('nba-box-score-four-factors', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    async def box_score_matchups(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return await self.request('nba-box-score-matchups', params, response_type=response_type, timeout=timeout, headers=headers)
 
     async def box_score_misc(self, **params: Any) -> Any:
         response_type = params.pop('_response_type', 'auto')
@@ -496,11 +562,35 @@ class AsyncNBAClient(AsyncCrawloraClient):
         headers = params.pop('_headers', None)
         return await self.request('nba-common-all-players', params, response_type=response_type, timeout=timeout, headers=headers)
 
+    async def cup_standings(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return await self.request('nba-cup-standings', params, response_type=response_type, timeout=timeout, headers=headers)
+
     async def draft_combine_anthro(self, **params: Any) -> Any:
         response_type = params.pop('_response_type', 'auto')
         timeout = params.pop('_timeout', None)
         headers = params.pop('_headers', None)
         return await self.request('nba-draft-combine-anthro', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    async def draft_combine_drills(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return await self.request('nba-draft-combine-drills', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    async def draft_combine_spot_shooting(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return await self.request('nba-draft-combine-spot-shooting', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    async def draft_history(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return await self.request('nba-draft-history', params, response_type=response_type, timeout=timeout, headers=headers)
 
     async def enums(self, **params: Any) -> Any:
         response_type = params.pop('_response_type', 'auto')
@@ -519,6 +609,18 @@ class AsyncNBAClient(AsyncCrawloraClient):
         timeout = params.pop('_timeout', None)
         headers = params.pop('_headers', None)
         return await self.request('nba-game-detail', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    async def game_finder(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return await self.request('nba-game-finder', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    async def game_rotation(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return await self.request('nba-game-rotation', params, response_type=response_type, timeout=timeout, headers=headers)
 
     async def games(self, **params: Any) -> Any:
         response_type = params.pop('_response_type', 'auto')
@@ -561,6 +663,12 @@ class AsyncNBAClient(AsyncCrawloraClient):
         timeout = params.pop('_timeout', None)
         headers = params.pop('_headers', None)
         return await self.request('nba-league-game-log', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    async def league_leaders(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return await self.request('nba-league-leaders', params, response_type=response_type, timeout=timeout, headers=headers)
 
     async def lineup_shot_chart(self, **params: Any) -> Any:
         response_type = params.pop('_response_type', 'auto')

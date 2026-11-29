@@ -216,20 +216,63 @@ ModelNbaEnumsResponse = TypedDict('ModelNbaEnumsResponse', {
 
 ModelNbaEnumsData = TypedDict('ModelNbaEnumsData', {
     'ahead_behinds': NotRequired[list[str]],
+    'all_time_leaders_per_modes': NotRequired[list[str]],
     'blocked': NotRequired[list[str]],
     'clutch_times': NotRequired[list[str]],
+    'dashboard_filters': NotRequired[dict[str, list[str]]],
+    'dashboard_league_ids': NotRequired[list[str]],
+    'dashboard_per_modes': NotRequired[list[str]],
+    'dashboard_season_types': NotRequired[list[str]],
     'defense_categories': NotRequired[list[str]],
+    'distance_ranges': NotRequired[list[str]],
     'game_date_format': NotRequired[str],
+    'game_finder_conferences': NotRequired[list[str]],
+    'game_finder_divisions': NotRequired[list[str]],
+    'game_finder_outcomes': NotRequired[list[str]],
+    'game_finder_player_or_team': NotRequired[list[str]],
+    'game_finder_season_types': NotRequired[list[str]],
+    'game_finder_threshold_stats': NotRequired[list[str]],
+    'group_quantities': NotRequired[list[str]],
+    'homepage_game_scopes': NotRequired[list[str]],
+    'homepage_player_or_teams': NotRequired[list[str]],
+    'homepage_player_scopes': NotRequired[list[str]],
+    'homepage_stat_categories': NotRequired[list[str]],
+    'homepage_v2_player_or_teams': NotRequired[list[str]],
     'league_ids': NotRequired[list[str]],
+    'league_leaders_active_flags': NotRequired[list[str]],
+    'league_leaders_per_modes': NotRequired[list[str]],
+    'league_leaders_scopes': NotRequired[list[str]],
+    'league_leaders_season_types': NotRequired[list[str]],
+    'league_leaders_stat_categories': NotRequired[list[str]],
     'measure_types': NotRequired[list[str]],
     'notes': NotRequired[list[str]],
     'per_modes': NotRequired[list[str]],
+    'player_stats_measure_types': NotRequired[list[str]],
+    'point_diff_max': NotRequired[int],
+    'pt_measure_types': NotRequired[list[str]],
+    'pt_player_or_teams': NotRequired[list[str]],
     'scopes': NotRequired[list[str]],
     'season_format': NotRequired[str],
     'season_types': NotRequired[list[str]],
+    'shot_chart_context_measures': NotRequired[list[str]],
     'stat_categories': NotRequired[list[str]],
     'stat_types': NotRequired[list[str]],
+    'synergy_play_types': NotRequired[list[str]],
+    'synergy_player_or_teams': NotRequired[list[str]],
+    'synergy_type_groupings': NotRequired[list[str]],
+    'team_stats_measure_types': NotRequired[list[str]],
     'verified_on': NotRequired[str],
+}, total=False)
+
+ModelNbaCupStandingsResponse = TypedDict('ModelNbaCupStandingsResponse', {
+    'count': NotRequired[int],
+    'fetched_at': NotRequired[str],
+    'league_id': NotRequired[str],
+    'season_year': NotRequired[str],
+    'source_url': NotRequired[str],
+    'teams': NotRequired[list[ModelNbaRow]],
+    'time_stamp_utc': NotRequired[str],
+    'unix_time_stamp': NotRequired[ModelNbaFlexInt],
 }, total=False)
 
 ModelNbaBoxScoreStatsResponse = TypedDict('ModelNbaBoxScoreStatsResponse', {
@@ -256,6 +299,48 @@ ModelNbaPlayerStatLine = TypedDict('ModelNbaPlayerStatLine', {
     'name_initial': NotRequired[str],
     'person_id': NotRequired[ModelNbaFlexInt],
     'position': NotRequired[str],
+    'statistics': NotRequired[dict[str, Any]],
+}, total=False)
+
+ModelNbaMatchupsResponse = TypedDict('ModelNbaMatchupsResponse', {
+    'away_team': NotRequired[ModelNbaMatchupsTeam],
+    'away_team_id': NotRequired[ModelNbaFlexInt],
+    'count': NotRequired[int],
+    'fetched_at': NotRequired[str],
+    'game_id': NotRequired[str],
+    'home_team': NotRequired[ModelNbaMatchupsTeam],
+    'home_team_id': NotRequired[ModelNbaFlexInt],
+    'source_url': NotRequired[str],
+}, total=False)
+
+ModelNbaMatchupsTeam = TypedDict('ModelNbaMatchupsTeam', {
+    'players': NotRequired[list[ModelNbaMatchupsPlayer]],
+    'team_city': NotRequired[str],
+    'team_id': NotRequired[ModelNbaFlexInt],
+    'team_name': NotRequired[str],
+    'team_slug': NotRequired[str],
+    'team_tricode': NotRequired[str],
+}, total=False)
+
+ModelNbaMatchupsPlayer = TypedDict('ModelNbaMatchupsPlayer', {
+    'comment': NotRequired[str],
+    'family_name': NotRequired[str],
+    'first_name': NotRequired[str],
+    'jersey_num': NotRequired[str],
+    'matchups': NotRequired[list[ModelNbaMatchupDetail]],
+    'name_initial': NotRequired[str],
+    'person_id': NotRequired[ModelNbaFlexInt],
+    'player_slug': NotRequired[str],
+    'position': NotRequired[str],
+}, total=False)
+
+ModelNbaMatchupDetail = TypedDict('ModelNbaMatchupDetail', {
+    'family_name': NotRequired[str],
+    'first_name': NotRequired[str],
+    'jersey_num': NotRequired[str],
+    'name_initial': NotRequired[str],
+    'person_id': NotRequired[ModelNbaFlexInt],
+    'player_slug': NotRequired[str],
     'statistics': NotRequired[dict[str, Any]],
 }, total=False)
 
@@ -288,6 +373,17 @@ ModelNbaBoxPlayer = TypedDict('ModelNbaBoxPlayer', {
     'position': NotRequired[str],
     'rebounds': NotRequired[ModelNbaFlexInt],
     'starter': NotRequired[ModelNbaFlexInt],
+}, total=False)
+
+NbaAllTimeLeadersResponse = Any
+NbaAllTimeLeadersParams = TypedDict('NbaAllTimeLeadersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'league_id': NotRequired[Literal['00']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
+    'top_x': NotRequired[int],
 }, total=False)
 
 NbaBoxScoreResponse = Any
@@ -329,6 +425,14 @@ NbaBoxScoreFourFactorsParams = TypedDict('NbaBoxScoreFourFactorsParams', {
     'league_id': NotRequired[Literal['00']],
     'start_period': NotRequired[int],
     'end_period': NotRequired[int],
+}, total=False)
+
+NbaBoxScoreMatchupsResponse = Any
+NbaBoxScoreMatchupsParams = TypedDict('NbaBoxScoreMatchupsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'game_id': Required[str],
 }, total=False)
 
 NbaBoxScoreMiscResponse = Any
@@ -390,6 +494,15 @@ NbaCommonAllPlayersParams = TypedDict('NbaCommonAllPlayersParams', {
     'is_only_current_season': NotRequired[bool],
 }, total=False)
 
+NbaCupStandingsResponse = Any
+NbaCupStandingsParams = TypedDict('NbaCupStandingsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+}, total=False)
+
 NbaDraftCombineAnthroResponse = Any
 NbaDraftCombineAnthroParams = TypedDict('NbaDraftCombineAnthroParams', {
     '_response_type': NotRequired[ResponseType],
@@ -397,6 +510,39 @@ NbaDraftCombineAnthroParams = TypedDict('NbaDraftCombineAnthroParams', {
     '_headers': NotRequired[Mapping[str, str]],
     'season_year': Required[str],
     'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftCombineDrillsResponse = Any
+NbaDraftCombineDrillsParams = TypedDict('NbaDraftCombineDrillsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'season_year': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftCombineSpotShootingResponse = Any
+NbaDraftCombineSpotShootingParams = TypedDict('NbaDraftCombineSpotShootingParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'season_year': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftHistoryResponse = Any
+NbaDraftHistoryParams = TypedDict('NbaDraftHistoryParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'team_id': NotRequired[int],
+    'round_num': NotRequired[int],
+    'round_pick': NotRequired[int],
+    'overall_pick': NotRequired[int],
+    'top_x': NotRequired[int],
+    'college': NotRequired[str],
 }, total=False)
 
 NbaEnumsResponse = Any
@@ -423,6 +569,102 @@ NbaGameDetailParams = TypedDict('NbaGameDetailParams', {
     'game_id': Required[str],
 }, total=False)
 
+NbaGameFinderResponse = Any
+NbaGameFinderParams = TypedDict('NbaGameFinderParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'player_or_team': NotRequired[Literal['T', 'P']],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn']],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'team_id': NotRequired[int],
+    'vs_team_id': NotRequired[int],
+    'player_id': NotRequired[int],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'draft_year': NotRequired[str],
+    'draft_round': NotRequired[int],
+    'draft_number': NotRequired[int],
+    'gt_pts': NotRequired[float],
+    'lt_pts': NotRequired[float],
+    'eq_pts': NotRequired[float],
+    'gt_ast': NotRequired[float],
+    'lt_ast': NotRequired[float],
+    'eq_ast': NotRequired[float],
+    'gt_reb': NotRequired[float],
+    'lt_reb': NotRequired[float],
+    'eq_reb': NotRequired[float],
+    'gt_oreb': NotRequired[float],
+    'lt_oreb': NotRequired[float],
+    'eq_oreb': NotRequired[float],
+    'gt_dreb': NotRequired[float],
+    'lt_dreb': NotRequired[float],
+    'eq_dreb': NotRequired[float],
+    'gt_stl': NotRequired[float],
+    'lt_stl': NotRequired[float],
+    'eq_stl': NotRequired[float],
+    'gt_blk': NotRequired[float],
+    'lt_blk': NotRequired[float],
+    'eq_blk': NotRequired[float],
+    'gt_tov': NotRequired[float],
+    'lt_tov': NotRequired[float],
+    'eq_tov': NotRequired[float],
+    'gt_pf': NotRequired[float],
+    'lt_pf': NotRequired[float],
+    'eq_pf': NotRequired[float],
+    'gt_minutes': NotRequired[float],
+    'lt_minutes': NotRequired[float],
+    'eq_minutes': NotRequired[float],
+    'gt_fgm': NotRequired[float],
+    'lt_fgm': NotRequired[float],
+    'eq_fgm': NotRequired[float],
+    'gt_fga': NotRequired[float],
+    'lt_fga': NotRequired[float],
+    'eq_fga': NotRequired[float],
+    'gt_fg3m': NotRequired[float],
+    'lt_fg3m': NotRequired[float],
+    'eq_fg3m': NotRequired[float],
+    'gt_fg3a': NotRequired[float],
+    'lt_fg3a': NotRequired[float],
+    'eq_fg3a': NotRequired[float],
+    'gt_ftm': NotRequired[float],
+    'lt_ftm': NotRequired[float],
+    'eq_ftm': NotRequired[float],
+    'gt_fta': NotRequired[float],
+    'lt_fta': NotRequired[float],
+    'eq_fta': NotRequired[float],
+    'gt_dd': NotRequired[float],
+    'lt_dd': NotRequired[float],
+    'eq_dd': NotRequired[float],
+    'gt_td': NotRequired[float],
+    'lt_td': NotRequired[float],
+    'eq_td': NotRequired[float],
+    'gt_fg_pct': NotRequired[float],
+    'lt_fg_pct': NotRequired[float],
+    'eq_fg_pct': NotRequired[float],
+    'gt_fg3_pct': NotRequired[float],
+    'lt_fg3_pct': NotRequired[float],
+    'eq_fg3_pct': NotRequired[float],
+    'gt_ft_pct': NotRequired[float],
+    'lt_ft_pct': NotRequired[float],
+    'eq_ft_pct': NotRequired[float],
+}, total=False)
+
+NbaGameRotationResponse = Any
+NbaGameRotationParams = TypedDict('NbaGameRotationParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'game_id': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
 NbaGamesResponse = Any
 NbaGamesParams = TypedDict('NbaGamesParams', {
     '_response_type': NotRequired[ResponseType],
@@ -436,10 +678,10 @@ NbaHomepageLeadersParams = TypedDict('NbaHomepageLeadersParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     'league_id': NotRequired[Literal['00']],
-    'stat_category': NotRequired[Literal['Points', 'Rebounds']],
-    'player_or_team': NotRequired[Literal['Team']],
-    'player_scope': NotRequired[str],
-    'game_scope': NotRequired[Literal['Season']],
+    'stat_category': NotRequired[Literal['Points', 'Rebounds', 'Assists', 'Defense', 'Clutch', 'Efficiency', 'Fast Break', 'Scoring Breakdown']],
+    'player_or_team': NotRequired[Literal['Team', 'Player']],
+    'player_scope': NotRequired[Literal['All Players', 'Rookies']],
+    'game_scope': NotRequired[Literal['Season', 'Last 10', 'Yesterday']],
 }, total=False)
 
 NbaHomepageV2Response = Any
@@ -450,10 +692,10 @@ NbaHomepageV2Params = TypedDict('NbaHomepageV2Params', {
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'game_scope': NotRequired[Literal['Season']],
-    'player_scope': NotRequired[str],
-    'player_or_team': NotRequired[Literal['Player']],
-    'stat_type': NotRequired[Literal['Traditional']],
+    'game_scope': NotRequired[Literal['Season', 'Last 10', 'Yesterday']],
+    'player_scope': NotRequired[Literal['All Players', 'Rookies']],
+    'player_or_team': NotRequired[Literal['Player', 'Team']],
+    'stat_type': NotRequired[Literal['Traditional', 'Advanced', 'Tracking']],
 }, total=False)
 
 NbaHustlePlayerResponse = Any
@@ -499,6 +741,20 @@ NbaLeagueGameLogParams = TypedDict('NbaLeagueGameLogParams', {
     'sorter': NotRequired[Literal['DATE']],
 }, total=False)
 
+NbaLeagueLeadersResponse = Any
+NbaLeagueLeadersParams = TypedDict('NbaLeagueLeadersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'stat_category': NotRequired[Literal['PTS', 'FGM', 'FGA', 'FG_PCT', 'FG3M', 'FG3A', 'FG3_PCT', 'FTM', 'FTA', 'FT_PCT', 'OREB', 'DREB', 'REB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'EFF', 'AST_TOV', 'STL_TOV', 'MIN']],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'PlayIn']],
+    'per_mode': NotRequired[Literal['Totals', 'PerGame', 'Per48']],
+    'scope': NotRequired[Literal['S', 'Rookies', 'RS']],
+    'active_flag': NotRequired[Literal['Yes', 'No']],
+}, total=False)
+
 NbaLineupShotChartResponse = Any
 NbaLineupShotChartParams = TypedDict('NbaLineupShotChartParams', {
     '_response_type': NotRequired[ResponseType],
@@ -523,7 +779,7 @@ NbaLineupsParams = TypedDict('NbaLineupsParams', {
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'group_quantity': NotRequired[Literal[5]],
+    'group_quantity': NotRequired[Literal[2, 3, 4, 5]],
 }, total=False)
 
 NbaNewsResponse = Any
@@ -593,9 +849,9 @@ NbaPlayerClutchParams = TypedDict('NbaPlayerClutchParams', {
     'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
     'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
     'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'clutch_time': NotRequired[Literal['Last 5 Minutes']],
-    'ahead_behind': NotRequired[Literal['Ahead or Behind']],
-    'point_diff': NotRequired[Literal[5]],
+    'clutch_time': NotRequired[Literal['Last 5 Minutes', 'Last 4 Minutes', 'Last 3 Minutes', 'Last 2 Minutes', 'Last 1 Minute', 'Last 30 Seconds', 'Last 10 Seconds']],
+    'ahead_behind': NotRequired[Literal['Ahead or Behind', 'Behind or Tied', 'Ahead or Tied']],
+    'point_diff': NotRequired[int],
 }, total=False)
 
 NbaPlayerCompareResponse = Any
@@ -745,11 +1001,36 @@ NbaPlayerStatsParams = TypedDict('NbaPlayerStatsParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
-    'league_id': NotRequired[Literal['00']],
+    'league_id': NotRequired[Literal['00', '20', '10']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn', 'IST']],
+    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Usage']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per40', 'PerMinute', 'Per100Possessions', 'Per100Plays', 'MinutesPer', 'PerPossession']],
+    'location': NotRequired[Literal['Home', 'Road']],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'season_segment': NotRequired[Literal['Pre All-Star', 'Post All-Star']],
+    'game_segment': NotRequired[Literal['First Half', 'Second Half', 'Overtime']],
+    'last_n_games': NotRequired[int],
+    'month': NotRequired[int],
+    'period': NotRequired[int],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'team_id': NotRequired[int],
+    'opponent_team_id': NotRequired[int],
+    'player_position': NotRequired[Literal['G', 'F', 'C']],
+    'starter_bench': NotRequired[Literal['Starters', 'Bench']],
+    'player_experience': NotRequired[Literal['Rookie', 'Sophomore', 'Veteran']],
+    'plus_minus': NotRequired[Literal['Y', 'N']],
+    'pace_adjust': NotRequired[Literal['Y', 'N']],
+    'shot_clock_range': NotRequired[Literal['24-22', '22-18 Very Early', '18-15 Early', '15-7 Average', '7-4 Late', '4-0 Very Late', 'ShotClock Off']],
+    'college': NotRequired[str],
+    'country': NotRequired[str],
+    'draft_year': NotRequired[str],
+    'draft_pick': NotRequired[Literal['1st Round', '2nd Round', '1st Pick', 'Lottery Pick', 'Undrafted']],
 }, total=False)
 
 NbaPlayerStreakFinderResponse = Any
@@ -802,7 +1083,7 @@ NbaPtDefendParams = TypedDict('NbaPtDefendParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'defense_category': NotRequired[Literal['Overall', '3 Pointers']],
+    'defense_category': NotRequired[Literal['Overall', '3 Pointers', '2 Pointers', 'Less Than 6Ft', 'Less Than 10Ft', 'Greater Than 15Ft']],
 }, total=False)
 
 NbaPtStatsResponse = Any
@@ -814,7 +1095,8 @@ NbaPtStatsParams = TypedDict('NbaPtStatsParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'pt_measure_type': NotRequired[Literal['SpeedDistance']],
+    'pt_measure_type': NotRequired[Literal['SpeedDistance', 'Drives', 'Defense', 'CatchShoot', 'Passing', 'Possessions', 'PullUpShot', 'Rebounding', 'Efficiency', 'ElbowTouch', 'PostTouch', 'PaintTouch']],
+    'player_or_team': NotRequired[Literal['Player', 'Team']],
 }, total=False)
 
 NbaScoreboardResponse = Any
@@ -837,7 +1119,7 @@ NbaShotChartParams = TypedDict('NbaShotChartParams', {
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'context_measure': NotRequired[Literal['FGA', 'FG_PCT']],
+    'context_measure': NotRequired[Literal['FGA', 'FGM', 'FG3A', 'FG3M', 'FG_PCT', 'FG3_PCT', 'EFG_PCT', 'TS_PCT', 'PTS', 'PTS_FB', 'PTS_OFF_TOV', 'PTS_2ND_CHANCE']],
 }, total=False)
 
 NbaStandingsResponse = Any
@@ -858,10 +1140,10 @@ NbaSynergyPlayTypesParams = TypedDict('NbaSynergyPlayTypesParams', {
     'league_id': NotRequired[Literal['00']],
     'season_year': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'play_type': NotRequired[Literal['Isolation']],
+    'play_type': NotRequired[Literal['Cut', 'Handoff', 'Isolation', 'Misc', 'OffScreen', 'Postup', 'PRBallHandler', 'PRRollMan', 'Spotup', 'Transition']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'player_or_team': NotRequired[Literal['T']],
-    'type_grouping': NotRequired[Literal['offensive']],
+    'player_or_team': NotRequired[Literal['T', 'P']],
+    'type_grouping': NotRequired[Literal['offensive', 'defensive']],
 }, total=False)
 
 NbaTeamDashByClutchResponse = Any
@@ -1027,7 +1309,7 @@ NbaTeamShotLocationsParams = TypedDict('NbaTeamShotLocationsParams', {
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'distance_range': NotRequired[str],
+    'distance_range': NotRequired[Literal['By Zone', '5ft Range', '8ft Range']],
 }, total=False)
 
 NbaTeamStatsResponse = Any
@@ -1035,11 +1317,32 @@ NbaTeamStatsParams = TypedDict('NbaTeamStatsParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
-    'league_id': NotRequired[Literal['00']],
+    'league_id': NotRequired[Literal['00', '20', '10']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn', 'IST']],
+    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent', 'Four Factors']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per40', 'PerMinute', 'Per100Possessions', 'Per100Plays', 'MinutesPer', 'PerPossession']],
+    'location': NotRequired[Literal['Home', 'Road']],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'season_segment': NotRequired[Literal['Pre All-Star', 'Post All-Star']],
+    'game_segment': NotRequired[Literal['First Half', 'Second Half', 'Overtime']],
+    'last_n_games': NotRequired[int],
+    'month': NotRequired[int],
+    'period': NotRequired[int],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'team_id': NotRequired[int],
+    'opponent_team_id': NotRequired[int],
+    'player_position': NotRequired[Literal['G', 'F', 'C']],
+    'starter_bench': NotRequired[Literal['Starters', 'Bench']],
+    'player_experience': NotRequired[Literal['Rookie', 'Sophomore', 'Veteran']],
+    'plus_minus': NotRequired[Literal['Y', 'N']],
+    'pace_adjust': NotRequired[Literal['Y', 'N']],
+    'shot_clock_range': NotRequired[Literal['24-22', '22-18 Very Early', '18-15 Early', '15-7 Average', '7-4 Late', '4-0 Very Late', 'ShotClock Off']],
 }, total=False)
 
 NbaTeamStatsLeadersResponse = Any
@@ -1047,12 +1350,12 @@ NbaTeamStatsLeadersParams = TypedDict('NbaTeamStatsLeadersParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
-    'stat_category': Required[Literal['PTS', 'REB', 'AST', 'BLK', 'STL', 'TOV']],
+    'stat_category': Required[Literal['PTS', 'FGM', 'FGA', 'FG_PCT', 'FG3M', 'FG3A', 'FG3_PCT', 'FTM', 'FTA', 'FT_PCT', 'OREB', 'DREB', 'REB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'EFF', 'AST_TOV', 'STL_TOV', 'MIN']],
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
-    'scope': NotRequired[Literal['S']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'PlayIn']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per48']],
+    'scope': NotRequired[Literal['S', 'Rookies', 'RS']],
 }, total=False)
 
 NbaTeamYearsResponse = Any
@@ -1064,6 +1367,12 @@ NbaTeamYearsParams = TypedDict('NbaTeamYearsParams', {
 }, total=False)
 
 class NbaGroup:
+    @overload
+    def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersStreamParams]) -> BinaryIO: ...
+    @overload
+    def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersTextResponseParams]) -> str: ...
+    @overload
+    def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersDefaultParams]) -> NbaAllTimeLeadersResponse: ...
     @overload
     def box_score(self, **params: Unpack[NbaBoxScoreStreamParams]) -> BinaryIO: ...
     @overload
@@ -1088,6 +1397,12 @@ class NbaGroup:
     def box_score_four_factors(self, **params: Unpack[NbaBoxScoreFourFactorsTextResponseParams]) -> str: ...
     @overload
     def box_score_four_factors(self, **params: Unpack[NbaBoxScoreFourFactorsDefaultParams]) -> NbaBoxScoreFourFactorsResponse: ...
+    @overload
+    def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsStreamParams]) -> BinaryIO: ...
+    @overload
+    def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsTextResponseParams]) -> str: ...
+    @overload
+    def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsDefaultParams]) -> NbaBoxScoreMatchupsResponse: ...
     @overload
     def box_score_misc(self, **params: Unpack[NbaBoxScoreMiscStreamParams]) -> BinaryIO: ...
     @overload
@@ -1125,11 +1440,35 @@ class NbaGroup:
     @overload
     def common_all_players(self, **params: Unpack[NbaCommonAllPlayersDefaultParams]) -> NbaCommonAllPlayersResponse: ...
     @overload
+    def cup_standings(self, **params: Unpack[NbaCupStandingsStreamParams]) -> BinaryIO: ...
+    @overload
+    def cup_standings(self, **params: Unpack[NbaCupStandingsTextResponseParams]) -> str: ...
+    @overload
+    def cup_standings(self, **params: Unpack[NbaCupStandingsDefaultParams]) -> NbaCupStandingsResponse: ...
+    @overload
     def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroStreamParams]) -> BinaryIO: ...
     @overload
     def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroTextResponseParams]) -> str: ...
     @overload
     def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroDefaultParams]) -> NbaDraftCombineAnthroResponse: ...
+    @overload
+    def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsStreamParams]) -> BinaryIO: ...
+    @overload
+    def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsTextResponseParams]) -> str: ...
+    @overload
+    def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsDefaultParams]) -> NbaDraftCombineDrillsResponse: ...
+    @overload
+    def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingStreamParams]) -> BinaryIO: ...
+    @overload
+    def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingTextResponseParams]) -> str: ...
+    @overload
+    def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingDefaultParams]) -> NbaDraftCombineSpotShootingResponse: ...
+    @overload
+    def draft_history(self, **params: Unpack[NbaDraftHistoryStreamParams]) -> BinaryIO: ...
+    @overload
+    def draft_history(self, **params: Unpack[NbaDraftHistoryTextResponseParams]) -> str: ...
+    @overload
+    def draft_history(self, **params: Unpack[NbaDraftHistoryDefaultParams]) -> NbaDraftHistoryResponse: ...
     @overload
     def enums(self, **params: Unpack[NbaEnumsStreamParams]) -> BinaryIO: ...
     @overload
@@ -1148,6 +1487,18 @@ class NbaGroup:
     def game_detail(self, **params: Unpack[NbaGameDetailTextResponseParams]) -> str: ...
     @overload
     def game_detail(self, **params: Unpack[NbaGameDetailDefaultParams]) -> NbaGameDetailResponse: ...
+    @overload
+    def game_finder(self, **params: Unpack[NbaGameFinderStreamParams]) -> BinaryIO: ...
+    @overload
+    def game_finder(self, **params: Unpack[NbaGameFinderTextResponseParams]) -> str: ...
+    @overload
+    def game_finder(self, **params: Unpack[NbaGameFinderDefaultParams]) -> NbaGameFinderResponse: ...
+    @overload
+    def game_rotation(self, **params: Unpack[NbaGameRotationStreamParams]) -> BinaryIO: ...
+    @overload
+    def game_rotation(self, **params: Unpack[NbaGameRotationTextResponseParams]) -> str: ...
+    @overload
+    def game_rotation(self, **params: Unpack[NbaGameRotationDefaultParams]) -> NbaGameRotationResponse: ...
     @overload
     def games(self, **params: Unpack[NbaGamesStreamParams]) -> BinaryIO: ...
     @overload
@@ -1190,6 +1541,12 @@ class NbaGroup:
     def league_game_log(self, **params: Unpack[NbaLeagueGameLogTextResponseParams]) -> str: ...
     @overload
     def league_game_log(self, **params: Unpack[NbaLeagueGameLogDefaultParams]) -> NbaLeagueGameLogResponse: ...
+    @overload
+    def league_leaders(self, **params: Unpack[NbaLeagueLeadersStreamParams]) -> BinaryIO: ...
+    @overload
+    def league_leaders(self, **params: Unpack[NbaLeagueLeadersTextResponseParams]) -> str: ...
+    @overload
+    def league_leaders(self, **params: Unpack[NbaLeagueLeadersDefaultParams]) -> NbaLeagueLeadersResponse: ...
     @overload
     def lineup_shot_chart(self, **params: Unpack[NbaLineupShotChartStreamParams]) -> BinaryIO: ...
     @overload
@@ -1486,20 +1843,28 @@ class NbaGroup:
     def team_years(self, **params: Unpack[NbaTeamYearsDefaultParams]) -> NbaTeamYearsResponse: ...
 
 OperationId = Literal[
+    'nba-all-time-leaders',
     'nba-box-score',
     'nba-box-score-advanced',
     'nba-box-score-defensive',
     'nba-box-score-four-factors',
+    'nba-box-score-matchups',
     'nba-box-score-misc',
     'nba-box-score-player-track',
     'nba-box-score-scoring',
     'nba-box-score-summary',
     'nba-box-score-usage',
     'nba-common-all-players',
+    'nba-cup-standings',
     'nba-draft-combine-anthro',
+    'nba-draft-combine-drills',
+    'nba-draft-combine-spot-shooting',
+    'nba-draft-history',
     'nba-enums',
     'nba-franchise-history',
     'nba-game-detail',
+    'nba-game-finder',
+    'nba-game-rotation',
     'nba-games',
     'nba-homepage-leaders',
     'nba-homepage-v2',
@@ -1507,6 +1872,7 @@ OperationId = Literal[
     'nba-hustle-stats',
     'nba-hustle-team',
     'nba-league-game-log',
+    'nba-league-leaders',
     'nba-lineup-shot-chart',
     'nba-lineups',
     'nba-news',
@@ -1643,6 +2009,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['nba-all-time-leaders'],
+        params: NbaAllTimeLeadersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaAllTimeLeadersResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['nba-box-score'],
         params: NbaBoxScoreParams,
         *,
@@ -1688,6 +2066,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaBoxScoreFourFactorsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-box-score-matchups'],
+        params: NbaBoxScoreMatchupsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaBoxScoreMatchupsResponse: ...
     @overload
     def operation(
         self,
@@ -1763,6 +2153,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['nba-cup-standings'],
+        params: NbaCupStandingsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaCupStandingsResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['nba-draft-combine-anthro'],
         params: NbaDraftCombineAnthroParams,
         *,
@@ -1772,6 +2174,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaDraftCombineAnthroResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-draft-combine-drills'],
+        params: NbaDraftCombineDrillsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaDraftCombineDrillsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-draft-combine-spot-shooting'],
+        params: NbaDraftCombineSpotShootingParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaDraftCombineSpotShootingResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-draft-history'],
+        params: NbaDraftHistoryParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaDraftHistoryResponse: ...
     @overload
     def operation(
         self,
@@ -1808,6 +2246,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaGameDetailResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-game-finder'],
+        params: NbaGameFinderParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaGameFinderResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-game-rotation'],
+        params: NbaGameRotationParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaGameRotationResponse: ...
     @overload
     def operation(
         self,
@@ -1892,6 +2354,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaLeagueGameLogResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['nba-league-leaders'],
+        params: NbaLeagueLeadersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaLeagueLeadersResponse: ...
     @overload
     def operation(
         self,
@@ -2495,6 +2969,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['nba-all-time-leaders'],
+        params: NbaAllTimeLeadersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaAllTimeLeadersResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['nba-box-score'],
         params: NbaBoxScoreParams,
         *,
@@ -2540,6 +3026,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaBoxScoreFourFactorsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-box-score-matchups'],
+        params: NbaBoxScoreMatchupsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaBoxScoreMatchupsResponse: ...
     @overload
     def request(
         self,
@@ -2615,6 +3113,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['nba-cup-standings'],
+        params: NbaCupStandingsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaCupStandingsResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['nba-draft-combine-anthro'],
         params: NbaDraftCombineAnthroParams,
         *,
@@ -2624,6 +3134,42 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaDraftCombineAnthroResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-draft-combine-drills'],
+        params: NbaDraftCombineDrillsParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaDraftCombineDrillsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-draft-combine-spot-shooting'],
+        params: NbaDraftCombineSpotShootingParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaDraftCombineSpotShootingResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-draft-history'],
+        params: NbaDraftHistoryParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaDraftHistoryResponse: ...
     @overload
     def request(
         self,
@@ -2660,6 +3206,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaGameDetailResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-game-finder'],
+        params: NbaGameFinderParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaGameFinderResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-game-rotation'],
+        params: NbaGameRotationParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaGameRotationResponse: ...
     @overload
     def request(
         self,
@@ -2744,6 +3314,18 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> NbaLeagueGameLogResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['nba-league-leaders'],
+        params: NbaLeagueLeadersParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> NbaLeagueLeadersResponse: ...
     @overload
     def request(
         self,
@@ -3372,6 +3954,12 @@ class AsyncCrawloraClient:
 class NBAClient(CrawloraClient):
     def __enter__(self) -> NBAClient: ...
     @overload
+    def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersStreamParams]) -> BinaryIO: ...
+    @overload
+    def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersTextResponseParams]) -> str: ...
+    @overload
+    def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersDefaultParams]) -> NbaAllTimeLeadersResponse: ...
+    @overload
     def box_score(self, **params: Unpack[NbaBoxScoreStreamParams]) -> BinaryIO: ...
     @overload
     def box_score(self, **params: Unpack[NbaBoxScoreTextResponseParams]) -> str: ...
@@ -3395,6 +3983,12 @@ class NBAClient(CrawloraClient):
     def box_score_four_factors(self, **params: Unpack[NbaBoxScoreFourFactorsTextResponseParams]) -> str: ...
     @overload
     def box_score_four_factors(self, **params: Unpack[NbaBoxScoreFourFactorsDefaultParams]) -> NbaBoxScoreFourFactorsResponse: ...
+    @overload
+    def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsStreamParams]) -> BinaryIO: ...
+    @overload
+    def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsTextResponseParams]) -> str: ...
+    @overload
+    def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsDefaultParams]) -> NbaBoxScoreMatchupsResponse: ...
     @overload
     def box_score_misc(self, **params: Unpack[NbaBoxScoreMiscStreamParams]) -> BinaryIO: ...
     @overload
@@ -3432,11 +4026,35 @@ class NBAClient(CrawloraClient):
     @overload
     def common_all_players(self, **params: Unpack[NbaCommonAllPlayersDefaultParams]) -> NbaCommonAllPlayersResponse: ...
     @overload
+    def cup_standings(self, **params: Unpack[NbaCupStandingsStreamParams]) -> BinaryIO: ...
+    @overload
+    def cup_standings(self, **params: Unpack[NbaCupStandingsTextResponseParams]) -> str: ...
+    @overload
+    def cup_standings(self, **params: Unpack[NbaCupStandingsDefaultParams]) -> NbaCupStandingsResponse: ...
+    @overload
     def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroStreamParams]) -> BinaryIO: ...
     @overload
     def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroTextResponseParams]) -> str: ...
     @overload
     def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroDefaultParams]) -> NbaDraftCombineAnthroResponse: ...
+    @overload
+    def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsStreamParams]) -> BinaryIO: ...
+    @overload
+    def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsTextResponseParams]) -> str: ...
+    @overload
+    def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsDefaultParams]) -> NbaDraftCombineDrillsResponse: ...
+    @overload
+    def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingStreamParams]) -> BinaryIO: ...
+    @overload
+    def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingTextResponseParams]) -> str: ...
+    @overload
+    def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingDefaultParams]) -> NbaDraftCombineSpotShootingResponse: ...
+    @overload
+    def draft_history(self, **params: Unpack[NbaDraftHistoryStreamParams]) -> BinaryIO: ...
+    @overload
+    def draft_history(self, **params: Unpack[NbaDraftHistoryTextResponseParams]) -> str: ...
+    @overload
+    def draft_history(self, **params: Unpack[NbaDraftHistoryDefaultParams]) -> NbaDraftHistoryResponse: ...
     @overload
     def enums(self, **params: Unpack[NbaEnumsStreamParams]) -> BinaryIO: ...
     @overload
@@ -3455,6 +4073,18 @@ class NBAClient(CrawloraClient):
     def game_detail(self, **params: Unpack[NbaGameDetailTextResponseParams]) -> str: ...
     @overload
     def game_detail(self, **params: Unpack[NbaGameDetailDefaultParams]) -> NbaGameDetailResponse: ...
+    @overload
+    def game_finder(self, **params: Unpack[NbaGameFinderStreamParams]) -> BinaryIO: ...
+    @overload
+    def game_finder(self, **params: Unpack[NbaGameFinderTextResponseParams]) -> str: ...
+    @overload
+    def game_finder(self, **params: Unpack[NbaGameFinderDefaultParams]) -> NbaGameFinderResponse: ...
+    @overload
+    def game_rotation(self, **params: Unpack[NbaGameRotationStreamParams]) -> BinaryIO: ...
+    @overload
+    def game_rotation(self, **params: Unpack[NbaGameRotationTextResponseParams]) -> str: ...
+    @overload
+    def game_rotation(self, **params: Unpack[NbaGameRotationDefaultParams]) -> NbaGameRotationResponse: ...
     @overload
     def games(self, **params: Unpack[NbaGamesStreamParams]) -> BinaryIO: ...
     @overload
@@ -3497,6 +4127,12 @@ class NBAClient(CrawloraClient):
     def league_game_log(self, **params: Unpack[NbaLeagueGameLogTextResponseParams]) -> str: ...
     @overload
     def league_game_log(self, **params: Unpack[NbaLeagueGameLogDefaultParams]) -> NbaLeagueGameLogResponse: ...
+    @overload
+    def league_leaders(self, **params: Unpack[NbaLeagueLeadersStreamParams]) -> BinaryIO: ...
+    @overload
+    def league_leaders(self, **params: Unpack[NbaLeagueLeadersTextResponseParams]) -> str: ...
+    @overload
+    def league_leaders(self, **params: Unpack[NbaLeagueLeadersDefaultParams]) -> NbaLeagueLeadersResponse: ...
     @overload
     def lineup_shot_chart(self, **params: Unpack[NbaLineupShotChartStreamParams]) -> BinaryIO: ...
     @overload
@@ -3796,6 +4432,12 @@ class AsyncNBAClient(AsyncCrawloraClient):
     async def __aenter__(self) -> AsyncNBAClient: ...
     nba: _AsyncNbaGroup
     @overload
+    async def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersStreamParams]) -> BinaryIO: ...
+    @overload
+    async def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersTextResponseParams]) -> str: ...
+    @overload
+    async def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersDefaultParams]) -> NbaAllTimeLeadersResponse: ...
+    @overload
     async def box_score(self, **params: Unpack[NbaBoxScoreStreamParams]) -> BinaryIO: ...
     @overload
     async def box_score(self, **params: Unpack[NbaBoxScoreTextResponseParams]) -> str: ...
@@ -3819,6 +4461,12 @@ class AsyncNBAClient(AsyncCrawloraClient):
     async def box_score_four_factors(self, **params: Unpack[NbaBoxScoreFourFactorsTextResponseParams]) -> str: ...
     @overload
     async def box_score_four_factors(self, **params: Unpack[NbaBoxScoreFourFactorsDefaultParams]) -> NbaBoxScoreFourFactorsResponse: ...
+    @overload
+    async def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsStreamParams]) -> BinaryIO: ...
+    @overload
+    async def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsTextResponseParams]) -> str: ...
+    @overload
+    async def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsDefaultParams]) -> NbaBoxScoreMatchupsResponse: ...
     @overload
     async def box_score_misc(self, **params: Unpack[NbaBoxScoreMiscStreamParams]) -> BinaryIO: ...
     @overload
@@ -3856,11 +4504,35 @@ class AsyncNBAClient(AsyncCrawloraClient):
     @overload
     async def common_all_players(self, **params: Unpack[NbaCommonAllPlayersDefaultParams]) -> NbaCommonAllPlayersResponse: ...
     @overload
+    async def cup_standings(self, **params: Unpack[NbaCupStandingsStreamParams]) -> BinaryIO: ...
+    @overload
+    async def cup_standings(self, **params: Unpack[NbaCupStandingsTextResponseParams]) -> str: ...
+    @overload
+    async def cup_standings(self, **params: Unpack[NbaCupStandingsDefaultParams]) -> NbaCupStandingsResponse: ...
+    @overload
     async def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroStreamParams]) -> BinaryIO: ...
     @overload
     async def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroTextResponseParams]) -> str: ...
     @overload
     async def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroDefaultParams]) -> NbaDraftCombineAnthroResponse: ...
+    @overload
+    async def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsStreamParams]) -> BinaryIO: ...
+    @overload
+    async def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsTextResponseParams]) -> str: ...
+    @overload
+    async def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsDefaultParams]) -> NbaDraftCombineDrillsResponse: ...
+    @overload
+    async def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingStreamParams]) -> BinaryIO: ...
+    @overload
+    async def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingTextResponseParams]) -> str: ...
+    @overload
+    async def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingDefaultParams]) -> NbaDraftCombineSpotShootingResponse: ...
+    @overload
+    async def draft_history(self, **params: Unpack[NbaDraftHistoryStreamParams]) -> BinaryIO: ...
+    @overload
+    async def draft_history(self, **params: Unpack[NbaDraftHistoryTextResponseParams]) -> str: ...
+    @overload
+    async def draft_history(self, **params: Unpack[NbaDraftHistoryDefaultParams]) -> NbaDraftHistoryResponse: ...
     @overload
     async def enums(self, **params: Unpack[NbaEnumsStreamParams]) -> BinaryIO: ...
     @overload
@@ -3879,6 +4551,18 @@ class AsyncNBAClient(AsyncCrawloraClient):
     async def game_detail(self, **params: Unpack[NbaGameDetailTextResponseParams]) -> str: ...
     @overload
     async def game_detail(self, **params: Unpack[NbaGameDetailDefaultParams]) -> NbaGameDetailResponse: ...
+    @overload
+    async def game_finder(self, **params: Unpack[NbaGameFinderStreamParams]) -> BinaryIO: ...
+    @overload
+    async def game_finder(self, **params: Unpack[NbaGameFinderTextResponseParams]) -> str: ...
+    @overload
+    async def game_finder(self, **params: Unpack[NbaGameFinderDefaultParams]) -> NbaGameFinderResponse: ...
+    @overload
+    async def game_rotation(self, **params: Unpack[NbaGameRotationStreamParams]) -> BinaryIO: ...
+    @overload
+    async def game_rotation(self, **params: Unpack[NbaGameRotationTextResponseParams]) -> str: ...
+    @overload
+    async def game_rotation(self, **params: Unpack[NbaGameRotationDefaultParams]) -> NbaGameRotationResponse: ...
     @overload
     async def games(self, **params: Unpack[NbaGamesStreamParams]) -> BinaryIO: ...
     @overload
@@ -3921,6 +4605,12 @@ class AsyncNBAClient(AsyncCrawloraClient):
     async def league_game_log(self, **params: Unpack[NbaLeagueGameLogTextResponseParams]) -> str: ...
     @overload
     async def league_game_log(self, **params: Unpack[NbaLeagueGameLogDefaultParams]) -> NbaLeagueGameLogResponse: ...
+    @overload
+    async def league_leaders(self, **params: Unpack[NbaLeagueLeadersStreamParams]) -> BinaryIO: ...
+    @overload
+    async def league_leaders(self, **params: Unpack[NbaLeagueLeadersTextResponseParams]) -> str: ...
+    @overload
+    async def league_leaders(self, **params: Unpack[NbaLeagueLeadersDefaultParams]) -> NbaLeagueLeadersResponse: ...
     @overload
     async def lineup_shot_chart(self, **params: Unpack[NbaLineupShotChartStreamParams]) -> BinaryIO: ...
     @overload
@@ -4218,6 +4908,12 @@ class AsyncNBAClient(AsyncCrawloraClient):
 
 class _AsyncNbaGroup:
     @overload
+    async def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersStreamParams]) -> BinaryIO: ...
+    @overload
+    async def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersTextResponseParams]) -> str: ...
+    @overload
+    async def all_time_leaders(self, **params: Unpack[NbaAllTimeLeadersDefaultParams]) -> NbaAllTimeLeadersResponse: ...
+    @overload
     async def box_score(self, **params: Unpack[NbaBoxScoreStreamParams]) -> BinaryIO: ...
     @overload
     async def box_score(self, **params: Unpack[NbaBoxScoreTextResponseParams]) -> str: ...
@@ -4241,6 +4937,12 @@ class _AsyncNbaGroup:
     async def box_score_four_factors(self, **params: Unpack[NbaBoxScoreFourFactorsTextResponseParams]) -> str: ...
     @overload
     async def box_score_four_factors(self, **params: Unpack[NbaBoxScoreFourFactorsDefaultParams]) -> NbaBoxScoreFourFactorsResponse: ...
+    @overload
+    async def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsStreamParams]) -> BinaryIO: ...
+    @overload
+    async def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsTextResponseParams]) -> str: ...
+    @overload
+    async def box_score_matchups(self, **params: Unpack[NbaBoxScoreMatchupsDefaultParams]) -> NbaBoxScoreMatchupsResponse: ...
     @overload
     async def box_score_misc(self, **params: Unpack[NbaBoxScoreMiscStreamParams]) -> BinaryIO: ...
     @overload
@@ -4278,11 +4980,35 @@ class _AsyncNbaGroup:
     @overload
     async def common_all_players(self, **params: Unpack[NbaCommonAllPlayersDefaultParams]) -> NbaCommonAllPlayersResponse: ...
     @overload
+    async def cup_standings(self, **params: Unpack[NbaCupStandingsStreamParams]) -> BinaryIO: ...
+    @overload
+    async def cup_standings(self, **params: Unpack[NbaCupStandingsTextResponseParams]) -> str: ...
+    @overload
+    async def cup_standings(self, **params: Unpack[NbaCupStandingsDefaultParams]) -> NbaCupStandingsResponse: ...
+    @overload
     async def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroStreamParams]) -> BinaryIO: ...
     @overload
     async def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroTextResponseParams]) -> str: ...
     @overload
     async def draft_combine_anthro(self, **params: Unpack[NbaDraftCombineAnthroDefaultParams]) -> NbaDraftCombineAnthroResponse: ...
+    @overload
+    async def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsStreamParams]) -> BinaryIO: ...
+    @overload
+    async def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsTextResponseParams]) -> str: ...
+    @overload
+    async def draft_combine_drills(self, **params: Unpack[NbaDraftCombineDrillsDefaultParams]) -> NbaDraftCombineDrillsResponse: ...
+    @overload
+    async def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingStreamParams]) -> BinaryIO: ...
+    @overload
+    async def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingTextResponseParams]) -> str: ...
+    @overload
+    async def draft_combine_spot_shooting(self, **params: Unpack[NbaDraftCombineSpotShootingDefaultParams]) -> NbaDraftCombineSpotShootingResponse: ...
+    @overload
+    async def draft_history(self, **params: Unpack[NbaDraftHistoryStreamParams]) -> BinaryIO: ...
+    @overload
+    async def draft_history(self, **params: Unpack[NbaDraftHistoryTextResponseParams]) -> str: ...
+    @overload
+    async def draft_history(self, **params: Unpack[NbaDraftHistoryDefaultParams]) -> NbaDraftHistoryResponse: ...
     @overload
     async def enums(self, **params: Unpack[NbaEnumsStreamParams]) -> BinaryIO: ...
     @overload
@@ -4301,6 +5027,18 @@ class _AsyncNbaGroup:
     async def game_detail(self, **params: Unpack[NbaGameDetailTextResponseParams]) -> str: ...
     @overload
     async def game_detail(self, **params: Unpack[NbaGameDetailDefaultParams]) -> NbaGameDetailResponse: ...
+    @overload
+    async def game_finder(self, **params: Unpack[NbaGameFinderStreamParams]) -> BinaryIO: ...
+    @overload
+    async def game_finder(self, **params: Unpack[NbaGameFinderTextResponseParams]) -> str: ...
+    @overload
+    async def game_finder(self, **params: Unpack[NbaGameFinderDefaultParams]) -> NbaGameFinderResponse: ...
+    @overload
+    async def game_rotation(self, **params: Unpack[NbaGameRotationStreamParams]) -> BinaryIO: ...
+    @overload
+    async def game_rotation(self, **params: Unpack[NbaGameRotationTextResponseParams]) -> str: ...
+    @overload
+    async def game_rotation(self, **params: Unpack[NbaGameRotationDefaultParams]) -> NbaGameRotationResponse: ...
     @overload
     async def games(self, **params: Unpack[NbaGamesStreamParams]) -> BinaryIO: ...
     @overload
@@ -4343,6 +5081,12 @@ class _AsyncNbaGroup:
     async def league_game_log(self, **params: Unpack[NbaLeagueGameLogTextResponseParams]) -> str: ...
     @overload
     async def league_game_log(self, **params: Unpack[NbaLeagueGameLogDefaultParams]) -> NbaLeagueGameLogResponse: ...
+    @overload
+    async def league_leaders(self, **params: Unpack[NbaLeagueLeadersStreamParams]) -> BinaryIO: ...
+    @overload
+    async def league_leaders(self, **params: Unpack[NbaLeagueLeadersTextResponseParams]) -> str: ...
+    @overload
+    async def league_leaders(self, **params: Unpack[NbaLeagueLeadersDefaultParams]) -> NbaLeagueLeadersResponse: ...
     @overload
     async def lineup_shot_chart(self, **params: Unpack[NbaLineupShotChartStreamParams]) -> BinaryIO: ...
     @overload
@@ -4638,6 +5382,36 @@ class _AsyncNbaGroup:
     @overload
     async def team_years(self, **params: Unpack[NbaTeamYearsDefaultParams]) -> NbaTeamYearsResponse: ...
 
+NbaAllTimeLeadersDefaultParams = TypedDict('NbaAllTimeLeadersDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'league_id': NotRequired[Literal['00']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
+    'top_x': NotRequired[int],
+}, total=False)
+
+NbaAllTimeLeadersTextResponseParams = TypedDict('NbaAllTimeLeadersTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'league_id': NotRequired[Literal['00']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
+    'top_x': NotRequired[int],
+}, total=False)
+
+NbaAllTimeLeadersStreamParams = TypedDict('NbaAllTimeLeadersStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'league_id': NotRequired[Literal['00']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
+    'top_x': NotRequired[int],
+}, total=False)
+
 NbaBoxScoreDefaultParams = TypedDict('NbaBoxScoreDefaultParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
@@ -4747,6 +5521,27 @@ NbaBoxScoreFourFactorsStreamParams = TypedDict('NbaBoxScoreFourFactorsStreamPara
     'league_id': NotRequired[Literal['00']],
     'start_period': NotRequired[int],
     'end_period': NotRequired[int],
+}, total=False)
+
+NbaBoxScoreMatchupsDefaultParams = TypedDict('NbaBoxScoreMatchupsDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'game_id': Required[str],
+}, total=False)
+
+NbaBoxScoreMatchupsTextResponseParams = TypedDict('NbaBoxScoreMatchupsTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'game_id': Required[str],
+}, total=False)
+
+NbaBoxScoreMatchupsStreamParams = TypedDict('NbaBoxScoreMatchupsStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'game_id': Required[str],
 }, total=False)
 
 NbaBoxScoreMiscDefaultParams = TypedDict('NbaBoxScoreMiscDefaultParams', {
@@ -4908,6 +5703,30 @@ NbaCommonAllPlayersStreamParams = TypedDict('NbaCommonAllPlayersStreamParams', {
     'is_only_current_season': NotRequired[bool],
 }, total=False)
 
+NbaCupStandingsDefaultParams = TypedDict('NbaCupStandingsDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+}, total=False)
+
+NbaCupStandingsTextResponseParams = TypedDict('NbaCupStandingsTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+}, total=False)
+
+NbaCupStandingsStreamParams = TypedDict('NbaCupStandingsStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+}, total=False)
+
 NbaDraftCombineAnthroDefaultParams = TypedDict('NbaDraftCombineAnthroDefaultParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
@@ -4930,6 +5749,96 @@ NbaDraftCombineAnthroStreamParams = TypedDict('NbaDraftCombineAnthroStreamParams
     '_response_type': Required[Literal["stream"]],
     'season_year': Required[str],
     'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftCombineDrillsDefaultParams = TypedDict('NbaDraftCombineDrillsDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'season_year': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftCombineDrillsTextResponseParams = TypedDict('NbaDraftCombineDrillsTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'season_year': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftCombineDrillsStreamParams = TypedDict('NbaDraftCombineDrillsStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'season_year': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftCombineSpotShootingDefaultParams = TypedDict('NbaDraftCombineSpotShootingDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'season_year': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftCombineSpotShootingTextResponseParams = TypedDict('NbaDraftCombineSpotShootingTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'season_year': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftCombineSpotShootingStreamParams = TypedDict('NbaDraftCombineSpotShootingStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'season_year': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaDraftHistoryDefaultParams = TypedDict('NbaDraftHistoryDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'team_id': NotRequired[int],
+    'round_num': NotRequired[int],
+    'round_pick': NotRequired[int],
+    'overall_pick': NotRequired[int],
+    'top_x': NotRequired[int],
+    'college': NotRequired[str],
+}, total=False)
+
+NbaDraftHistoryTextResponseParams = TypedDict('NbaDraftHistoryTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'team_id': NotRequired[int],
+    'round_num': NotRequired[int],
+    'round_pick': NotRequired[int],
+    'overall_pick': NotRequired[int],
+    'top_x': NotRequired[int],
+    'college': NotRequired[str],
+}, total=False)
+
+NbaDraftHistoryStreamParams = TypedDict('NbaDraftHistoryStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'team_id': NotRequired[int],
+    'round_num': NotRequired[int],
+    'round_pick': NotRequired[int],
+    'overall_pick': NotRequired[int],
+    'top_x': NotRequired[int],
+    'college': NotRequired[str],
 }, total=False)
 
 NbaEnumsDefaultParams = TypedDict('NbaEnumsDefaultParams', {
@@ -4995,6 +5904,288 @@ NbaGameDetailStreamParams = TypedDict('NbaGameDetailStreamParams', {
     'game_id': Required[str],
 }, total=False)
 
+NbaGameFinderDefaultParams = TypedDict('NbaGameFinderDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'player_or_team': NotRequired[Literal['T', 'P']],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn']],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'team_id': NotRequired[int],
+    'vs_team_id': NotRequired[int],
+    'player_id': NotRequired[int],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'draft_year': NotRequired[str],
+    'draft_round': NotRequired[int],
+    'draft_number': NotRequired[int],
+    'gt_pts': NotRequired[float],
+    'lt_pts': NotRequired[float],
+    'eq_pts': NotRequired[float],
+    'gt_ast': NotRequired[float],
+    'lt_ast': NotRequired[float],
+    'eq_ast': NotRequired[float],
+    'gt_reb': NotRequired[float],
+    'lt_reb': NotRequired[float],
+    'eq_reb': NotRequired[float],
+    'gt_oreb': NotRequired[float],
+    'lt_oreb': NotRequired[float],
+    'eq_oreb': NotRequired[float],
+    'gt_dreb': NotRequired[float],
+    'lt_dreb': NotRequired[float],
+    'eq_dreb': NotRequired[float],
+    'gt_stl': NotRequired[float],
+    'lt_stl': NotRequired[float],
+    'eq_stl': NotRequired[float],
+    'gt_blk': NotRequired[float],
+    'lt_blk': NotRequired[float],
+    'eq_blk': NotRequired[float],
+    'gt_tov': NotRequired[float],
+    'lt_tov': NotRequired[float],
+    'eq_tov': NotRequired[float],
+    'gt_pf': NotRequired[float],
+    'lt_pf': NotRequired[float],
+    'eq_pf': NotRequired[float],
+    'gt_minutes': NotRequired[float],
+    'lt_minutes': NotRequired[float],
+    'eq_minutes': NotRequired[float],
+    'gt_fgm': NotRequired[float],
+    'lt_fgm': NotRequired[float],
+    'eq_fgm': NotRequired[float],
+    'gt_fga': NotRequired[float],
+    'lt_fga': NotRequired[float],
+    'eq_fga': NotRequired[float],
+    'gt_fg3m': NotRequired[float],
+    'lt_fg3m': NotRequired[float],
+    'eq_fg3m': NotRequired[float],
+    'gt_fg3a': NotRequired[float],
+    'lt_fg3a': NotRequired[float],
+    'eq_fg3a': NotRequired[float],
+    'gt_ftm': NotRequired[float],
+    'lt_ftm': NotRequired[float],
+    'eq_ftm': NotRequired[float],
+    'gt_fta': NotRequired[float],
+    'lt_fta': NotRequired[float],
+    'eq_fta': NotRequired[float],
+    'gt_dd': NotRequired[float],
+    'lt_dd': NotRequired[float],
+    'eq_dd': NotRequired[float],
+    'gt_td': NotRequired[float],
+    'lt_td': NotRequired[float],
+    'eq_td': NotRequired[float],
+    'gt_fg_pct': NotRequired[float],
+    'lt_fg_pct': NotRequired[float],
+    'eq_fg_pct': NotRequired[float],
+    'gt_fg3_pct': NotRequired[float],
+    'lt_fg3_pct': NotRequired[float],
+    'eq_fg3_pct': NotRequired[float],
+    'gt_ft_pct': NotRequired[float],
+    'lt_ft_pct': NotRequired[float],
+    'eq_ft_pct': NotRequired[float],
+}, total=False)
+
+NbaGameFinderTextResponseParams = TypedDict('NbaGameFinderTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'player_or_team': NotRequired[Literal['T', 'P']],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn']],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'team_id': NotRequired[int],
+    'vs_team_id': NotRequired[int],
+    'player_id': NotRequired[int],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'draft_year': NotRequired[str],
+    'draft_round': NotRequired[int],
+    'draft_number': NotRequired[int],
+    'gt_pts': NotRequired[float],
+    'lt_pts': NotRequired[float],
+    'eq_pts': NotRequired[float],
+    'gt_ast': NotRequired[float],
+    'lt_ast': NotRequired[float],
+    'eq_ast': NotRequired[float],
+    'gt_reb': NotRequired[float],
+    'lt_reb': NotRequired[float],
+    'eq_reb': NotRequired[float],
+    'gt_oreb': NotRequired[float],
+    'lt_oreb': NotRequired[float],
+    'eq_oreb': NotRequired[float],
+    'gt_dreb': NotRequired[float],
+    'lt_dreb': NotRequired[float],
+    'eq_dreb': NotRequired[float],
+    'gt_stl': NotRequired[float],
+    'lt_stl': NotRequired[float],
+    'eq_stl': NotRequired[float],
+    'gt_blk': NotRequired[float],
+    'lt_blk': NotRequired[float],
+    'eq_blk': NotRequired[float],
+    'gt_tov': NotRequired[float],
+    'lt_tov': NotRequired[float],
+    'eq_tov': NotRequired[float],
+    'gt_pf': NotRequired[float],
+    'lt_pf': NotRequired[float],
+    'eq_pf': NotRequired[float],
+    'gt_minutes': NotRequired[float],
+    'lt_minutes': NotRequired[float],
+    'eq_minutes': NotRequired[float],
+    'gt_fgm': NotRequired[float],
+    'lt_fgm': NotRequired[float],
+    'eq_fgm': NotRequired[float],
+    'gt_fga': NotRequired[float],
+    'lt_fga': NotRequired[float],
+    'eq_fga': NotRequired[float],
+    'gt_fg3m': NotRequired[float],
+    'lt_fg3m': NotRequired[float],
+    'eq_fg3m': NotRequired[float],
+    'gt_fg3a': NotRequired[float],
+    'lt_fg3a': NotRequired[float],
+    'eq_fg3a': NotRequired[float],
+    'gt_ftm': NotRequired[float],
+    'lt_ftm': NotRequired[float],
+    'eq_ftm': NotRequired[float],
+    'gt_fta': NotRequired[float],
+    'lt_fta': NotRequired[float],
+    'eq_fta': NotRequired[float],
+    'gt_dd': NotRequired[float],
+    'lt_dd': NotRequired[float],
+    'eq_dd': NotRequired[float],
+    'gt_td': NotRequired[float],
+    'lt_td': NotRequired[float],
+    'eq_td': NotRequired[float],
+    'gt_fg_pct': NotRequired[float],
+    'lt_fg_pct': NotRequired[float],
+    'eq_fg_pct': NotRequired[float],
+    'gt_fg3_pct': NotRequired[float],
+    'lt_fg3_pct': NotRequired[float],
+    'eq_fg3_pct': NotRequired[float],
+    'gt_ft_pct': NotRequired[float],
+    'lt_ft_pct': NotRequired[float],
+    'eq_ft_pct': NotRequired[float],
+}, total=False)
+
+NbaGameFinderStreamParams = TypedDict('NbaGameFinderStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'player_or_team': NotRequired[Literal['T', 'P']],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn']],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'team_id': NotRequired[int],
+    'vs_team_id': NotRequired[int],
+    'player_id': NotRequired[int],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'draft_year': NotRequired[str],
+    'draft_round': NotRequired[int],
+    'draft_number': NotRequired[int],
+    'gt_pts': NotRequired[float],
+    'lt_pts': NotRequired[float],
+    'eq_pts': NotRequired[float],
+    'gt_ast': NotRequired[float],
+    'lt_ast': NotRequired[float],
+    'eq_ast': NotRequired[float],
+    'gt_reb': NotRequired[float],
+    'lt_reb': NotRequired[float],
+    'eq_reb': NotRequired[float],
+    'gt_oreb': NotRequired[float],
+    'lt_oreb': NotRequired[float],
+    'eq_oreb': NotRequired[float],
+    'gt_dreb': NotRequired[float],
+    'lt_dreb': NotRequired[float],
+    'eq_dreb': NotRequired[float],
+    'gt_stl': NotRequired[float],
+    'lt_stl': NotRequired[float],
+    'eq_stl': NotRequired[float],
+    'gt_blk': NotRequired[float],
+    'lt_blk': NotRequired[float],
+    'eq_blk': NotRequired[float],
+    'gt_tov': NotRequired[float],
+    'lt_tov': NotRequired[float],
+    'eq_tov': NotRequired[float],
+    'gt_pf': NotRequired[float],
+    'lt_pf': NotRequired[float],
+    'eq_pf': NotRequired[float],
+    'gt_minutes': NotRequired[float],
+    'lt_minutes': NotRequired[float],
+    'eq_minutes': NotRequired[float],
+    'gt_fgm': NotRequired[float],
+    'lt_fgm': NotRequired[float],
+    'eq_fgm': NotRequired[float],
+    'gt_fga': NotRequired[float],
+    'lt_fga': NotRequired[float],
+    'eq_fga': NotRequired[float],
+    'gt_fg3m': NotRequired[float],
+    'lt_fg3m': NotRequired[float],
+    'eq_fg3m': NotRequired[float],
+    'gt_fg3a': NotRequired[float],
+    'lt_fg3a': NotRequired[float],
+    'eq_fg3a': NotRequired[float],
+    'gt_ftm': NotRequired[float],
+    'lt_ftm': NotRequired[float],
+    'eq_ftm': NotRequired[float],
+    'gt_fta': NotRequired[float],
+    'lt_fta': NotRequired[float],
+    'eq_fta': NotRequired[float],
+    'gt_dd': NotRequired[float],
+    'lt_dd': NotRequired[float],
+    'eq_dd': NotRequired[float],
+    'gt_td': NotRequired[float],
+    'lt_td': NotRequired[float],
+    'eq_td': NotRequired[float],
+    'gt_fg_pct': NotRequired[float],
+    'lt_fg_pct': NotRequired[float],
+    'eq_fg_pct': NotRequired[float],
+    'gt_fg3_pct': NotRequired[float],
+    'lt_fg3_pct': NotRequired[float],
+    'eq_fg3_pct': NotRequired[float],
+    'gt_ft_pct': NotRequired[float],
+    'lt_ft_pct': NotRequired[float],
+    'eq_ft_pct': NotRequired[float],
+}, total=False)
+
+NbaGameRotationDefaultParams = TypedDict('NbaGameRotationDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'game_id': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaGameRotationTextResponseParams = TypedDict('NbaGameRotationTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'game_id': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
+NbaGameRotationStreamParams = TypedDict('NbaGameRotationStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'game_id': Required[str],
+    'league_id': NotRequired[Literal['00']],
+}, total=False)
+
 NbaGamesDefaultParams = TypedDict('NbaGamesDefaultParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
@@ -5018,10 +6209,10 @@ NbaHomepageLeadersDefaultParams = TypedDict('NbaHomepageLeadersDefaultParams', {
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': NotRequired[Literal["auto", "json"]],
     'league_id': NotRequired[Literal['00']],
-    'stat_category': NotRequired[Literal['Points', 'Rebounds']],
-    'player_or_team': NotRequired[Literal['Team']],
-    'player_scope': NotRequired[str],
-    'game_scope': NotRequired[Literal['Season']],
+    'stat_category': NotRequired[Literal['Points', 'Rebounds', 'Assists', 'Defense', 'Clutch', 'Efficiency', 'Fast Break', 'Scoring Breakdown']],
+    'player_or_team': NotRequired[Literal['Team', 'Player']],
+    'player_scope': NotRequired[Literal['All Players', 'Rookies']],
+    'game_scope': NotRequired[Literal['Season', 'Last 10', 'Yesterday']],
 }, total=False)
 
 NbaHomepageLeadersTextResponseParams = TypedDict('NbaHomepageLeadersTextResponseParams', {
@@ -5029,10 +6220,10 @@ NbaHomepageLeadersTextResponseParams = TypedDict('NbaHomepageLeadersTextResponse
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': Required[Literal["text"]],
     'league_id': NotRequired[Literal['00']],
-    'stat_category': NotRequired[Literal['Points', 'Rebounds']],
-    'player_or_team': NotRequired[Literal['Team']],
-    'player_scope': NotRequired[str],
-    'game_scope': NotRequired[Literal['Season']],
+    'stat_category': NotRequired[Literal['Points', 'Rebounds', 'Assists', 'Defense', 'Clutch', 'Efficiency', 'Fast Break', 'Scoring Breakdown']],
+    'player_or_team': NotRequired[Literal['Team', 'Player']],
+    'player_scope': NotRequired[Literal['All Players', 'Rookies']],
+    'game_scope': NotRequired[Literal['Season', 'Last 10', 'Yesterday']],
 }, total=False)
 
 NbaHomepageLeadersStreamParams = TypedDict('NbaHomepageLeadersStreamParams', {
@@ -5040,10 +6231,10 @@ NbaHomepageLeadersStreamParams = TypedDict('NbaHomepageLeadersStreamParams', {
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': Required[Literal["stream"]],
     'league_id': NotRequired[Literal['00']],
-    'stat_category': NotRequired[Literal['Points', 'Rebounds']],
-    'player_or_team': NotRequired[Literal['Team']],
-    'player_scope': NotRequired[str],
-    'game_scope': NotRequired[Literal['Season']],
+    'stat_category': NotRequired[Literal['Points', 'Rebounds', 'Assists', 'Defense', 'Clutch', 'Efficiency', 'Fast Break', 'Scoring Breakdown']],
+    'player_or_team': NotRequired[Literal['Team', 'Player']],
+    'player_scope': NotRequired[Literal['All Players', 'Rookies']],
+    'game_scope': NotRequired[Literal['Season', 'Last 10', 'Yesterday']],
 }, total=False)
 
 NbaHomepageV2DefaultParams = TypedDict('NbaHomepageV2DefaultParams', {
@@ -5053,10 +6244,10 @@ NbaHomepageV2DefaultParams = TypedDict('NbaHomepageV2DefaultParams', {
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'game_scope': NotRequired[Literal['Season']],
-    'player_scope': NotRequired[str],
-    'player_or_team': NotRequired[Literal['Player']],
-    'stat_type': NotRequired[Literal['Traditional']],
+    'game_scope': NotRequired[Literal['Season', 'Last 10', 'Yesterday']],
+    'player_scope': NotRequired[Literal['All Players', 'Rookies']],
+    'player_or_team': NotRequired[Literal['Player', 'Team']],
+    'stat_type': NotRequired[Literal['Traditional', 'Advanced', 'Tracking']],
 }, total=False)
 
 NbaHomepageV2TextResponseParams = TypedDict('NbaHomepageV2TextResponseParams', {
@@ -5066,10 +6257,10 @@ NbaHomepageV2TextResponseParams = TypedDict('NbaHomepageV2TextResponseParams', {
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'game_scope': NotRequired[Literal['Season']],
-    'player_scope': NotRequired[str],
-    'player_or_team': NotRequired[Literal['Player']],
-    'stat_type': NotRequired[Literal['Traditional']],
+    'game_scope': NotRequired[Literal['Season', 'Last 10', 'Yesterday']],
+    'player_scope': NotRequired[Literal['All Players', 'Rookies']],
+    'player_or_team': NotRequired[Literal['Player', 'Team']],
+    'stat_type': NotRequired[Literal['Traditional', 'Advanced', 'Tracking']],
 }, total=False)
 
 NbaHomepageV2StreamParams = TypedDict('NbaHomepageV2StreamParams', {
@@ -5079,10 +6270,10 @@ NbaHomepageV2StreamParams = TypedDict('NbaHomepageV2StreamParams', {
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'game_scope': NotRequired[Literal['Season']],
-    'player_scope': NotRequired[str],
-    'player_or_team': NotRequired[Literal['Player']],
-    'stat_type': NotRequired[Literal['Traditional']],
+    'game_scope': NotRequired[Literal['Season', 'Last 10', 'Yesterday']],
+    'player_scope': NotRequired[Literal['All Players', 'Rookies']],
+    'player_or_team': NotRequired[Literal['Player', 'Team']],
+    'stat_type': NotRequired[Literal['Traditional', 'Advanced', 'Tracking']],
 }, total=False)
 
 NbaHustlePlayerDefaultParams = TypedDict('NbaHustlePlayerDefaultParams', {
@@ -5202,6 +6393,45 @@ NbaLeagueGameLogStreamParams = TypedDict('NbaLeagueGameLogStreamParams', {
     'sorter': NotRequired[Literal['DATE']],
 }, total=False)
 
+NbaLeagueLeadersDefaultParams = TypedDict('NbaLeagueLeadersDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'stat_category': NotRequired[Literal['PTS', 'FGM', 'FGA', 'FG_PCT', 'FG3M', 'FG3A', 'FG3_PCT', 'FTM', 'FTA', 'FT_PCT', 'OREB', 'DREB', 'REB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'EFF', 'AST_TOV', 'STL_TOV', 'MIN']],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'PlayIn']],
+    'per_mode': NotRequired[Literal['Totals', 'PerGame', 'Per48']],
+    'scope': NotRequired[Literal['S', 'Rookies', 'RS']],
+    'active_flag': NotRequired[Literal['Yes', 'No']],
+}, total=False)
+
+NbaLeagueLeadersTextResponseParams = TypedDict('NbaLeagueLeadersTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'stat_category': NotRequired[Literal['PTS', 'FGM', 'FGA', 'FG_PCT', 'FG3M', 'FG3A', 'FG3_PCT', 'FTM', 'FTA', 'FT_PCT', 'OREB', 'DREB', 'REB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'EFF', 'AST_TOV', 'STL_TOV', 'MIN']],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'PlayIn']],
+    'per_mode': NotRequired[Literal['Totals', 'PerGame', 'Per48']],
+    'scope': NotRequired[Literal['S', 'Rookies', 'RS']],
+    'active_flag': NotRequired[Literal['Yes', 'No']],
+}, total=False)
+
+NbaLeagueLeadersStreamParams = TypedDict('NbaLeagueLeadersStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'stat_category': NotRequired[Literal['PTS', 'FGM', 'FGA', 'FG_PCT', 'FG3M', 'FG3A', 'FG3_PCT', 'FTM', 'FTA', 'FT_PCT', 'OREB', 'DREB', 'REB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'EFF', 'AST_TOV', 'STL_TOV', 'MIN']],
+    'league_id': NotRequired[Literal['00']],
+    'season': NotRequired[str],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'PlayIn']],
+    'per_mode': NotRequired[Literal['Totals', 'PerGame', 'Per48']],
+    'scope': NotRequired[Literal['S', 'Rookies', 'RS']],
+    'active_flag': NotRequired[Literal['Yes', 'No']],
+}, total=False)
+
 NbaLineupShotChartDefaultParams = TypedDict('NbaLineupShotChartDefaultParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
@@ -5250,7 +6480,7 @@ NbaLineupsDefaultParams = TypedDict('NbaLineupsDefaultParams', {
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'group_quantity': NotRequired[Literal[5]],
+    'group_quantity': NotRequired[Literal[2, 3, 4, 5]],
 }, total=False)
 
 NbaLineupsTextResponseParams = TypedDict('NbaLineupsTextResponseParams', {
@@ -5262,7 +6492,7 @@ NbaLineupsTextResponseParams = TypedDict('NbaLineupsTextResponseParams', {
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'group_quantity': NotRequired[Literal[5]],
+    'group_quantity': NotRequired[Literal[2, 3, 4, 5]],
 }, total=False)
 
 NbaLineupsStreamParams = TypedDict('NbaLineupsStreamParams', {
@@ -5274,7 +6504,7 @@ NbaLineupsStreamParams = TypedDict('NbaLineupsStreamParams', {
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'group_quantity': NotRequired[Literal[5]],
+    'group_quantity': NotRequired[Literal[2, 3, 4, 5]],
 }, total=False)
 
 NbaNewsDefaultParams = TypedDict('NbaNewsDefaultParams', {
@@ -5439,9 +6669,9 @@ NbaPlayerClutchDefaultParams = TypedDict('NbaPlayerClutchDefaultParams', {
     'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
     'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
     'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'clutch_time': NotRequired[Literal['Last 5 Minutes']],
-    'ahead_behind': NotRequired[Literal['Ahead or Behind']],
-    'point_diff': NotRequired[Literal[5]],
+    'clutch_time': NotRequired[Literal['Last 5 Minutes', 'Last 4 Minutes', 'Last 3 Minutes', 'Last 2 Minutes', 'Last 1 Minute', 'Last 30 Seconds', 'Last 10 Seconds']],
+    'ahead_behind': NotRequired[Literal['Ahead or Behind', 'Behind or Tied', 'Ahead or Tied']],
+    'point_diff': NotRequired[int],
 }, total=False)
 
 NbaPlayerClutchTextResponseParams = TypedDict('NbaPlayerClutchTextResponseParams', {
@@ -5453,9 +6683,9 @@ NbaPlayerClutchTextResponseParams = TypedDict('NbaPlayerClutchTextResponseParams
     'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
     'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
     'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'clutch_time': NotRequired[Literal['Last 5 Minutes']],
-    'ahead_behind': NotRequired[Literal['Ahead or Behind']],
-    'point_diff': NotRequired[Literal[5]],
+    'clutch_time': NotRequired[Literal['Last 5 Minutes', 'Last 4 Minutes', 'Last 3 Minutes', 'Last 2 Minutes', 'Last 1 Minute', 'Last 30 Seconds', 'Last 10 Seconds']],
+    'ahead_behind': NotRequired[Literal['Ahead or Behind', 'Behind or Tied', 'Ahead or Tied']],
+    'point_diff': NotRequired[int],
 }, total=False)
 
 NbaPlayerClutchStreamParams = TypedDict('NbaPlayerClutchStreamParams', {
@@ -5467,9 +6697,9 @@ NbaPlayerClutchStreamParams = TypedDict('NbaPlayerClutchStreamParams', {
     'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
     'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
     'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'clutch_time': NotRequired[Literal['Last 5 Minutes']],
-    'ahead_behind': NotRequired[Literal['Ahead or Behind']],
-    'point_diff': NotRequired[Literal[5]],
+    'clutch_time': NotRequired[Literal['Last 5 Minutes', 'Last 4 Minutes', 'Last 3 Minutes', 'Last 2 Minutes', 'Last 1 Minute', 'Last 30 Seconds', 'Last 10 Seconds']],
+    'ahead_behind': NotRequired[Literal['Ahead or Behind', 'Behind or Tied', 'Ahead or Tied']],
+    'point_diff': NotRequired[int],
 }, total=False)
 
 NbaPlayerCompareDefaultParams = TypedDict('NbaPlayerCompareDefaultParams', {
@@ -5866,33 +7096,108 @@ NbaPlayerStatsDefaultParams = TypedDict('NbaPlayerStatsDefaultParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': NotRequired[Literal["auto", "json"]],
-    'league_id': NotRequired[Literal['00']],
+    'league_id': NotRequired[Literal['00', '20', '10']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn', 'IST']],
+    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Usage']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per40', 'PerMinute', 'Per100Possessions', 'Per100Plays', 'MinutesPer', 'PerPossession']],
+    'location': NotRequired[Literal['Home', 'Road']],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'season_segment': NotRequired[Literal['Pre All-Star', 'Post All-Star']],
+    'game_segment': NotRequired[Literal['First Half', 'Second Half', 'Overtime']],
+    'last_n_games': NotRequired[int],
+    'month': NotRequired[int],
+    'period': NotRequired[int],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'team_id': NotRequired[int],
+    'opponent_team_id': NotRequired[int],
+    'player_position': NotRequired[Literal['G', 'F', 'C']],
+    'starter_bench': NotRequired[Literal['Starters', 'Bench']],
+    'player_experience': NotRequired[Literal['Rookie', 'Sophomore', 'Veteran']],
+    'plus_minus': NotRequired[Literal['Y', 'N']],
+    'pace_adjust': NotRequired[Literal['Y', 'N']],
+    'shot_clock_range': NotRequired[Literal['24-22', '22-18 Very Early', '18-15 Early', '15-7 Average', '7-4 Late', '4-0 Very Late', 'ShotClock Off']],
+    'college': NotRequired[str],
+    'country': NotRequired[str],
+    'draft_year': NotRequired[str],
+    'draft_pick': NotRequired[Literal['1st Round', '2nd Round', '1st Pick', 'Lottery Pick', 'Undrafted']],
 }, total=False)
 
 NbaPlayerStatsTextResponseParams = TypedDict('NbaPlayerStatsTextResponseParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': Required[Literal["text"]],
-    'league_id': NotRequired[Literal['00']],
+    'league_id': NotRequired[Literal['00', '20', '10']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn', 'IST']],
+    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Usage']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per40', 'PerMinute', 'Per100Possessions', 'Per100Plays', 'MinutesPer', 'PerPossession']],
+    'location': NotRequired[Literal['Home', 'Road']],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'season_segment': NotRequired[Literal['Pre All-Star', 'Post All-Star']],
+    'game_segment': NotRequired[Literal['First Half', 'Second Half', 'Overtime']],
+    'last_n_games': NotRequired[int],
+    'month': NotRequired[int],
+    'period': NotRequired[int],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'team_id': NotRequired[int],
+    'opponent_team_id': NotRequired[int],
+    'player_position': NotRequired[Literal['G', 'F', 'C']],
+    'starter_bench': NotRequired[Literal['Starters', 'Bench']],
+    'player_experience': NotRequired[Literal['Rookie', 'Sophomore', 'Veteran']],
+    'plus_minus': NotRequired[Literal['Y', 'N']],
+    'pace_adjust': NotRequired[Literal['Y', 'N']],
+    'shot_clock_range': NotRequired[Literal['24-22', '22-18 Very Early', '18-15 Early', '15-7 Average', '7-4 Late', '4-0 Very Late', 'ShotClock Off']],
+    'college': NotRequired[str],
+    'country': NotRequired[str],
+    'draft_year': NotRequired[str],
+    'draft_pick': NotRequired[Literal['1st Round', '2nd Round', '1st Pick', 'Lottery Pick', 'Undrafted']],
 }, total=False)
 
 NbaPlayerStatsStreamParams = TypedDict('NbaPlayerStatsStreamParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': Required[Literal["stream"]],
-    'league_id': NotRequired[Literal['00']],
+    'league_id': NotRequired[Literal['00', '20', '10']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn', 'IST']],
+    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Usage']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per40', 'PerMinute', 'Per100Possessions', 'Per100Plays', 'MinutesPer', 'PerPossession']],
+    'location': NotRequired[Literal['Home', 'Road']],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'season_segment': NotRequired[Literal['Pre All-Star', 'Post All-Star']],
+    'game_segment': NotRequired[Literal['First Half', 'Second Half', 'Overtime']],
+    'last_n_games': NotRequired[int],
+    'month': NotRequired[int],
+    'period': NotRequired[int],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'team_id': NotRequired[int],
+    'opponent_team_id': NotRequired[int],
+    'player_position': NotRequired[Literal['G', 'F', 'C']],
+    'starter_bench': NotRequired[Literal['Starters', 'Bench']],
+    'player_experience': NotRequired[Literal['Rookie', 'Sophomore', 'Veteran']],
+    'plus_minus': NotRequired[Literal['Y', 'N']],
+    'pace_adjust': NotRequired[Literal['Y', 'N']],
+    'shot_clock_range': NotRequired[Literal['24-22', '22-18 Very Early', '18-15 Early', '15-7 Average', '7-4 Late', '4-0 Very Late', 'ShotClock Off']],
+    'college': NotRequired[str],
+    'country': NotRequired[str],
+    'draft_year': NotRequired[str],
+    'draft_pick': NotRequired[Literal['1st Round', '2nd Round', '1st Pick', 'Lottery Pick', 'Undrafted']],
 }, total=False)
 
 NbaPlayerStreakFinderDefaultParams = TypedDict('NbaPlayerStreakFinderDefaultParams', {
@@ -6014,7 +7319,7 @@ NbaPtDefendDefaultParams = TypedDict('NbaPtDefendDefaultParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'defense_category': NotRequired[Literal['Overall', '3 Pointers']],
+    'defense_category': NotRequired[Literal['Overall', '3 Pointers', '2 Pointers', 'Less Than 6Ft', 'Less Than 10Ft', 'Greater Than 15Ft']],
 }, total=False)
 
 NbaPtDefendTextResponseParams = TypedDict('NbaPtDefendTextResponseParams', {
@@ -6025,7 +7330,7 @@ NbaPtDefendTextResponseParams = TypedDict('NbaPtDefendTextResponseParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'defense_category': NotRequired[Literal['Overall', '3 Pointers']],
+    'defense_category': NotRequired[Literal['Overall', '3 Pointers', '2 Pointers', 'Less Than 6Ft', 'Less Than 10Ft', 'Greater Than 15Ft']],
 }, total=False)
 
 NbaPtDefendStreamParams = TypedDict('NbaPtDefendStreamParams', {
@@ -6036,7 +7341,7 @@ NbaPtDefendStreamParams = TypedDict('NbaPtDefendStreamParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'defense_category': NotRequired[Literal['Overall', '3 Pointers']],
+    'defense_category': NotRequired[Literal['Overall', '3 Pointers', '2 Pointers', 'Less Than 6Ft', 'Less Than 10Ft', 'Greater Than 15Ft']],
 }, total=False)
 
 NbaPtStatsDefaultParams = TypedDict('NbaPtStatsDefaultParams', {
@@ -6047,7 +7352,8 @@ NbaPtStatsDefaultParams = TypedDict('NbaPtStatsDefaultParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'pt_measure_type': NotRequired[Literal['SpeedDistance']],
+    'pt_measure_type': NotRequired[Literal['SpeedDistance', 'Drives', 'Defense', 'CatchShoot', 'Passing', 'Possessions', 'PullUpShot', 'Rebounding', 'Efficiency', 'ElbowTouch', 'PostTouch', 'PaintTouch']],
+    'player_or_team': NotRequired[Literal['Player', 'Team']],
 }, total=False)
 
 NbaPtStatsTextResponseParams = TypedDict('NbaPtStatsTextResponseParams', {
@@ -6058,7 +7364,8 @@ NbaPtStatsTextResponseParams = TypedDict('NbaPtStatsTextResponseParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'pt_measure_type': NotRequired[Literal['SpeedDistance']],
+    'pt_measure_type': NotRequired[Literal['SpeedDistance', 'Drives', 'Defense', 'CatchShoot', 'Passing', 'Possessions', 'PullUpShot', 'Rebounding', 'Efficiency', 'ElbowTouch', 'PostTouch', 'PaintTouch']],
+    'player_or_team': NotRequired[Literal['Player', 'Team']],
 }, total=False)
 
 NbaPtStatsStreamParams = TypedDict('NbaPtStatsStreamParams', {
@@ -6069,7 +7376,8 @@ NbaPtStatsStreamParams = TypedDict('NbaPtStatsStreamParams', {
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'pt_measure_type': NotRequired[Literal['SpeedDistance']],
+    'pt_measure_type': NotRequired[Literal['SpeedDistance', 'Drives', 'Defense', 'CatchShoot', 'Passing', 'Possessions', 'PullUpShot', 'Rebounding', 'Efficiency', 'ElbowTouch', 'PostTouch', 'PaintTouch']],
+    'player_or_team': NotRequired[Literal['Player', 'Team']],
 }, total=False)
 
 NbaScoreboardDefaultParams = TypedDict('NbaScoreboardDefaultParams', {
@@ -6108,7 +7416,7 @@ NbaShotChartDefaultParams = TypedDict('NbaShotChartDefaultParams', {
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'context_measure': NotRequired[Literal['FGA', 'FG_PCT']],
+    'context_measure': NotRequired[Literal['FGA', 'FGM', 'FG3A', 'FG3M', 'FG_PCT', 'FG3_PCT', 'EFG_PCT', 'TS_PCT', 'PTS', 'PTS_FB', 'PTS_OFF_TOV', 'PTS_2ND_CHANCE']],
 }, total=False)
 
 NbaShotChartTextResponseParams = TypedDict('NbaShotChartTextResponseParams', {
@@ -6120,7 +7428,7 @@ NbaShotChartTextResponseParams = TypedDict('NbaShotChartTextResponseParams', {
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'context_measure': NotRequired[Literal['FGA', 'FG_PCT']],
+    'context_measure': NotRequired[Literal['FGA', 'FGM', 'FG3A', 'FG3M', 'FG_PCT', 'FG3_PCT', 'EFG_PCT', 'TS_PCT', 'PTS', 'PTS_FB', 'PTS_OFF_TOV', 'PTS_2ND_CHANCE']],
 }, total=False)
 
 NbaShotChartStreamParams = TypedDict('NbaShotChartStreamParams', {
@@ -6132,7 +7440,7 @@ NbaShotChartStreamParams = TypedDict('NbaShotChartStreamParams', {
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'context_measure': NotRequired[Literal['FGA', 'FG_PCT']],
+    'context_measure': NotRequired[Literal['FGA', 'FGM', 'FG3A', 'FG3M', 'FG_PCT', 'FG3_PCT', 'EFG_PCT', 'TS_PCT', 'PTS', 'PTS_FB', 'PTS_OFF_TOV', 'PTS_2ND_CHANCE']],
 }, total=False)
 
 NbaStandingsDefaultParams = TypedDict('NbaStandingsDefaultParams', {
@@ -6169,10 +7477,10 @@ NbaSynergyPlayTypesDefaultParams = TypedDict('NbaSynergyPlayTypesDefaultParams',
     'league_id': NotRequired[Literal['00']],
     'season_year': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'play_type': NotRequired[Literal['Isolation']],
+    'play_type': NotRequired[Literal['Cut', 'Handoff', 'Isolation', 'Misc', 'OffScreen', 'Postup', 'PRBallHandler', 'PRRollMan', 'Spotup', 'Transition']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'player_or_team': NotRequired[Literal['T']],
-    'type_grouping': NotRequired[Literal['offensive']],
+    'player_or_team': NotRequired[Literal['T', 'P']],
+    'type_grouping': NotRequired[Literal['offensive', 'defensive']],
 }, total=False)
 
 NbaSynergyPlayTypesTextResponseParams = TypedDict('NbaSynergyPlayTypesTextResponseParams', {
@@ -6182,10 +7490,10 @@ NbaSynergyPlayTypesTextResponseParams = TypedDict('NbaSynergyPlayTypesTextRespon
     'league_id': NotRequired[Literal['00']],
     'season_year': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'play_type': NotRequired[Literal['Isolation']],
+    'play_type': NotRequired[Literal['Cut', 'Handoff', 'Isolation', 'Misc', 'OffScreen', 'Postup', 'PRBallHandler', 'PRRollMan', 'Spotup', 'Transition']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'player_or_team': NotRequired[Literal['T']],
-    'type_grouping': NotRequired[Literal['offensive']],
+    'player_or_team': NotRequired[Literal['T', 'P']],
+    'type_grouping': NotRequired[Literal['offensive', 'defensive']],
 }, total=False)
 
 NbaSynergyPlayTypesStreamParams = TypedDict('NbaSynergyPlayTypesStreamParams', {
@@ -6195,10 +7503,10 @@ NbaSynergyPlayTypesStreamParams = TypedDict('NbaSynergyPlayTypesStreamParams', {
     'league_id': NotRequired[Literal['00']],
     'season_year': NotRequired[str],
     'season_type': NotRequired[Literal['Regular Season']],
-    'play_type': NotRequired[Literal['Isolation']],
+    'play_type': NotRequired[Literal['Cut', 'Handoff', 'Isolation', 'Misc', 'OffScreen', 'Postup', 'PRBallHandler', 'PRRollMan', 'Spotup', 'Transition']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'player_or_team': NotRequired[Literal['T']],
-    'type_grouping': NotRequired[Literal['offensive']],
+    'player_or_team': NotRequired[Literal['T', 'P']],
+    'type_grouping': NotRequired[Literal['offensive', 'defensive']],
 }, total=False)
 
 NbaTeamDashByClutchDefaultParams = TypedDict('NbaTeamDashByClutchDefaultParams', {
@@ -6630,7 +7938,7 @@ NbaTeamShotLocationsDefaultParams = TypedDict('NbaTeamShotLocationsDefaultParams
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'distance_range': NotRequired[str],
+    'distance_range': NotRequired[Literal['By Zone', '5ft Range', '8ft Range']],
 }, total=False)
 
 NbaTeamShotLocationsTextResponseParams = TypedDict('NbaTeamShotLocationsTextResponseParams', {
@@ -6642,7 +7950,7 @@ NbaTeamShotLocationsTextResponseParams = TypedDict('NbaTeamShotLocationsTextResp
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'distance_range': NotRequired[str],
+    'distance_range': NotRequired[Literal['By Zone', '5ft Range', '8ft Range']],
 }, total=False)
 
 NbaTeamShotLocationsStreamParams = TypedDict('NbaTeamShotLocationsStreamParams', {
@@ -6654,76 +7962,139 @@ NbaTeamShotLocationsStreamParams = TypedDict('NbaTeamShotLocationsStreamParams',
     'season_type': NotRequired[Literal['Regular Season']],
     'measure_type': NotRequired[Literal['Base']],
     'per_mode': NotRequired[Literal['PerGame']],
-    'distance_range': NotRequired[str],
+    'distance_range': NotRequired[Literal['By Zone', '5ft Range', '8ft Range']],
 }, total=False)
 
 NbaTeamStatsDefaultParams = TypedDict('NbaTeamStatsDefaultParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': NotRequired[Literal["auto", "json"]],
-    'league_id': NotRequired[Literal['00']],
+    'league_id': NotRequired[Literal['00', '20', '10']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn', 'IST']],
+    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent', 'Four Factors']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per40', 'PerMinute', 'Per100Possessions', 'Per100Plays', 'MinutesPer', 'PerPossession']],
+    'location': NotRequired[Literal['Home', 'Road']],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'season_segment': NotRequired[Literal['Pre All-Star', 'Post All-Star']],
+    'game_segment': NotRequired[Literal['First Half', 'Second Half', 'Overtime']],
+    'last_n_games': NotRequired[int],
+    'month': NotRequired[int],
+    'period': NotRequired[int],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'team_id': NotRequired[int],
+    'opponent_team_id': NotRequired[int],
+    'player_position': NotRequired[Literal['G', 'F', 'C']],
+    'starter_bench': NotRequired[Literal['Starters', 'Bench']],
+    'player_experience': NotRequired[Literal['Rookie', 'Sophomore', 'Veteran']],
+    'plus_minus': NotRequired[Literal['Y', 'N']],
+    'pace_adjust': NotRequired[Literal['Y', 'N']],
+    'shot_clock_range': NotRequired[Literal['24-22', '22-18 Very Early', '18-15 Early', '15-7 Average', '7-4 Late', '4-0 Very Late', 'ShotClock Off']],
 }, total=False)
 
 NbaTeamStatsTextResponseParams = TypedDict('NbaTeamStatsTextResponseParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': Required[Literal["text"]],
-    'league_id': NotRequired[Literal['00']],
+    'league_id': NotRequired[Literal['00', '20', '10']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn', 'IST']],
+    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent', 'Four Factors']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per40', 'PerMinute', 'Per100Possessions', 'Per100Plays', 'MinutesPer', 'PerPossession']],
+    'location': NotRequired[Literal['Home', 'Road']],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'season_segment': NotRequired[Literal['Pre All-Star', 'Post All-Star']],
+    'game_segment': NotRequired[Literal['First Half', 'Second Half', 'Overtime']],
+    'last_n_games': NotRequired[int],
+    'month': NotRequired[int],
+    'period': NotRequired[int],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'team_id': NotRequired[int],
+    'opponent_team_id': NotRequired[int],
+    'player_position': NotRequired[Literal['G', 'F', 'C']],
+    'starter_bench': NotRequired[Literal['Starters', 'Bench']],
+    'player_experience': NotRequired[Literal['Rookie', 'Sophomore', 'Veteran']],
+    'plus_minus': NotRequired[Literal['Y', 'N']],
+    'pace_adjust': NotRequired[Literal['Y', 'N']],
+    'shot_clock_range': NotRequired[Literal['24-22', '22-18 Very Early', '18-15 Early', '15-7 Average', '7-4 Late', '4-0 Very Late', 'ShotClock Off']],
 }, total=False)
 
 NbaTeamStatsStreamParams = TypedDict('NbaTeamStatsStreamParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': Required[Literal["stream"]],
-    'league_id': NotRequired[Literal['00']],
+    'league_id': NotRequired[Literal['00', '20', '10']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star', 'PlayIn', 'IST']],
+    'measure_type': NotRequired[Literal['Base', 'Advanced', 'Misc', 'Scoring', 'Defense', 'Opponent', 'Four Factors']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per40', 'PerMinute', 'Per100Possessions', 'Per100Plays', 'MinutesPer', 'PerPossession']],
+    'location': NotRequired[Literal['Home', 'Road']],
+    'outcome': NotRequired[Literal['W', 'L']],
+    'season_segment': NotRequired[Literal['Pre All-Star', 'Post All-Star']],
+    'game_segment': NotRequired[Literal['First Half', 'Second Half', 'Overtime']],
+    'last_n_games': NotRequired[int],
+    'month': NotRequired[int],
+    'period': NotRequired[int],
+    'date_from': NotRequired[str],
+    'date_to': NotRequired[str],
+    'conference': NotRequired[Literal['East', 'West']],
+    'vs_conference': NotRequired[Literal['East', 'West']],
+    'division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'vs_division': NotRequired[Literal['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest']],
+    'team_id': NotRequired[int],
+    'opponent_team_id': NotRequired[int],
+    'player_position': NotRequired[Literal['G', 'F', 'C']],
+    'starter_bench': NotRequired[Literal['Starters', 'Bench']],
+    'player_experience': NotRequired[Literal['Rookie', 'Sophomore', 'Veteran']],
+    'plus_minus': NotRequired[Literal['Y', 'N']],
+    'pace_adjust': NotRequired[Literal['Y', 'N']],
+    'shot_clock_range': NotRequired[Literal['24-22', '22-18 Very Early', '18-15 Early', '15-7 Average', '7-4 Late', '4-0 Very Late', 'ShotClock Off']],
 }, total=False)
 
 NbaTeamStatsLeadersDefaultParams = TypedDict('NbaTeamStatsLeadersDefaultParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': NotRequired[Literal["auto", "json"]],
-    'stat_category': Required[Literal['PTS', 'REB', 'AST', 'BLK', 'STL', 'TOV']],
+    'stat_category': Required[Literal['PTS', 'FGM', 'FGA', 'FG_PCT', 'FG3M', 'FG3A', 'FG3_PCT', 'FTM', 'FTA', 'FT_PCT', 'OREB', 'DREB', 'REB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'EFF', 'AST_TOV', 'STL_TOV', 'MIN']],
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
-    'scope': NotRequired[Literal['S']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'PlayIn']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per48']],
+    'scope': NotRequired[Literal['S', 'Rookies', 'RS']],
 }, total=False)
 
 NbaTeamStatsLeadersTextResponseParams = TypedDict('NbaTeamStatsLeadersTextResponseParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': Required[Literal["text"]],
-    'stat_category': Required[Literal['PTS', 'REB', 'AST', 'BLK', 'STL', 'TOV']],
+    'stat_category': Required[Literal['PTS', 'FGM', 'FGA', 'FG_PCT', 'FG3M', 'FG3A', 'FG3_PCT', 'FTM', 'FTA', 'FT_PCT', 'OREB', 'DREB', 'REB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'EFF', 'AST_TOV', 'STL_TOV', 'MIN']],
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
-    'scope': NotRequired[Literal['S']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'PlayIn']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per48']],
+    'scope': NotRequired[Literal['S', 'Rookies', 'RS']],
 }, total=False)
 
 NbaTeamStatsLeadersStreamParams = TypedDict('NbaTeamStatsLeadersStreamParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': Required[Literal["stream"]],
-    'stat_category': Required[Literal['PTS', 'REB', 'AST', 'BLK', 'STL', 'TOV']],
+    'stat_category': Required[Literal['PTS', 'FGM', 'FGA', 'FG_PCT', 'FG3M', 'FG3A', 'FG3_PCT', 'FTM', 'FTA', 'FT_PCT', 'OREB', 'DREB', 'REB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'EFF', 'AST_TOV', 'STL_TOV', 'MIN']],
     'league_id': NotRequired[Literal['00']],
     'season': NotRequired[str],
-    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'All Star']],
-    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per36', 'Per48', 'Per100Possessions', 'MinutesPer', 'PerPossession']],
-    'scope': NotRequired[Literal['S']],
+    'season_type': NotRequired[Literal['Regular Season', 'Playoffs', 'Pre Season', 'PlayIn']],
+    'per_mode': NotRequired[Literal['PerGame', 'Totals', 'Per48']],
+    'scope': NotRequired[Literal['S', 'Rookies', 'RS']],
 }, total=False)
 
 NbaTeamYearsDefaultParams = TypedDict('NbaTeamYearsDefaultParams', {

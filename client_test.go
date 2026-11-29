@@ -19,24 +19,24 @@ func TestGeneratedClientRequestAndAllowlist(t *testing.T) {
 		if r.Header.Get("x-api-key") != "test-key" {
 			t.Errorf("x-api-key = %q", r.Header.Get("x-api-key"))
 		}
-		if r.URL.EscapedPath() != "/api/v1/nba/box-score" {
+		if r.URL.EscapedPath() != "/api/v1/nba/all-time-leaders" {
 			t.Errorf("escaped path = %q", r.URL.EscapedPath())
 		}
-		if "game_id" != "" {
-			if got := r.URL.Query().Get("game_id"); got != "space & value" {
+		if "league_id" != "" {
+			if got := r.URL.Query().Get("league_id"); got != "00" {
 				t.Errorf("query value = %q", got)
 			}
 			if false {
-				if got := r.URL.Query().Get("game_id"); got != "" {
+				if got := r.URL.Query().Get("league_id"); got != "" {
 					t.Errorf("array query value = %q, want %q", got, "")
 				}
-				if false && len(r.URL.Query()["game_id"]) != 2 {
-					t.Errorf("array query values = %#v", r.URL.Query()["game_id"])
+				if false && len(r.URL.Query()["league_id"]) != 2 {
+					t.Errorf("array query values = %#v", r.URL.Query()["league_id"])
 				}
 			}
 		}
-		if "game_id" != "" && !strings.Contains(r.URL.RawQuery, "game_id=space+%26+value") {
-			t.Errorf("raw query = %q, missing encoded parameter %s", r.URL.RawQuery, "game_id=space+%26+value")
+		if "league_id" != "" && !strings.Contains(r.URL.RawQuery, "league_id=00") {
+			t.Errorf("raw query = %q, missing encoded parameter %s", r.URL.RawQuery, "league_id=00")
 		}
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(map[string]any{"ok": true})
@@ -45,21 +45,21 @@ func TestGeneratedClientRequestAndAllowlist(t *testing.T) {
 	client := NewClient("test-key")
 	client.BaseURL = server.URL + "/api/v1"
 	client.HTTPClient = server.Client()
-	got, err := client.Call(context.Background(), "nba-box-score", Params{"game_id": "space & value", "league_id": "00", "start_period": 1, "end_period": 1})
+	got, err := client.Call(context.Background(), "nba-all-time-leaders", Params{"league_id": "00", "per_mode": "PerGame", "season_type": "Regular Season", "top_x": 1})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if got.(map[string]any)["ok"] != true {
 		t.Fatalf("JSON result = %#v", got)
 	}
-	if OperationCount != 70 || len(OperationIDs()) != OperationCount {
+	if OperationCount != 79 || len(OperationIDs()) != OperationCount {
 		t.Fatalf("operation count = %d IDs=%d", OperationCount, len(OperationIDs()))
 	}
 	if _, err := client.Call(context.Background(), "unselected-operation", nil); err == nil || !strings.Contains(err.Error(), "unknown") {
 		t.Fatalf("unselected operation error = %v", err)
 	}
 	if "league_id" != "" {
-		if _, err := client.Call(context.Background(), "nba-box-score", Params{"game_id": "space & value", "league_id": "__invalid_enum__", "start_period": 1, "end_period": 1}); err == nil || !strings.Contains(err.Error(), "invalid value") {
+		if _, err := client.Call(context.Background(), "nba-all-time-leaders", Params{"league_id": "__invalid_enum__", "per_mode": "__invalid_enum__", "season_type": "__invalid_enum__", "top_x": 1}); err == nil || !strings.Contains(err.Error(), "invalid value") {
 			t.Fatalf("invalid enum error = %v", err)
 		}
 	}
@@ -77,7 +77,7 @@ func TestGeneratedClientTextResponse(t *testing.T) {
 	client := NewClient("key")
 	client.BaseURL = server.URL + "/api/v1"
 	client.HTTPClient = server.Client()
-	got, err := client.Call(context.Background(), "nba-box-score", Params{"game_id": "space & value", "league_id": "00", "start_period": 1, "end_period": 1, "responseType": "text"})
+	got, err := client.Call(context.Background(), "nba-all-time-leaders", Params{"league_id": "00", "per_mode": "PerGame", "season_type": "Regular Season", "top_x": 1, "responseType": "text"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -95,7 +95,7 @@ func TestGeneratedClientErrorsAndTimeout(t *testing.T) {
 		client := NewClient("key")
 		client.BaseURL = server.URL + "/api/v1"
 		client.HTTPClient = server.Client()
-		_, err := client.Call(context.Background(), "nba-box-score", Params{"game_id": "space & value", "league_id": "00", "start_period": 1, "end_period": 1})
+		_, err := client.Call(context.Background(), "nba-all-time-leaders", Params{"league_id": "00", "per_mode": "PerGame", "season_type": "Regular Season", "top_x": 1})
 		if err == nil || !strings.Contains(err.Error(), "502") {
 			t.Fatalf("HTTP error = %v", err)
 		}
@@ -110,7 +110,7 @@ func TestGeneratedClientErrorsAndTimeout(t *testing.T) {
 		client.BaseURL = server.URL + "/api/v1"
 		client.HTTPClient = server.Client()
 		client.Timeout = 10 * time.Millisecond
-		_, err := client.Call(context.Background(), "nba-box-score", Params{"game_id": "space & value", "league_id": "00", "start_period": 1, "end_period": 1})
+		_, err := client.Call(context.Background(), "nba-all-time-leaders", Params{"league_id": "00", "per_mode": "PerGame", "season_type": "Regular Season", "top_x": 1})
 		if err == nil {
 			t.Fatal("expected request timeout")
 		}
@@ -127,7 +127,7 @@ func ExampleClient_Call() {
 	client := NewClient("your-crawlora-api-key")
 	client.BaseURL = server.URL + "/api/v1"
 	client.HTTPClient = server.Client()
-	result, err := client.Call(context.Background(), "nba-box-score", Params{"game_id": "sample"})
+	result, err := client.Call(context.Background(), "nba-all-time-leaders", Params{})
 	if err != nil {
 		panic(err)
 	}

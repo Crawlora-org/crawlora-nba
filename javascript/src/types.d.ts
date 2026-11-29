@@ -191,20 +191,63 @@ export interface ModelNbaEnumsResponse {
 
 export interface ModelNbaEnumsData {
   "ahead_behinds"?: Array<string>;
+  "all_time_leaders_per_modes"?: Array<string>;
   "blocked"?: Array<string>;
   "clutch_times"?: Array<string>;
+  "dashboard_filters"?: Record<string, Array<string>>;
+  "dashboard_league_ids"?: Array<string>;
+  "dashboard_per_modes"?: Array<string>;
+  "dashboard_season_types"?: Array<string>;
   "defense_categories"?: Array<string>;
+  "distance_ranges"?: Array<string>;
   "game_date_format"?: string;
+  "game_finder_conferences"?: Array<string>;
+  "game_finder_divisions"?: Array<string>;
+  "game_finder_outcomes"?: Array<string>;
+  "game_finder_player_or_team"?: Array<string>;
+  "game_finder_season_types"?: Array<string>;
+  "game_finder_threshold_stats"?: Array<string>;
+  "group_quantities"?: Array<string>;
+  "homepage_game_scopes"?: Array<string>;
+  "homepage_player_or_teams"?: Array<string>;
+  "homepage_player_scopes"?: Array<string>;
+  "homepage_stat_categories"?: Array<string>;
+  "homepage_v2_player_or_teams"?: Array<string>;
   "league_ids"?: Array<string>;
+  "league_leaders_active_flags"?: Array<string>;
+  "league_leaders_per_modes"?: Array<string>;
+  "league_leaders_scopes"?: Array<string>;
+  "league_leaders_season_types"?: Array<string>;
+  "league_leaders_stat_categories"?: Array<string>;
   "measure_types"?: Array<string>;
   "notes"?: Array<string>;
   "per_modes"?: Array<string>;
+  "player_stats_measure_types"?: Array<string>;
+  "point_diff_max"?: number;
+  "pt_measure_types"?: Array<string>;
+  "pt_player_or_teams"?: Array<string>;
   "scopes"?: Array<string>;
   "season_format"?: string;
   "season_types"?: Array<string>;
+  "shot_chart_context_measures"?: Array<string>;
   "stat_categories"?: Array<string>;
   "stat_types"?: Array<string>;
+  "synergy_play_types"?: Array<string>;
+  "synergy_player_or_teams"?: Array<string>;
+  "synergy_type_groupings"?: Array<string>;
+  "team_stats_measure_types"?: Array<string>;
   "verified_on"?: string;
+}
+
+export interface ModelNbaCupStandingsResponse {
+  "count"?: number;
+  "fetched_at"?: string;
+  "league_id"?: string;
+  "season_year"?: string;
+  "source_url"?: string;
+  "teams"?: Array<ModelNbaRow>;
+  "time_stamp_utc"?: string;
+  "unix_time_stamp"?: ModelNbaFlexInt;
 }
 
 export interface ModelNbaBoxScoreStatsResponse {
@@ -231,6 +274,48 @@ export interface ModelNbaPlayerStatLine {
   "name_initial"?: string;
   "person_id"?: ModelNbaFlexInt;
   "position"?: string;
+  "statistics"?: Record<string, unknown>;
+}
+
+export interface ModelNbaMatchupsResponse {
+  "away_team"?: ModelNbaMatchupsTeam;
+  "away_team_id"?: ModelNbaFlexInt;
+  "count"?: number;
+  "fetched_at"?: string;
+  "game_id"?: string;
+  "home_team"?: ModelNbaMatchupsTeam;
+  "home_team_id"?: ModelNbaFlexInt;
+  "source_url"?: string;
+}
+
+export interface ModelNbaMatchupsTeam {
+  "players"?: Array<ModelNbaMatchupsPlayer>;
+  "team_city"?: string;
+  "team_id"?: ModelNbaFlexInt;
+  "team_name"?: string;
+  "team_slug"?: string;
+  "team_tricode"?: string;
+}
+
+export interface ModelNbaMatchupsPlayer {
+  "comment"?: string;
+  "family_name"?: string;
+  "first_name"?: string;
+  "jersey_num"?: string;
+  "matchups"?: Array<ModelNbaMatchupDetail>;
+  "name_initial"?: string;
+  "person_id"?: ModelNbaFlexInt;
+  "player_slug"?: string;
+  "position"?: string;
+}
+
+export interface ModelNbaMatchupDetail {
+  "family_name"?: string;
+  "first_name"?: string;
+  "jersey_num"?: string;
+  "name_initial"?: string;
+  "person_id"?: ModelNbaFlexInt;
+  "player_slug"?: string;
   "statistics"?: Record<string, unknown>;
 }
 
@@ -265,6 +350,14 @@ export interface ModelNbaBoxPlayer {
   "starter"?: ModelNbaFlexInt;
 }
 
+export type NbaAllTimeLeadersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
+export interface NbaAllTimeLeadersParams {
+  "league_id"?: "00";
+  "per_mode"?: "PerGame" | "Totals";
+  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
+  "top_x"?: number;
+}
+
 export type NbaBoxScoreResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaBoxScoreResponse }>;
 export interface NbaBoxScoreParams {
   "game_id": string;
@@ -292,6 +385,11 @@ export interface NbaBoxScoreFourFactorsParams {
   "league_id"?: "00";
   "start_period"?: number;
   "end_period"?: number;
+}
+
+export type NbaBoxScoreMatchupsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaMatchupsResponse }>;
+export interface NbaBoxScoreMatchupsParams {
+  "game_id": string;
 }
 
 export type NbaBoxScoreMiscResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaBoxScoreStatsResponse }>;
@@ -335,10 +433,40 @@ export interface NbaCommonAllPlayersParams {
   "is_only_current_season"?: boolean;
 }
 
+export type NbaCupStandingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaCupStandingsResponse }>;
+export interface NbaCupStandingsParams {
+  "league_id"?: "00";
+  "season"?: string;
+}
+
 export type NbaDraftCombineAnthroResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaDraftCombineAnthroParams {
   "season_year": string;
   "league_id"?: "00";
+}
+
+export type NbaDraftCombineDrillsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
+export interface NbaDraftCombineDrillsParams {
+  "season_year": string;
+  "league_id"?: "00";
+}
+
+export type NbaDraftCombineSpotShootingResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
+export interface NbaDraftCombineSpotShootingParams {
+  "season_year": string;
+  "league_id"?: "00";
+}
+
+export type NbaDraftHistoryResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
+export interface NbaDraftHistoryParams {
+  "league_id"?: "00";
+  "season"?: string;
+  "team_id"?: number;
+  "round_num"?: number;
+  "round_pick"?: number;
+  "overall_pick"?: number;
+  "top_x"?: number;
+  "college"?: string;
 }
 
 export type NbaEnumsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaEnumsResponse }>;
@@ -356,6 +484,96 @@ export interface NbaGameDetailParams {
   "game_id": string;
 }
 
+export type NbaGameFinderResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
+export interface NbaGameFinderParams {
+  "player_or_team"?: "T" | "P";
+  "league_id"?: "00";
+  "season"?: string;
+  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star" | "PlayIn";
+  "date_from"?: string;
+  "date_to"?: string;
+  "team_id"?: number;
+  "vs_team_id"?: number;
+  "player_id"?: number;
+  "outcome"?: "W" | "L";
+  "conference"?: "East" | "West";
+  "vs_conference"?: "East" | "West";
+  "division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "vs_division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "draft_year"?: string;
+  "draft_round"?: number;
+  "draft_number"?: number;
+  "gt_pts"?: number;
+  "lt_pts"?: number;
+  "eq_pts"?: number;
+  "gt_ast"?: number;
+  "lt_ast"?: number;
+  "eq_ast"?: number;
+  "gt_reb"?: number;
+  "lt_reb"?: number;
+  "eq_reb"?: number;
+  "gt_oreb"?: number;
+  "lt_oreb"?: number;
+  "eq_oreb"?: number;
+  "gt_dreb"?: number;
+  "lt_dreb"?: number;
+  "eq_dreb"?: number;
+  "gt_stl"?: number;
+  "lt_stl"?: number;
+  "eq_stl"?: number;
+  "gt_blk"?: number;
+  "lt_blk"?: number;
+  "eq_blk"?: number;
+  "gt_tov"?: number;
+  "lt_tov"?: number;
+  "eq_tov"?: number;
+  "gt_pf"?: number;
+  "lt_pf"?: number;
+  "eq_pf"?: number;
+  "gt_minutes"?: number;
+  "lt_minutes"?: number;
+  "eq_minutes"?: number;
+  "gt_fgm"?: number;
+  "lt_fgm"?: number;
+  "eq_fgm"?: number;
+  "gt_fga"?: number;
+  "lt_fga"?: number;
+  "eq_fga"?: number;
+  "gt_fg3m"?: number;
+  "lt_fg3m"?: number;
+  "eq_fg3m"?: number;
+  "gt_fg3a"?: number;
+  "lt_fg3a"?: number;
+  "eq_fg3a"?: number;
+  "gt_ftm"?: number;
+  "lt_ftm"?: number;
+  "eq_ftm"?: number;
+  "gt_fta"?: number;
+  "lt_fta"?: number;
+  "eq_fta"?: number;
+  "gt_dd"?: number;
+  "lt_dd"?: number;
+  "eq_dd"?: number;
+  "gt_td"?: number;
+  "lt_td"?: number;
+  "eq_td"?: number;
+  "gt_fg_pct"?: number;
+  "lt_fg_pct"?: number;
+  "eq_fg_pct"?: number;
+  "gt_fg3_pct"?: number;
+  "lt_fg3_pct"?: number;
+  "eq_fg3_pct"?: number;
+  "gt_ft_pct"?: number;
+  "lt_ft_pct"?: number;
+  "eq_ft_pct"?: number;
+}
+
+export type NbaGameRotationResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
+export interface NbaGameRotationParams {
+  "game_id": string;
+  "league_id"?: "00";
+}
+
 export type NbaGamesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaGamesResponse }>;
 export interface NbaGamesParams {
 }
@@ -363,10 +581,10 @@ export interface NbaGamesParams {
 export type NbaHomepageLeadersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaHomepageLeadersParams {
   "league_id"?: "00";
-  "stat_category"?: "Points" | "Rebounds";
-  "player_or_team"?: "Team";
-  "player_scope"?: string;
-  "game_scope"?: "Season";
+  "stat_category"?: "Points" | "Rebounds" | "Assists" | "Defense" | "Clutch" | "Efficiency" | "Fast Break" | "Scoring Breakdown";
+  "player_or_team"?: "Team" | "Player";
+  "player_scope"?: "All Players" | "Rookies";
+  "game_scope"?: "Season" | "Last 10" | "Yesterday";
 }
 
 export type NbaHomepageV2Response = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -374,10 +592,10 @@ export interface NbaHomepageV2Params {
   "league_id"?: "00";
   "season"?: string;
   "season_type"?: "Regular Season";
-  "game_scope"?: "Season";
-  "player_scope"?: string;
-  "player_or_team"?: "Player";
-  "stat_type"?: "Traditional";
+  "game_scope"?: "Season" | "Last 10" | "Yesterday";
+  "player_scope"?: "All Players" | "Rookies";
+  "player_or_team"?: "Player" | "Team";
+  "stat_type"?: "Traditional" | "Advanced" | "Tracking";
 }
 
 export type NbaHustlePlayerResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -411,6 +629,17 @@ export interface NbaLeagueGameLogParams {
   "sorter"?: "DATE";
 }
 
+export type NbaLeagueLeadersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
+export interface NbaLeagueLeadersParams {
+  "stat_category"?: "PTS" | "FGM" | "FGA" | "FG_PCT" | "FG3M" | "FG3A" | "FG3_PCT" | "FTM" | "FTA" | "FT_PCT" | "OREB" | "DREB" | "REB" | "AST" | "STL" | "BLK" | "TOV" | "PF" | "EFF" | "AST_TOV" | "STL_TOV" | "MIN";
+  "league_id"?: "00";
+  "season"?: string;
+  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "PlayIn";
+  "per_mode"?: "Totals" | "PerGame" | "Per48";
+  "scope"?: "S" | "Rookies" | "RS";
+  "active_flag"?: "Yes" | "No";
+}
+
 export type NbaLineupShotChartResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaLineupShotChartParams {
   "team_id": number;
@@ -429,7 +658,7 @@ export interface NbaLineupsParams {
   "season_type"?: "Regular Season";
   "measure_type"?: "Base";
   "per_mode"?: "PerGame";
-  "group_quantity"?: 5;
+  "group_quantity"?: 2 | 3 | 4 | 5;
 }
 
 export type NbaNewsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaNewsResponse }>;
@@ -478,9 +707,9 @@ export interface NbaPlayerClutchParams {
   "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
   "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per100Possessions" | "MinutesPer" | "PerPossession";
   "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Opponent";
-  "clutch_time"?: "Last 5 Minutes";
-  "ahead_behind"?: "Ahead or Behind";
-  "point_diff"?: 5;
+  "clutch_time"?: "Last 5 Minutes" | "Last 4 Minutes" | "Last 3 Minutes" | "Last 2 Minutes" | "Last 1 Minute" | "Last 30 Seconds" | "Last 10 Seconds";
+  "ahead_behind"?: "Ahead or Behind" | "Behind or Tied" | "Ahead or Tied";
+  "point_diff"?: number;
 }
 
 export type NbaPlayerCompareResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -591,11 +820,36 @@ export interface NbaPlayerPtShotParams {
 
 export type NbaPlayerStatsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaPlayerStatsParams {
-  "league_id"?: "00";
+  "league_id"?: "00" | "20" | "10";
   "season"?: string;
-  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
-  "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Opponent";
-  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per100Possessions" | "MinutesPer" | "PerPossession";
+  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star" | "PlayIn" | "IST";
+  "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Usage";
+  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per40" | "PerMinute" | "Per100Possessions" | "Per100Plays" | "MinutesPer" | "PerPossession";
+  "location"?: "Home" | "Road";
+  "outcome"?: "W" | "L";
+  "season_segment"?: "Pre All-Star" | "Post All-Star";
+  "game_segment"?: "First Half" | "Second Half" | "Overtime";
+  "last_n_games"?: number;
+  "month"?: number;
+  "period"?: number;
+  "date_from"?: string;
+  "date_to"?: string;
+  "conference"?: "East" | "West";
+  "vs_conference"?: "East" | "West";
+  "division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "vs_division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "team_id"?: number;
+  "opponent_team_id"?: number;
+  "player_position"?: "G" | "F" | "C";
+  "starter_bench"?: "Starters" | "Bench";
+  "player_experience"?: "Rookie" | "Sophomore" | "Veteran";
+  "plus_minus"?: "Y" | "N";
+  "pace_adjust"?: "Y" | "N";
+  "shot_clock_range"?: "24-22" | "22-18 Very Early" | "18-15 Early" | "15-7 Average" | "7-4 Late" | "4-0 Very Late" | "ShotClock Off";
+  "college"?: string;
+  "country"?: string;
+  "draft_year"?: string;
+  "draft_pick"?: "1st Round" | "2nd Round" | "1st Pick" | "Lottery Pick" | "Undrafted";
 }
 
 export type NbaPlayerStreakFinderResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -633,7 +887,7 @@ export interface NbaPtDefendParams {
   "season"?: string;
   "season_type"?: "Regular Season";
   "per_mode"?: "PerGame";
-  "defense_category"?: "Overall" | "3 Pointers";
+  "defense_category"?: "Overall" | "3 Pointers" | "2 Pointers" | "Less Than 6Ft" | "Less Than 10Ft" | "Greater Than 15Ft";
 }
 
 export type NbaPtStatsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -642,7 +896,8 @@ export interface NbaPtStatsParams {
   "season"?: string;
   "season_type"?: "Regular Season";
   "per_mode"?: "PerGame";
-  "pt_measure_type"?: "SpeedDistance";
+  "pt_measure_type"?: "SpeedDistance" | "Drives" | "Defense" | "CatchShoot" | "Passing" | "Possessions" | "PullUpShot" | "Rebounding" | "Efficiency" | "ElbowTouch" | "PostTouch" | "PaintTouch";
+  "player_or_team"?: "Player" | "Team";
 }
 
 export type NbaScoreboardResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaScoreboardResponse }>;
@@ -659,7 +914,7 @@ export interface NbaShotChartParams {
   "league_id"?: "00";
   "season"?: string;
   "season_type"?: "Regular Season";
-  "context_measure"?: "FGA" | "FG_PCT";
+  "context_measure"?: "FGA" | "FGM" | "FG3A" | "FG3M" | "FG_PCT" | "FG3_PCT" | "EFG_PCT" | "TS_PCT" | "PTS" | "PTS_FB" | "PTS_OFF_TOV" | "PTS_2ND_CHANCE";
 }
 
 export type NbaStandingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -674,10 +929,10 @@ export interface NbaSynergyPlayTypesParams {
   "league_id"?: "00";
   "season_year"?: string;
   "season_type"?: "Regular Season";
-  "play_type"?: "Isolation";
+  "play_type"?: "Cut" | "Handoff" | "Isolation" | "Misc" | "OffScreen" | "Postup" | "PRBallHandler" | "PRRollMan" | "Spotup" | "Transition";
   "per_mode"?: "PerGame";
-  "player_or_team"?: "T";
-  "type_grouping"?: "offensive";
+  "player_or_team"?: "T" | "P";
+  "type_grouping"?: "offensive" | "defensive";
 }
 
 export type NbaTeamDashByClutchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -801,26 +1056,47 @@ export interface NbaTeamShotLocationsParams {
   "season_type"?: "Regular Season";
   "measure_type"?: "Base";
   "per_mode"?: "PerGame";
-  "distance_range"?: string;
+  "distance_range"?: "By Zone" | "5ft Range" | "8ft Range";
 }
 
 export type NbaTeamStatsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaTeamStatsParams {
-  "league_id"?: "00";
+  "league_id"?: "00" | "20" | "10";
   "season"?: string;
-  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
-  "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Opponent";
-  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per100Possessions" | "MinutesPer" | "PerPossession";
+  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star" | "PlayIn" | "IST";
+  "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Opponent" | "Four Factors";
+  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per40" | "PerMinute" | "Per100Possessions" | "Per100Plays" | "MinutesPer" | "PerPossession";
+  "location"?: "Home" | "Road";
+  "outcome"?: "W" | "L";
+  "season_segment"?: "Pre All-Star" | "Post All-Star";
+  "game_segment"?: "First Half" | "Second Half" | "Overtime";
+  "last_n_games"?: number;
+  "month"?: number;
+  "period"?: number;
+  "date_from"?: string;
+  "date_to"?: string;
+  "conference"?: "East" | "West";
+  "vs_conference"?: "East" | "West";
+  "division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "vs_division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "team_id"?: number;
+  "opponent_team_id"?: number;
+  "player_position"?: "G" | "F" | "C";
+  "starter_bench"?: "Starters" | "Bench";
+  "player_experience"?: "Rookie" | "Sophomore" | "Veteran";
+  "plus_minus"?: "Y" | "N";
+  "pace_adjust"?: "Y" | "N";
+  "shot_clock_range"?: "24-22" | "22-18 Very Early" | "18-15 Early" | "15-7 Average" | "7-4 Late" | "4-0 Very Late" | "ShotClock Off";
 }
 
 export type NbaTeamStatsLeadersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaTeamStatsLeadersParams {
-  "stat_category": "PTS" | "REB" | "AST" | "BLK" | "STL" | "TOV";
+  "stat_category": "PTS" | "FGM" | "FGA" | "FG_PCT" | "FG3M" | "FG3A" | "FG3_PCT" | "FTM" | "FTA" | "FT_PCT" | "OREB" | "DREB" | "REB" | "AST" | "STL" | "BLK" | "TOV" | "PF" | "EFF" | "AST_TOV" | "STL_TOV" | "MIN";
   "league_id"?: "00";
   "season"?: string;
-  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
-  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per100Possessions" | "MinutesPer" | "PerPossession";
-  "scope"?: "S";
+  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "PlayIn";
+  "per_mode"?: "PerGame" | "Totals" | "Per48";
+  "scope"?: "S" | "Rookies" | "RS";
 }
 
 export type NbaTeamYearsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -829,20 +1105,28 @@ export interface NbaTeamYearsParams {
 }
 
 export interface NbaService {
+  allTimeLeaders<T = NbaAllTimeLeadersResponse>(params?: NbaAllTimeLeadersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boxScore<T = NbaBoxScoreResponse>(params: NbaBoxScoreParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boxScoreAdvanced<T = NbaBoxScoreAdvancedResponse>(params: NbaBoxScoreAdvancedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boxScoreDefensive<T = NbaBoxScoreDefensiveResponse>(params: NbaBoxScoreDefensiveParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boxScoreFourFactors<T = NbaBoxScoreFourFactorsResponse>(params: NbaBoxScoreFourFactorsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  boxScoreMatchups<T = NbaBoxScoreMatchupsResponse>(params: NbaBoxScoreMatchupsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boxScoreMisc<T = NbaBoxScoreMiscResponse>(params: NbaBoxScoreMiscParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boxScorePlayerTrack<T = NbaBoxScorePlayerTrackResponse>(params: NbaBoxScorePlayerTrackParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boxScoreScoring<T = NbaBoxScoreScoringResponse>(params: NbaBoxScoreScoringParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boxScoreSummary<T = NbaBoxScoreSummaryResponse>(params: NbaBoxScoreSummaryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boxScoreUsage<T = NbaBoxScoreUsageResponse>(params: NbaBoxScoreUsageParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   commonAllPlayers<T = NbaCommonAllPlayersResponse>(params?: NbaCommonAllPlayersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  cupStandings<T = NbaCupStandingsResponse>(params?: NbaCupStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   draftCombineAnthro<T = NbaDraftCombineAnthroResponse>(params: NbaDraftCombineAnthroParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  draftCombineDrills<T = NbaDraftCombineDrillsResponse>(params: NbaDraftCombineDrillsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  draftCombineSpotShooting<T = NbaDraftCombineSpotShootingResponse>(params: NbaDraftCombineSpotShootingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  draftHistory<T = NbaDraftHistoryResponse>(params?: NbaDraftHistoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   enums<T = NbaEnumsResponse>(params?: NbaEnumsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   franchiseHistory<T = NbaFranchiseHistoryResponse>(params?: NbaFranchiseHistoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   gameDetail<T = NbaGameDetailResponse>(params: NbaGameDetailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  gameFinder<T = NbaGameFinderResponse>(params?: NbaGameFinderParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  gameRotation<T = NbaGameRotationResponse>(params: NbaGameRotationParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   games<T = NbaGamesResponse>(params?: NbaGamesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   homepageLeaders<T = NbaHomepageLeadersResponse>(params?: NbaHomepageLeadersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   homepageV2<T = NbaHomepageV2Response>(params?: NbaHomepageV2Params, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -850,6 +1134,7 @@ export interface NbaService {
   hustleStats<T = NbaHustleStatsResponse>(params: NbaHustleStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   hustleTeam<T = NbaHustleTeamResponse>(params?: NbaHustleTeamParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   leagueGameLog<T = NbaLeagueGameLogResponse>(params?: NbaLeagueGameLogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  leagueLeaders<T = NbaLeagueLeadersResponse>(params?: NbaLeagueLeadersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   lineupShotChart<T = NbaLineupShotChartResponse>(params: NbaLineupShotChartParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   lineups<T = NbaLineupsResponse>(params?: NbaLineupsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   news<T = NbaNewsResponse>(params?: NbaNewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -906,20 +1191,28 @@ export interface CrawloraGeneratedGroups {
 }
 
 export interface OperationParamsMap {
+  "nba-all-time-leaders": NbaAllTimeLeadersParams;
   "nba-box-score": NbaBoxScoreParams;
   "nba-box-score-advanced": NbaBoxScoreAdvancedParams;
   "nba-box-score-defensive": NbaBoxScoreDefensiveParams;
   "nba-box-score-four-factors": NbaBoxScoreFourFactorsParams;
+  "nba-box-score-matchups": NbaBoxScoreMatchupsParams;
   "nba-box-score-misc": NbaBoxScoreMiscParams;
   "nba-box-score-player-track": NbaBoxScorePlayerTrackParams;
   "nba-box-score-scoring": NbaBoxScoreScoringParams;
   "nba-box-score-summary": NbaBoxScoreSummaryParams;
   "nba-box-score-usage": NbaBoxScoreUsageParams;
   "nba-common-all-players": NbaCommonAllPlayersParams;
+  "nba-cup-standings": NbaCupStandingsParams;
   "nba-draft-combine-anthro": NbaDraftCombineAnthroParams;
+  "nba-draft-combine-drills": NbaDraftCombineDrillsParams;
+  "nba-draft-combine-spot-shooting": NbaDraftCombineSpotShootingParams;
+  "nba-draft-history": NbaDraftHistoryParams;
   "nba-enums": NbaEnumsParams;
   "nba-franchise-history": NbaFranchiseHistoryParams;
   "nba-game-detail": NbaGameDetailParams;
+  "nba-game-finder": NbaGameFinderParams;
+  "nba-game-rotation": NbaGameRotationParams;
   "nba-games": NbaGamesParams;
   "nba-homepage-leaders": NbaHomepageLeadersParams;
   "nba-homepage-v2": NbaHomepageV2Params;
@@ -927,6 +1220,7 @@ export interface OperationParamsMap {
   "nba-hustle-stats": NbaHustleStatsParams;
   "nba-hustle-team": NbaHustleTeamParams;
   "nba-league-game-log": NbaLeagueGameLogParams;
+  "nba-league-leaders": NbaLeagueLeadersParams;
   "nba-lineup-shot-chart": NbaLineupShotChartParams;
   "nba-lineups": NbaLineupsParams;
   "nba-news": NbaNewsParams;
@@ -979,20 +1273,28 @@ export interface OperationParamsMap {
 }
 
 export interface OperationResponseMap {
+  "nba-all-time-leaders": NbaAllTimeLeadersResponse;
   "nba-box-score": NbaBoxScoreResponse;
   "nba-box-score-advanced": NbaBoxScoreAdvancedResponse;
   "nba-box-score-defensive": NbaBoxScoreDefensiveResponse;
   "nba-box-score-four-factors": NbaBoxScoreFourFactorsResponse;
+  "nba-box-score-matchups": NbaBoxScoreMatchupsResponse;
   "nba-box-score-misc": NbaBoxScoreMiscResponse;
   "nba-box-score-player-track": NbaBoxScorePlayerTrackResponse;
   "nba-box-score-scoring": NbaBoxScoreScoringResponse;
   "nba-box-score-summary": NbaBoxScoreSummaryResponse;
   "nba-box-score-usage": NbaBoxScoreUsageResponse;
   "nba-common-all-players": NbaCommonAllPlayersResponse;
+  "nba-cup-standings": NbaCupStandingsResponse;
   "nba-draft-combine-anthro": NbaDraftCombineAnthroResponse;
+  "nba-draft-combine-drills": NbaDraftCombineDrillsResponse;
+  "nba-draft-combine-spot-shooting": NbaDraftCombineSpotShootingResponse;
+  "nba-draft-history": NbaDraftHistoryResponse;
   "nba-enums": NbaEnumsResponse;
   "nba-franchise-history": NbaFranchiseHistoryResponse;
   "nba-game-detail": NbaGameDetailResponse;
+  "nba-game-finder": NbaGameFinderResponse;
+  "nba-game-rotation": NbaGameRotationResponse;
   "nba-games": NbaGamesResponse;
   "nba-homepage-leaders": NbaHomepageLeadersResponse;
   "nba-homepage-v2": NbaHomepageV2Response;
@@ -1000,6 +1302,7 @@ export interface OperationResponseMap {
   "nba-hustle-stats": NbaHustleStatsResponse;
   "nba-hustle-team": NbaHustleTeamResponse;
   "nba-league-game-log": NbaLeagueGameLogResponse;
+  "nba-league-leaders": NbaLeagueLeadersResponse;
   "nba-lineup-shot-chart": NbaLineupShotChartResponse;
   "nba-lineups": NbaLineupsResponse;
   "nba-news": NbaNewsResponse;
@@ -1052,20 +1355,28 @@ export interface OperationResponseMap {
 }
 
 export interface OperationRequiredParamsMap {
+  "nba-all-time-leaders": false;
   "nba-box-score": true;
   "nba-box-score-advanced": true;
   "nba-box-score-defensive": true;
   "nba-box-score-four-factors": true;
+  "nba-box-score-matchups": true;
   "nba-box-score-misc": true;
   "nba-box-score-player-track": true;
   "nba-box-score-scoring": true;
   "nba-box-score-summary": true;
   "nba-box-score-usage": true;
   "nba-common-all-players": false;
+  "nba-cup-standings": false;
   "nba-draft-combine-anthro": true;
+  "nba-draft-combine-drills": true;
+  "nba-draft-combine-spot-shooting": true;
+  "nba-draft-history": false;
   "nba-enums": false;
   "nba-franchise-history": false;
   "nba-game-detail": true;
+  "nba-game-finder": false;
+  "nba-game-rotation": true;
   "nba-games": false;
   "nba-homepage-leaders": false;
   "nba-homepage-v2": false;
@@ -1073,6 +1384,7 @@ export interface OperationRequiredParamsMap {
   "nba-hustle-stats": true;
   "nba-hustle-team": false;
   "nba-league-game-log": false;
+  "nba-league-leaders": false;
   "nba-lineup-shot-chart": true;
   "nba-lineups": false;
   "nba-news": false;
@@ -1132,20 +1444,28 @@ export type OperationRequestArgs<I extends OperationId> =
     : [params?: OperationParamsMap[I], options?: import('./index.js').CrawloraRequestOptions];
 
 export type OperationIdLiteral =
+  | "nba-all-time-leaders"
   | "nba-box-score"
   | "nba-box-score-advanced"
   | "nba-box-score-defensive"
   | "nba-box-score-four-factors"
+  | "nba-box-score-matchups"
   | "nba-box-score-misc"
   | "nba-box-score-player-track"
   | "nba-box-score-scoring"
   | "nba-box-score-summary"
   | "nba-box-score-usage"
   | "nba-common-all-players"
+  | "nba-cup-standings"
   | "nba-draft-combine-anthro"
+  | "nba-draft-combine-drills"
+  | "nba-draft-combine-spot-shooting"
+  | "nba-draft-history"
   | "nba-enums"
   | "nba-franchise-history"
   | "nba-game-detail"
+  | "nba-game-finder"
+  | "nba-game-rotation"
   | "nba-games"
   | "nba-homepage-leaders"
   | "nba-homepage-v2"
@@ -1153,6 +1473,7 @@ export type OperationIdLiteral =
   | "nba-hustle-stats"
   | "nba-hustle-team"
   | "nba-league-game-log"
+  | "nba-league-leaders"
   | "nba-lineup-shot-chart"
   | "nba-lineups"
   | "nba-news"
@@ -1204,20 +1525,28 @@ export type OperationIdLiteral =
   | "nba-team-years";
 
 export declare const OperationIds: Readonly<{
+  NbaAllTimeLeaders: "nba-all-time-leaders";
   NbaBoxScore: "nba-box-score";
   NbaBoxScoreAdvanced: "nba-box-score-advanced";
   NbaBoxScoreDefensive: "nba-box-score-defensive";
   NbaBoxScoreFourFactors: "nba-box-score-four-factors";
+  NbaBoxScoreMatchups: "nba-box-score-matchups";
   NbaBoxScoreMisc: "nba-box-score-misc";
   NbaBoxScorePlayerTrack: "nba-box-score-player-track";
   NbaBoxScoreScoring: "nba-box-score-scoring";
   NbaBoxScoreSummary: "nba-box-score-summary";
   NbaBoxScoreUsage: "nba-box-score-usage";
   NbaCommonAllPlayers: "nba-common-all-players";
+  NbaCupStandings: "nba-cup-standings";
   NbaDraftCombineAnthro: "nba-draft-combine-anthro";
+  NbaDraftCombineDrills: "nba-draft-combine-drills";
+  NbaDraftCombineSpotShooting: "nba-draft-combine-spot-shooting";
+  NbaDraftHistory: "nba-draft-history";
   NbaEnums: "nba-enums";
   NbaFranchiseHistory: "nba-franchise-history";
   NbaGameDetail: "nba-game-detail";
+  NbaGameFinder: "nba-game-finder";
+  NbaGameRotation: "nba-game-rotation";
   NbaGames: "nba-games";
   NbaHomepageLeaders: "nba-homepage-leaders";
   NbaHomepageV2: "nba-homepage-v2";
@@ -1225,6 +1554,7 @@ export declare const OperationIds: Readonly<{
   NbaHustleStats: "nba-hustle-stats";
   NbaHustleTeam: "nba-hustle-team";
   NbaLeagueGameLog: "nba-league-game-log";
+  NbaLeagueLeaders: "nba-league-leaders";
   NbaLineupShotChart: "nba-lineup-shot-chart";
   NbaLineups: "nba-lineups";
   NbaNews: "nba-news";

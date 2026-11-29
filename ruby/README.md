@@ -1,6 +1,6 @@
 # Crawlora NBA API client for Ruby (`crawlora-nba`)
 
-This Ruby gem calls Crawlora's hosted NBA API at `https://api.crawlora.net/api/v1`. It exposes 70 endpoints covering games, standings, player and team statistics, play-by-play, and dashboards; it does not call or scrape NBA directly. Requests require your Crawlora API key and use your account's service plan.
+This Ruby gem calls Crawlora's hosted NBA API at `https://api.crawlora.net/api/v1`. It exposes 79 endpoints covering games, standings, player and team statistics, play-by-play, and dashboards; it does not call or scrape NBA directly. Requests require your Crawlora API key and use your account's service plan.
 
 ## Install
 
@@ -15,12 +15,12 @@ require "json"
 require "crawlora/nba"
 
 client = Crawlora::Nba::Client.new
-result = client.request("nba-box-score", JSON.parse("{\"game_id\": \"sample\"}"))
+result = client.request("nba-all-time-leaders", JSON.parse("{}"))
 puts result
 client.close
 ```
 
-Use an operation-specific method for normal calls. `request(operation_id, params = {}, response_type: :auto)` is available for every operation. `response_type: :text` returns raw response text. This gem includes 70 API operations.
+Use an operation-specific method for normal calls. `request(operation_id, params = {}, response_type: :auto)` is available for every operation. `response_type: :text` returns raw response text. This gem includes 79 API operations.
 
 ```ruby
 client = Crawlora::Nba::Client.new(api_key: ENV.fetch("CRAWLORA_API_KEY"), timeout: 30)
@@ -36,20 +36,28 @@ Browse every route included in this gem. The [endpoint reference](https://github
 
 | Method | Endpoint | API operation | Description |
 | --- | --- | --- | --- |
+| `GET` | `/nba/all-time-leaders` | `nba-all-time-leaders` | NBA all-time leader grids |
 | `GET` | `/nba/box-score` | `nba-box-score` | NBA traditional box score for one game |
 | `GET` | `/nba/box-score-advanced` | `nba-box-score-advanced` | NBA advanced box score for one game |
 | `GET` | `/nba/box-score-defensive` | `nba-box-score-defensive` | NBA defensive box score |
 | `GET` | `/nba/box-score-four-factors` | `nba-box-score-four-factors` | NBA four-factors box score for one game |
+| `GET` | `/nba/box-score-matchups` | `nba-box-score-matchups` | NBA player-versus-player defensive matchups for one game |
 | `GET` | `/nba/box-score-misc` | `nba-box-score-misc` | NBA miscellaneous box score for one game |
 | `GET` | `/nba/box-score-player-track` | `nba-box-score-player-track` | NBA player-tracking box score for one game |
 | `GET` | `/nba/box-score-scoring` | `nba-box-score-scoring` | NBA scoring-distribution box score for one game |
 | `GET` | `/nba/box-score-summary` | `nba-box-score-summary` | Returns the game summary tables for one game: the game summary itself plus the other summary result sets the upstream returns (line scores and officials among them) |
 | `GET` | `/nba/box-score-usage` | `nba-box-score-usage` | NBA usage box score for one game |
 | `GET` | `/nba/common-all-players` | `nba-common-all-players` | NBA league-wide player listing for a season |
+| `GET` | `/nba/cup-standings` | `nba-cup-standings` | NBA Cup (in-season tournament) standings |
 | `GET` | `/nba/draft-combine-anthro` | `nba-draft-combine-anthro` | NBA draft combine anthropometric measurements |
+| `GET` | `/nba/draft-combine-drills` | `nba-draft-combine-drills` | NBA draft combine strength and agility drills |
+| `GET` | `/nba/draft-combine-spot-shooting` | `nba-draft-combine-spot-shooting` | NBA draft combine spot shooting |
+| `GET` | `/nba/draft-history` | `nba-draft-history` | NBA draft history |
 | `GET` | `/nba/enums` | `nba-enums` | List the pinned NBA request enum values |
 | `GET` | `/nba/franchise-history` | `nba-franchise-history` | NBA franchise history, including defunct teams |
 | `GET` | `/nba/game-detail` | `nba-game-detail` | NBA game summary detail from nba.com |
+| `GET` | `/nba/game-finder` | `nba-game-finder` | NBA league game finder |
+| `GET` | `/nba/game-rotation` | `nba-game-rotation` | NBA game substitution rotation |
 | `GET` | `/nba/games` | `nba-games` | Current NBA games from nba.com's own page state |
 | `GET` | `/nba/homepage-leaders` | `nba-homepage-leaders` | NBA homepage leader board |
 | `GET` | `/nba/homepage-v2` | `nba-homepage-v2` | Returns the homepagev2 leader board for one stat type, scope and subject |
@@ -57,6 +65,7 @@ Browse every route included in this gem. The [endpoint reference](https://github
 | `GET` | `/nba/hustle-stats` | `nba-hustle-stats` | NBA hustle statistics for one game |
 | `GET` | `/nba/hustle-team` | `nba-hustle-team` | Returns the league's team hustle table: contested shots, deflections, charges drawn, screen assists and points, loose balls recovered and box-outs |
 | `GET` | `/nba/league-game-log` | `nba-league-game-log` | NBA game log for a season, by team or by player |
+| `GET` | `/nba/league-leaders` | `nba-league-leaders` | NBA league leaders over every category, aggregation, pool and season type |
 | `GET` | `/nba/lineup-shot-chart` | `nba-lineup-shot-chart` | Returns the shot chart for one team's five-man lineups: one row per lineup shot with the lineup id, the game, the shooter, the period, action and shot type, the zone, distance, court coordinates and the made flag |
 | `GET` | `/nba/lineups` | `nba-lineups` | NBA lineup dashboard |
 | `GET` | `/nba/news` | `nba-news` | NBA news articles from nba.com |
