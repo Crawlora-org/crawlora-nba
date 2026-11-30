@@ -129,6 +129,8 @@ pub struct ModelNbaBoxScoreResponse {
     pub away_team: Option<ModelNbaBoxTeam>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "fetched_at",
         default,
@@ -155,6 +157,8 @@ pub struct ModelNbaBoxScoreStatsResponse {
     pub away_team: Option<ModelNbaRichStatTeam>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "fetched_at",
         default,
@@ -203,6 +207,8 @@ pub struct ModelNbaBoxTeam {
 pub struct ModelNbaCupStandingsResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "fetched_at",
         default,
@@ -857,6 +863,8 @@ pub struct ModelNbaMatchupsResponse {
     pub away_team_id: Option<ModelNbaFlexInt>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "fetched_at",
         default,
@@ -1065,6 +1073,8 @@ pub struct ModelNbaPlayByPlayResponse {
     pub actions: Option<Vec<ModelNbaPlayAction>>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "fetched_at",
         default,
@@ -1153,6 +1163,8 @@ pub type ModelNbaRow = std::collections::BTreeMap<String, serde_json::Value>;
 pub struct ModelNbaScoreboardResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "fetched_at",
         default,
@@ -1197,6 +1209,8 @@ pub struct ModelNbaTable {
 pub struct ModelNbaTablesResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "fetched_at",
         default,

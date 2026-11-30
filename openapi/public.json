@@ -135,6 +135,10 @@
         "count": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields do not model: the\nper-player statistics object, team-level statistics, starters and bench\nunder block, and the response's other top-level keys under envelope.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -157,6 +161,10 @@
         },
         "count": {
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields do not model: under\nblock the game block's extra keys (team-level statistics, starters,\nbench, per-player keys aligned by index with null for rows without one),\nunder envelope the other top-level keys of the response (meta, ...).",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -200,6 +208,10 @@
       "properties": {
         "count": {
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras mirrors the upstream document and carries every key the typed\nfields do not model (resource, the request echo, meta, per-result-set and\nper-row extras aligned by upstream index). Maintainer decision 2026-11-30.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"
@@ -792,6 +804,10 @@
         "count": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields do not model (see\nBoxScoreStatsResponse.Extras for the block and envelope layout).",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -957,6 +973,10 @@
         "count": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras mirrors the upstream document and carries every key the typed\nfields do not model (resource, the request echo, meta, per-result-set and\nper-row extras aligned by upstream index). Maintainer decision 2026-11-30.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -1028,6 +1048,10 @@
         "count": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras mirrors the upstream document and carries every key the typed\nfields do not model (resource, the request echo, meta, per-result-set and\nper-row extras aligned by upstream index). Maintainer decision 2026-11-30.",
+          "type": "object"
+        },
         "fetched_at": {
           "type": "string"
         },
@@ -1076,6 +1100,10 @@
       "properties": {
         "count": {
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras mirrors the upstream document and carries every key the typed\nfields do not model (resource, the request echo, meta, per-result-set and\nper-row extras aligned by upstream index). Maintainer decision 2026-11-30.",
+          "type": "object"
         },
         "fetched_at": {
           "type": "string"

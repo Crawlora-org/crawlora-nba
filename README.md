@@ -8,7 +8,7 @@ Official Crawlora client packages for the hosted NBA API. Access 79 API endpoint
 - Python: [`crawlora-nba`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-nba`](go.mod)
 - Ruby: [`crawlora-nba`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-nba:0.2.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-nba:0.3.0`](java/README.md)
 - PHP: [`crawlora/nba`](php/README.md)
 - Rust: [`crawlora-nba`](rust/README.md)
 

@@ -26,7 +26,7 @@ final class Client
     private ?\Closure $transport;
 
     public const PLATFORM = 'nba';
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
     public const OPERATION_COUNT = 79;
     public const OPERATION_IDS = ["nba-all-time-leaders", "nba-box-score", "nba-box-score-advanced", "nba-box-score-defensive", "nba-box-score-four-factors", "nba-box-score-matchups", "nba-box-score-misc", "nba-box-score-player-track", "nba-box-score-scoring", "nba-box-score-summary", "nba-box-score-usage", "nba-common-all-players", "nba-cup-standings", "nba-draft-combine-anthro", "nba-draft-combine-drills", "nba-draft-combine-spot-shooting", "nba-draft-history", "nba-enums", "nba-franchise-history", "nba-game-detail", "nba-game-finder", "nba-game-rotation", "nba-games", "nba-homepage-leaders", "nba-homepage-v2", "nba-hustle-player", "nba-hustle-stats", "nba-hustle-team", "nba-league-game-log", "nba-league-leaders", "nba-lineup-shot-chart", "nba-lineups", "nba-news", "nba-opp-pt-shot", "nba-play-by-play", "nba-player-awards", "nba-player-bio-stats", "nba-player-career-stats", "nba-player-clutch", "nba-player-compare", "nba-player-dash-by-clutch", "nba-player-dash-by-game-splits", "nba-player-dash-by-last-n-games", "nba-player-dash-by-opponent", "nba-player-dash-pt-pass", "nba-player-dash-pt-reb", "nba-player-dash-pt-shots", "nba-player-game-logs", "nba-player-info", "nba-player-profile-v2", "nba-player-pt-shot", "nba-player-stats", "nba-player-streak-finder", "nba-players", "nba-playoff-picture", "nba-playoff-series", "nba-pt-defend", "nba-pt-stats", "nba-scoreboard", "nba-shot-chart", "nba-standings", "nba-synergy-play-types", "nba-team-dash-by-clutch", "nba-team-dash-by-game-splits", "nba-team-dash-by-last-n-games", "nba-team-dash-by-opponent", "nba-team-dash-pt-pass", "nba-team-dash-pt-reb", "nba-team-dash-pt-shots", "nba-team-details", "nba-team-game-logs", "nba-team-info-common", "nba-team-on-off", "nba-team-pt-shot", "nba-team-roster", "nba-team-shot-locations", "nba-team-stats", "nba-team-stats-leaders", "nba-team-years"];
 
@@ -57,7 +57,7 @@ JSON, true, 512, JSON_THROW_ON_ERROR);
         $url = $this->buildUrl($operation, $params);
         $headers = [
             'x-api-key: ' . $this->apiKey,
-            'User-Agent: crawlora-nba-php/0.2.0',
+            'User-Agent: crawlora-nba-php/0.3.0',
             'Accept: ' . (in_array('text/plain', $operation['produces'], true) ? 'application/json, text/plain' : 'application/json'),
         ];
         if ($payload !== null) {

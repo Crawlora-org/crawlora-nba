@@ -36,6 +36,7 @@ ModelAppResponse = TypedDict('ModelAppResponse', {
 
 ModelNbaTablesResponse = TypedDict('ModelNbaTablesResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'source_url': NotRequired[str],
     'tables': NotRequired[list[ModelNbaTable]],
@@ -51,6 +52,7 @@ ModelNbaRow = dict[str, Any]
 
 ModelNbaScoreboardResponse = TypedDict('ModelNbaScoreboardResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'game_date': NotRequired[str],
     'games': NotRequired[list[ModelNbaGame]],
@@ -89,6 +91,7 @@ ModelNbaGameSide = TypedDict('ModelNbaGameSide', {
 ModelNbaPlayByPlayResponse = TypedDict('ModelNbaPlayByPlayResponse', {
     'actions': NotRequired[list[ModelNbaPlayAction]],
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'game_id': NotRequired[str],
     'source_url': NotRequired[str],
@@ -266,6 +269,7 @@ ModelNbaEnumsData = TypedDict('ModelNbaEnumsData', {
 
 ModelNbaCupStandingsResponse = TypedDict('ModelNbaCupStandingsResponse', {
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'league_id': NotRequired[str],
     'season_year': NotRequired[str],
@@ -278,6 +282,7 @@ ModelNbaCupStandingsResponse = TypedDict('ModelNbaCupStandingsResponse', {
 ModelNbaBoxScoreStatsResponse = TypedDict('ModelNbaBoxScoreStatsResponse', {
     'away_team': NotRequired[ModelNbaRichStatTeam],
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'game_id': NotRequired[str],
     'home_team': NotRequired[ModelNbaRichStatTeam],
@@ -306,6 +311,7 @@ ModelNbaMatchupsResponse = TypedDict('ModelNbaMatchupsResponse', {
     'away_team': NotRequired[ModelNbaMatchupsTeam],
     'away_team_id': NotRequired[ModelNbaFlexInt],
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'game_id': NotRequired[str],
     'home_team': NotRequired[ModelNbaMatchupsTeam],
@@ -347,6 +353,7 @@ ModelNbaMatchupDetail = TypedDict('ModelNbaMatchupDetail', {
 ModelNbaBoxScoreResponse = TypedDict('ModelNbaBoxScoreResponse', {
     'away_team': NotRequired[ModelNbaBoxTeam],
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'fetched_at': NotRequired[str],
     'game_id': NotRequired[str],
     'home_team': NotRequired[ModelNbaBoxTeam],

@@ -2,7 +2,7 @@
 
 This reference lists all 79 public NBA API endpoints exposed by the JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust clients, including the `@crawlora-org/nba`, `crawlora-nba`, and `crawlora-nba` packages. The clients call Crawlora's hosted API. Set `CRAWLORA_API_KEY` to a key for your Crawlora account before making requests. Service usage is billed under that account. These clients do not run a browser or scrape NBA locally; Crawlora is independent from and not endorsed by NBA or its owners.
 
-The package tracks the public API contract revision `sha256:8a0e7e8a299ab7a8eb462aeb2dfab24d2452580e0f0d964ee5851aa31976f904` bundled with release `0.2.0`. Maintainers can preview daily contract updates with the repository's `Sync live API contract` workflow; unchanged contracts do not produce package releases.
+The package tracks the public API contract revision `sha256:a6a09e5b93851b56f379d24be340485ef2fa52d155fd336ae424f6ca2b8eb07a` bundled with release `0.3.0`. Maintainers can preview daily contract updates with the repository's `Sync live API contract` workflow; unchanged contracts do not produce package releases.
 
 All language packages expose the selected public API operations in the bundled contract. JavaScript uses camelCase methods, Python and Rust use snake_case methods. JavaScript, Python, and Rust methods are grouped under `nba`; Rust uses typed parameter structs and returns the complete HTTP response.
 

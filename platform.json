@@ -2,11 +2,11 @@
   "api_path_prefix": "/nba/",
   "async_class_name": "AsyncNBAClient",
   "class_name": "NBAClient",
-  "contract_revision": "sha256:8a0e7e8a299ab7a8eb462aeb2dfab24d2452580e0f0d964ee5851aa31976f904",
+  "contract_revision": "sha256:a6a09e5b93851b56f379d24be340485ef2fa52d155fd336ae424f6ca2b8eb07a",
   "display_name": "NBA",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-nba",
-  "golang_version": "0.2.0",
+  "golang_version": "0.3.0",
   "group_name": "nba",
   "java_description": "Java client for Crawlora's hosted NBA API, with games, standings, player and team statistics, play-by-play, and dashboards. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-nba",
@@ -18,6 +18,13 @@
   "platform": "nba",
   "python_name": "crawlora-nba",
   "releases": [
+    {
+      "changes": [
+        "Updated operation contracts: nba-all-time-leaders, nba-box-score, nba-box-score-advanced, nba-box-score-defensive, nba-box-score-four-factors, nba-box-score-matchups, nba-box-score-misc, nba-box-score-player-track, nba-box-score-scoring, nba-box-score-summary, nba-box-score-usage, nba-common-all-players, nba-cup-standings, nba-draft-combine-anthro, nba-draft-combine-drills, nba-draft-combine-spot-shooting, nba-draft-history, nba-franchise-history, nba-game-finder, nba-game-rotation, nba-homepage-leaders, nba-homepage-v2, nba-hustle-player, nba-hustle-stats, nba-hustle-team, nba-league-game-log, nba-league-leaders, nba-lineup-shot-chart, nba-lineups, nba-opp-pt-shot, nba-play-by-play, nba-player-awards, nba-player-bio-stats, nba-player-career-stats, nba-player-clutch, nba-player-compare, nba-player-dash-by-clutch, nba-player-dash-by-game-splits, nba-player-dash-by-last-n-games, nba-player-dash-by-opponent, nba-player-dash-pt-pass, nba-player-dash-pt-reb, nba-player-dash-pt-shots, nba-player-game-logs, nba-player-info, nba-player-profile-v2, nba-player-pt-shot, nba-player-stats, nba-player-streak-finder, nba-players, nba-playoff-picture, nba-playoff-series, nba-pt-defend, nba-pt-stats, nba-scoreboard, nba-shot-chart, nba-standings, nba-synergy-play-types, nba-team-dash-by-clutch, nba-team-dash-by-game-splits, nba-team-dash-by-last-n-games, nba-team-dash-by-opponent, nba-team-dash-pt-pass, nba-team-dash-pt-reb, nba-team-dash-pt-shots, nba-team-details, nba-team-game-logs, nba-team-info-common, nba-team-on-off, nba-team-pt-shot, nba-team-roster, nba-team-shot-locations, nba-team-stats, nba-team-stats-leaders, nba-team-years."
+      ],
+      "date": "2026-11-30",
+      "version": "0.3.0"
+    },
     {
       "changes": [
         "Added operations: nba-all-time-leaders, nba-box-score-matchups, nba-cup-standings, nba-draft-combine-drills, nba-draft-combine-spot-shooting, nba-draft-history, nba-game-finder, nba-game-rotation, nba-league-leaders.",
@@ -39,6 +46,6 @@
   "ruby_gem_name": "crawlora-nba",
   "rust_crate_name": "crawlora-nba",
   "rust_module_name": "crawlora_nba",
-  "source_contract_sha256": "1bd4a5a5016d82f4e03982650091822d9fd32cb21ffb925df507fba88b609922",
-  "version": "0.2.0"
+  "source_contract_sha256": "94666cc0ac9c790e6660ad6124069f4bcfa133d995b1ce371a8674f716e280a4",
+  "version": "0.3.0"
 }

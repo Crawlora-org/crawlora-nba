@@ -8,7 +8,7 @@ The official Java client for Crawlora's hosted NBA API. It exposes 79 endpoints 
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-nba</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
 </dependency>
 ```
 

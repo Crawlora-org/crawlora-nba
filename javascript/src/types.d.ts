@@ -11,6 +11,7 @@ export interface ModelAppResponse {
 
 export interface ModelNbaTablesResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "source_url"?: string;
   "tables"?: Array<ModelNbaTable>;
@@ -26,6 +27,7 @@ export type ModelNbaRow = Record<string, unknown>;
 
 export interface ModelNbaScoreboardResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "game_date"?: string;
   "games"?: Array<ModelNbaGame>;
@@ -64,6 +66,7 @@ export interface ModelNbaGameSide {
 export interface ModelNbaPlayByPlayResponse {
   "actions"?: Array<ModelNbaPlayAction>;
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "game_id"?: string;
   "source_url"?: string;
@@ -241,6 +244,7 @@ export interface ModelNbaEnumsData {
 
 export interface ModelNbaCupStandingsResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "league_id"?: string;
   "season_year"?: string;
@@ -253,6 +257,7 @@ export interface ModelNbaCupStandingsResponse {
 export interface ModelNbaBoxScoreStatsResponse {
   "away_team"?: ModelNbaRichStatTeam;
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "game_id"?: string;
   "home_team"?: ModelNbaRichStatTeam;
@@ -281,6 +286,7 @@ export interface ModelNbaMatchupsResponse {
   "away_team"?: ModelNbaMatchupsTeam;
   "away_team_id"?: ModelNbaFlexInt;
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "game_id"?: string;
   "home_team"?: ModelNbaMatchupsTeam;
@@ -322,6 +328,7 @@ export interface ModelNbaMatchupDetail {
 export interface ModelNbaBoxScoreResponse {
   "away_team"?: ModelNbaBoxTeam;
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "game_id"?: string;
   "home_team"?: ModelNbaBoxTeam;
