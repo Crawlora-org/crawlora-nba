@@ -1,7 +1,7 @@
 {
   "name": "@crawlora-org/nba",
   "version": "0.3.0",
-  "description": "Crawlora NBA API client with 79 endpoints for games, standings, player and team statistics, play-by-play, and dashboards",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted NBA API. Access games, standings, player and team statistics, play-by-play, and dashboards.",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=nba-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-nba/issues" },
   "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "nba", "nba-api", "nba-scraper", "nba-data", "nba-games", "nba-standings", "nba-player-team-statistics", "nba-play-play", "nba-dashboards"],
