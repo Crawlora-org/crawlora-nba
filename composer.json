@@ -1,6 +1,6 @@
 {
   "name": "crawlora/nba",
-  "description": "Crawlora NBA API client with 79 endpoints for games, standings, player and team statistics, play-by-play, and dashboards",
+  "description": "PHP client for Crawlora's hosted NBA API. Access games, standings, player and team statistics, play-by-play, and dashboards.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -40,6 +40,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=nba-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-nba",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=nba-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-nba/blob/main/php/README.md"
   }
 }
